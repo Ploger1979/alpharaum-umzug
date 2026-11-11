@@ -1,27 +1,16 @@
 {
-  "name": "Zusammen Umzüge",
-  "short_name": "Zusammen",
-  "id": "/?v=3",
+  "name": "Alpharaum",
+  "short_name": "Alpharaum",
+  "description": "Wir schaffen Raum für Neues — Umzüge, Entrümpelungen & Haushaltsauflösungen",
+  "id": "/?v=4",
   "start_url": "/?utm_source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#10b981",
+  "background_color": "#0B1522",
+  "theme_color": "#D7A33D",
   "orientation": "portrait",
   "categories": ["business", "services"],
   "icons": [
-    {
-      "src": "/Final-Logo-Mit-Webseite-MintGreen.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/Final-Logo-Mit-Webseite-MintGreen.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
@@ -33,6 +22,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

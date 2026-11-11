@@ -22,9 +22,9 @@ export default function ServiceCards({ showHeading = true }: ServiceCardsProps) 
             <div className="container mx-auto px-4">
                 {showHeading && (
                     <div className="text-center mb-16">
-                        <span className="text-secondary font-bold tracking-wider uppercase text-sm">{t('subtitle')}</span>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mt-2 mb-4">{t('title')}</h2>
-                        <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        <span className="text-gold font-bold tracking-wider uppercase text-sm">{t('subtitle')}</span>
+                        <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mt-2 mb-4">{t('title')}</h2>
+                        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                             {t('desc')}
                         </p>
                     </div>
@@ -32,12 +32,12 @@ export default function ServiceCards({ showHeading = true }: ServiceCardsProps) 
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {services.map((service, index) => (
-                        <div key={index} className="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:-translate-y-1">
-                            <div className="w-16 h-16 bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gradient-to-br group-hover:from-primary-600 group-hover:to-secondary group-hover:text-white transition-all duration-500 shadow-sm group-hover:shadow-lg group-hover:scale-110">
+                        <div key={index} className="group bg-card p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-border hover:-translate-y-1">
+                            <div className="w-16 h-16 bg-navy-surface text-foreground dark:text-gold rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold group-hover:text-gold-foreground transition-all duration-300 shadow-sm group-hover:shadow-lg group-hover:scale-110">
                                 <service.icon size={32} strokeWidth={1.5} />
                             </div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{service.title}</h3>
-                            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{service.desc}</p>
+                            <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
+                            <p className="text-muted-foreground leading-relaxed">{service.desc}</p>
                         </div>
                     ))}
                 </div>

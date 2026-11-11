@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { BRAND } from '@/lib/brand';
 
 const images = [
     '/Bilder-Unsere-Leistungen/07a5c069-c816-4739-b08c-05341ed2f182.jpg',
@@ -72,29 +73,29 @@ export default function GallerySlider() {
 
     return (
         <section className="py-20 px-4 md:px-8 relative">
-            <div className="absolute inset-0 bg-white dark:bg-gray-900 rounded-[4rem] md:rounded-[5rem] shadow-2xl border border-gray-100 dark:border-gray-800 pointer-events-none mx-2 md:mx-4" />
-            
+            <div className="absolute inset-0 bg-card rounded-[4rem] md:rounded-[5rem] shadow-2xl border border-border pointer-events-none mx-2 md:mx-4" />
+
             <div className="container mx-auto relative z-10 py-10 md:py-16">
-                
+
                 <div className="mb-12 px-8 md:px-16 text-left">
-                    <p className="text-2xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight border-l-8 border-secondary pl-8">
+                    <p className="text-2xl md:text-4xl font-black text-foreground tracking-tight border-l-8 border-gold pl-8">
                         Echte Einblicke in unsere täglichen Umzüge
                     </p>
                 </div>
 
                 <div className="relative px-2 md:px-16 group/slider">
-                    
-                    <button 
+
+                    <button
                         onClick={slidePrev}
-                        className="absolute left-0 md:-left-4 top-1/2 -translate-y-1/2 z-20 p-3 md:p-5 rounded-2xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-md text-gray-900 dark:text-white shadow-xl border border-gray-200 dark:border-gray-700 hover:bg-secondary hover:text-white transition-all transform hover:scale-110 active:scale-95 opacity-100 md:opacity-0 group-hover/slider:opacity-100 translate-x-0 md:-translate-x-4 group-hover/slider:translate-x-0"
+                        className="absolute left-0 md:-left-4 top-1/2 -translate-y-1/2 z-20 p-3 md:p-5 rounded-2xl bg-card/90 backdrop-blur-md text-foreground shadow-xl border border-border hover:bg-gold hover:text-gold-foreground transition-all transform hover:scale-110 active:scale-95 opacity-100 md:opacity-0 group-hover/slider:opacity-100 translate-x-0 md:-translate-x-4 group-hover/slider:translate-x-0"
                         aria-label="Previous image"
                     >
                         <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" strokeWidth={3} />
                     </button>
-                    
-                    <button 
+
+                    <button
                         onClick={slideNext}
-                        className="absolute right-0 md:-right-4 top-1/2 -translate-y-1/2 z-20 p-3 md:p-5 rounded-2xl bg-white/90 dark:bg-gray-800/90 backdrop-blur-md text-gray-900 dark:text-white shadow-xl border border-gray-200 dark:border-gray-700 hover:bg-secondary hover:text-white transition-all transform hover:scale-110 active:scale-95 opacity-100 md:opacity-0 group-hover/slider:opacity-100 translate-x-0 md:translate-x-4 group-hover/slider:translate-x-0"
+                        className="absolute right-0 md:-right-4 top-1/2 -translate-y-1/2 z-20 p-3 md:p-5 rounded-2xl bg-card/90 backdrop-blur-md text-foreground shadow-xl border border-border hover:bg-gold hover:text-gold-foreground transition-all transform hover:scale-110 active:scale-95 opacity-100 md:opacity-0 group-hover/slider:opacity-100 translate-x-0 md:translate-x-4 group-hover/slider:translate-x-0"
                         aria-label="Next image"
                     >
                         <ChevronRight className="w-6 h-6 md:w-8 md:h-8" strokeWidth={3} />
@@ -102,25 +103,25 @@ export default function GallerySlider() {
 
                     <div className="flex gap-4 md:gap-10 overflow-hidden min-h-[400px] md:min-h-[550px]">
                         <AnimatePresence initial={false} mode="popLayout" custom={direction}>
-                            {getVisibleImages().map((imgObj, idx) => (
+                            {getVisibleImages().map((imgObj) => (
                                 <motion.div
                                     key={`gallery-classic-v3-${imgObj.src}-${imgObj.originalIndex}`}
                                     custom={direction}
                                     initial={{ opacity: 0, scale: 0.98, x: direction > 0 ? 50 : -50 }}
                                     animate={{ opacity: 1, scale: 1, x: 0 }}
                                     exit={{ opacity: 0, scale: 0.98, x: direction > 0 ? -50 : 50 }}
-                                    transition={{ 
-                                        type: 'spring', 
-                                        stiffness: 240, 
+                                    transition={{
+                                        type: 'spring',
+                                        stiffness: 240,
                                         damping: 26,
                                         opacity: { duration: 0.2 }
                                     }}
                                     className="relative flex-1 min-w-0"
                                 >
-                                    <div className="w-full h-full rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl border-4 border-gray-50 dark:border-gray-800 bg-gray-100 dark:bg-gray-950 relative group/img">
+                                    <div className="w-full h-full rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-2xl border-4 border-border bg-navy-surface relative group/img">
                                         <Image
                                             src={imgObj.src}
-                                            alt={`Zusammen Umzüge Service Image ${imgObj.originalIndex + 1}`}
+                                            alt={`${BRAND.name} Service Image ${imgObj.originalIndex + 1}`}
                                             fill
                                             unoptimized={true}
                                             className="object-cover transition-transform duration-[2s] group-hover/img:scale-110"
@@ -135,8 +136,8 @@ export default function GallerySlider() {
                 </div>
 
                 <div className="mt-16 text-center">
-                    <p className="text-xl md:text-3xl font-bold text-gray-500 dark:text-gray-400 tracking-wide opacity-80 italic mb-10">
-                        Zusammen Umzüge — Qualität, die man sieht.
+                    <p className="text-xl md:text-3xl font-bold text-muted-foreground tracking-wide opacity-90 italic mb-10">
+                        {BRAND.name} — Qualität, die man sieht.
                     </p>
                     <div className="flex justify-center gap-4">
                         {images.slice(0, Math.ceil(images.length / visibleCount)).map((_, idx) => (
@@ -146,11 +147,10 @@ export default function GallerySlider() {
                                     setDirection(idx * visibleCount > currentIndex ? 1 : -1);
                                     setCurrentIndex(idx * visibleCount);
                                 }}
-                                className={`h-3 rounded-full transition-all duration-500 ${
-                                    Math.floor(currentIndex / visibleCount) === idx 
-                                    ? 'w-14 bg-secondary shadow-[0_0_20px_rgba(16,185,129,0.5)]' 
-                                    : 'w-3 bg-gray-200 dark:bg-gray-800 hover:bg-gray-300'
-                                }`}
+                                className={`h-3 rounded-full transition-all duration-500 ${Math.floor(currentIndex / visibleCount) === idx
+                                    ? 'w-14 bg-gold shadow-[0_0_20px_rgba(215,163,61,0.5)]'
+                                    : 'w-3 bg-muted hover:bg-gold/40'
+                                    }`}
                                 aria-label={`Go to slide ${idx + 1}`}
                             />
                         ))}

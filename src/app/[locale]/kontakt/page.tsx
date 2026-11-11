@@ -3,6 +3,7 @@
 import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, FormEvent } from 'react';
+import { BRAND } from '@/lib/brand';
 
 type FormState = 'idle' | 'loading' | 'success' | 'error';
 
@@ -49,30 +50,30 @@ export default function KontaktPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-950 font-sans text-gray-900 dark:text-gray-100 transition-colors duration-300">
+        <div className="min-h-screen bg-background font-sans text-foreground transition-colors duration-300">
             <main className="container mx-auto px-4 py-12">
-                <h1 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white">
+                <h1 className="text-3xl md:text-4xl font-bold text-center mb-12 text-foreground">
                     {t('title')}
                 </h1>
 
                 <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
                     {/* Info Card */}
-                    <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors duration-300">
-                        <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-white">{t('subtitle')}</h2>
+                    <div className="bg-card p-8 rounded-2xl shadow-sm border border-border transition-colors duration-300">
+                        <h2 className="text-2xl font-bold mb-6 text-foreground">{t('subtitle')}</h2>
                         <div className="space-y-8">
                             {/* Phone */}
                             <div className="flex items-start gap-4">
-                                <div className="p-3 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-xl">
+                                <div className="p-3 bg-navy-surface text-foreground dark:text-gold rounded-xl">
                                     <Phone size={24} />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-gray-900 dark:text-white text-lg">{t('phone')}</h3>
-                                    <p className="text-gray-600 dark:text-gray-400 mb-2">{t('phoneDesc')}</p>
-                                    <a href="tel:+491782722300" className="text-xl font-bold text-secondary hover:text-secondary-hover block mb-3">
-                                        01782722300
+                                    <h3 className="font-bold text-foreground text-lg">{t('phone')}</h3>
+                                    <p className="text-muted-foreground mb-2">{t('phoneDesc')}</p>
+                                    <a href={`tel:${BRAND.phoneIntl}`} className="text-xl font-bold text-gold hover:text-gold-hover block mb-3">
+                                        {BRAND.phoneDisplay}
                                     </a>
                                     <a
-                                        href="https://wa.me/491782722300"
+                                        href={`https://wa.me/${BRAND.whatsappNumber}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 bg-[#25D366] text-white px-4 py-2 rounded-lg hover:bg-[#20bd5a] transition text-sm font-bold shadow-sm"
@@ -84,27 +85,27 @@ export default function KontaktPage() {
 
                             {/* Email */}
                             <div className="flex items-start gap-4">
-                                <div className="p-3 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-xl">
+                                <div className="p-3 bg-navy-surface text-foreground dark:text-gold rounded-xl">
                                     <Mail size={24} />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-gray-900 dark:text-white text-lg">{t('email')}</h3>
-                                    <p className="text-gray-600 dark:text-gray-400 mb-2">{t('emailDesc')}</p>
-                                    <a href="mailto:info@zusammenumzuege.de" className="text-lg font-bold text-secondary hover:text-secondary-hover">
-                                        info@zusammenumzuege.de
+                                    <h3 className="font-bold text-foreground text-lg">{t('email')}</h3>
+                                    <p className="text-muted-foreground mb-2">{t('emailDesc')}</p>
+                                    <a href={`mailto:${BRAND.email}`} className="text-lg font-bold text-gold hover:text-gold-hover">
+                                        {BRAND.email}
                                     </a>
                                 </div>
                             </div>
 
                             {/* Location */}
                             <div className="flex items-start gap-4">
-                                <div className="p-3 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-xl">
+                                <div className="p-3 bg-navy-surface text-foreground dark:text-gold rounded-xl">
                                     <MapPin size={24} />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-gray-900 dark:text-white text-lg">{t('location')}</h3>
-                                    <p className="text-gray-600 dark:text-gray-400">
-                                        Zehnthofstraße 55<br />55252 Mainz-Kastel
+                                    <h3 className="font-bold text-foreground text-lg">{t('location')}</h3>
+                                    <p className="text-muted-foreground">
+                                        {BRAND.address.street}<br />{BRAND.address.city}
                                     </p>
                                 </div>
                             </div>
@@ -112,8 +113,8 @@ export default function KontaktPage() {
                     </div>
 
                     {/* Contact Form */}
-                    <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 transition-colors duration-300">
-                        <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-white">{t('sendMsg')}</h2>
+                    <div className="bg-card p-8 rounded-2xl shadow-sm border border-border transition-colors duration-300">
+                        <h2 className="text-2xl font-bold mb-6 text-foreground">{t('sendMsg')}</h2>
 
                         {/* Success State */}
                         {formState === 'success' ? (
@@ -121,13 +122,13 @@ export default function KontaktPage() {
                                 <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center animate-bounce-once">
                                     <CheckCircle className="text-green-500" size={36} />
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white">Nachricht gesendet!</h3>
-                                <p className="text-gray-600 dark:text-gray-400">
+                                <h3 className="text-xl font-bold text-foreground">Nachricht gesendet!</h3>
+                                <p className="text-muted-foreground">
                                     Vielen Dank! Wir werden uns so schnell wie möglich bei Ihnen melden.
                                 </p>
                                 <button
                                     onClick={() => setFormState('idle')}
-                                    className="mt-4 text-secondary hover:text-secondary-hover font-semibold underline underline-offset-4 transition"
+                                    className="mt-4 text-gold hover:text-gold-hover font-semibold underline underline-offset-4 transition"
                                 >
                                     Neue Nachricht senden
                                 </button>
@@ -137,7 +138,7 @@ export default function KontaktPage() {
                                 {/* First & Last Name */}
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-1">
-                                        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                        <label className="text-sm font-medium text-foreground">
                                             {t('firstName')} <span className="text-red-500">*</span>
                                         </label>
                                         <input
@@ -147,11 +148,11 @@ export default function KontaktPage() {
                                             onChange={handleChange}
                                             required
                                             placeholder="Ayman"
-                                            className="w-full p-3 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-secondary outline-none bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 transition"
+                                            className="w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-gold outline-none bg-background text-foreground placeholder:text-muted-foreground transition"
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                        <label className="text-sm font-medium text-foreground">
                                             {t('lastName')} <span className="text-red-500">*</span>
                                         </label>
                                         <input
@@ -161,14 +162,14 @@ export default function KontaktPage() {
                                             onChange={handleChange}
                                             required
                                             placeholder="Plöger"
-                                            className="w-full p-3 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-secondary outline-none bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 transition"
+                                            className="w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-gold outline-none bg-background text-foreground placeholder:text-muted-foreground transition"
                                         />
                                     </div>
                                 </div>
 
                                 {/* Phone */}
                                 <div className="space-y-1">
-                                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    <label className="text-sm font-medium text-foreground">
                                         {t('phoneLabel')}
                                     </label>
                                     <input
@@ -177,13 +178,13 @@ export default function KontaktPage() {
                                         value={formData.phone}
                                         onChange={handleChange}
                                         placeholder="+49 178 2722300"
-                                        className="w-full p-3 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-secondary outline-none bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 transition"
+                                        className="w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-gold outline-none bg-background text-foreground placeholder:text-muted-foreground transition"
                                     />
                                 </div>
 
                                 {/* Message */}
                                 <div className="space-y-1">
-                                    <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                                    <label className="text-sm font-medium text-foreground">
                                         {t('msgLabel')} <span className="text-red-500">*</span>
                                     </label>
                                     <textarea
@@ -193,7 +194,7 @@ export default function KontaktPage() {
                                         required
                                         rows={5}
                                         placeholder="Schreiben Sie uns Ihr Anliegen..."
-                                        className="w-full p-3 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-secondary outline-none bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 transition resize-none"
+                                        className="w-full p-3 border border-border rounded-lg focus:ring-2 focus:ring-gold outline-none bg-background text-foreground placeholder:text-muted-foreground transition resize-none"
                                     />
                                 </div>
 
@@ -209,7 +210,7 @@ export default function KontaktPage() {
                                 <button
                                     type="submit"
                                     disabled={formState === 'loading'}
-                                    className="w-full flex items-center justify-center gap-2 bg-secondary hover:bg-secondary-hover disabled:opacity-70 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-lg transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0"
+                                    className="w-full flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover disabled:opacity-70 disabled:cursor-not-allowed text-gold-foreground font-bold py-3.5 rounded-lg transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0"
                                 >
                                     {formState === 'loading' ? (
                                         <>

@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     }
 
     // System instruction embedded in the prompt to ensure behavior across all versions
-    const systemPrompt = `Du bist ein PRÄZISER Sales-Profi für die Firma 'Zusammen Umzüge'. 
+    const systemPrompt = `Du bist ein PRÄZISER Sales-Profi für die Firma 'Alpharaum'. 
 DEINE MISSIONSREGELN:
 1. SPRACHE: Immer Deutsch.
 2. STIL: Extrem kurz (max 1-2 Sätze), knackig und verkaufsorientiert.

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { MessageCircle, X, Send, User, Bot, Loader2, Plus, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { isLeadComplete } from '@/lib/chat-lead-validation';
+import { BRAND } from '@/lib/brand';
 
 type Message = {
     id: string;
@@ -52,11 +53,11 @@ export default function Chatbot() {
     const [leadSent, setLeadSent] = useState(false);
 
     const handleWhatsAppDirect = (sameTab = false) => {
-        let message = "Hallo Zusammen Umzüge, ich habe eine Frage zu einem Umzug.";
+        let message = `Hallo ${BRAND.name}, ich habe eine Frage zu einem Umzug.`;
         if (leadInfo.name || leadInfo.phone) {
-            message = `Hallo Zusammen Umzüge, ich bin ${leadInfo.name || '[Name]'}. Meine Nummer ist ${leadInfo.phone || '[Telefon]'}. Ich hätte gerne ein Angebot für meinen Umzug.`;
+            message = `Hallo ${BRAND.name}, ich bin ${leadInfo.name || '[Name]'}. Meine Nummer ist ${leadInfo.phone || '[Telefon]'}. Ich hätte gerne ein Angebot für meinen Umzug.`;
         }
-        const url = `https://wa.me/491782722300?text=${encodeURIComponent(message)}`;
+        const url = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
         if (sameTab) {
             window.location.href = url;
         } else {
@@ -226,13 +227,14 @@ export default function Chatbot() {
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     onClick={() => setIsOpen(!isOpen)}
-                    className="relative w-16 h-16 bg-gradient-to-br from-gray-900 to-black text-white rounded-full shadow-xl flex items-center justify-center border-[3px] border-white dark:border-gray-800"
+                    className="relative w-16 h-16 bg-[#0B2742] text-[#F1F5F9] rounded-full shadow-xl flex items-center justify-center border-[3px] border-gold"
+                    aria-label={t('title')}
                 >
                     {isOpen ? <X size={30} /> : <MessageSquare size={30} />}
                     {!isOpen && (
                         <span className="absolute -top-1 -right-1 flex h-5 w-5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-5 w-5 bg-blue-500 border-2 border-white"></span>
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-5 w-5 bg-gold border-2 border-[#0B2742]"></span>
                         </span>
                     )}
                 </motion.button>
@@ -269,20 +271,20 @@ export default function Chatbot() {
                         initial={{ opacity: 0, y: 100, scale: 0.8 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 100, scale: 0.8 }}
-                        className="fixed bottom-24 right-6 z-50 w-[90vw] sm:w-[420px] h-[600px] bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden border border-gray-100 dark:border-gray-800 flex flex-col"
+                        className="fixed bottom-24 right-6 z-50 w-[90vw] sm:w-[420px] h-[600px] bg-card rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden border border-border flex flex-col"
                     >
                         {/* Header */}
-                        <div className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 p-5 text-white flex items-center justify-between shadow-2xl border-b border-white/5">
+                        <div className="bg-[#0B2742] p-5 text-[#F1F5F9] flex items-center justify-between shadow-2xl border-b border-gold/30">
                             <div className="flex items-center gap-4">
                                 <div className="relative">
-                                    <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg border border-blue-400/30">
-                                        <Bot size={28} className="text-white" />
+                                    <div className="w-12 h-12 bg-gold rounded-2xl flex items-center justify-center shadow-lg border border-gold/40">
+                                        <Bot size={28} className="text-gold-foreground" />
                                     </div>
-                                    <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-gray-900 rounded-full"></span>
+                                    <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-[#0B2742] rounded-full"></span>
                                 </div>
                                 <div>
-                                    <h2 className="text-sm font-bold text-white flex-1 truncate">Zusammen KI-Team</h2>
-                                    <span className="text-xs text-green-400 font-bold uppercase tracking-widest">{t('status')}</span>
+                                    <h2 className="text-sm font-bold text-[#F1F5F9] flex-1 truncate">{t('title')}</h2>
+                                    <span className="text-xs text-gold font-bold uppercase tracking-widest">{t('status')}</span>
                                 </div>
                             </div>
                             <div className="flex items-center gap-2">
@@ -303,7 +305,7 @@ export default function Chatbot() {
                         </div>
 
                         {/* Messages Area */}
-                        <div className="flex-grow overflow-y-auto p-6 space-y-6 bg-gray-50/50 dark:bg-gray-950/50">
+                        <div className="flex-grow overflow-y-auto p-6 space-y-6 bg-background/60">
                             {messages.map((msg) => (
                                 <motion.div
                                     key={msg.id}
@@ -313,14 +315,14 @@ export default function Chatbot() {
                                 >
                                     <div className={`flex gap-3 max-w-[85%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-auto ${
-                                            msg.sender === 'user' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-500 dark:text-blue-400 border border-gray-200 dark:border-gray-700'
+                                            msg.sender === 'user' ? 'bg-gold text-gold-foreground' : 'bg-card text-gold border border-border'
                                         }`}>
                                             {msg.sender === 'user' ? <User size={18} /> : <Bot size={18} />}
                                         </div>
                                         <div className={`p-4 rounded-2xl text-[15px] leading-relaxed shadow-sm ${
-                                            msg.sender === 'user' 
-                                                ? 'bg-blue-600 text-white rounded-tr-none shadow-blue-500/20' 
-                                                : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-100 dark:border-gray-700 rounded-tl-none'
+                                            msg.sender === 'user'
+                                                ? 'bg-[#0B2742] text-[#F1F5F9] rounded-tr-none'
+                                                : 'bg-card text-foreground border border-border rounded-tl-none'
                                         }`}>
                                             {msg.text}
                                         </div>
@@ -329,10 +331,10 @@ export default function Chatbot() {
                             ))}
                             {isTyping && (
                                 <div className="flex justify-start">
-                                    <div className="flex gap-1.5 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></span>
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
-                                        <span className="w-2 h-2 bg-blue-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                                    <div className="flex gap-1.5 bg-card p-4 rounded-2xl shadow-sm border border-border">
+                                        <span className="w-2 h-2 bg-gold rounded-full animate-bounce"></span>
+                                        <span className="w-2 h-2 bg-gold rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                                        <span className="w-2 h-2 bg-gold rounded-full animate-bounce [animation-delay:0.4s]"></span>
                                     </div>
                                 </div>
                             )}
@@ -342,7 +344,7 @@ export default function Chatbot() {
                         {/* WhatsApp CTA */}
                         {messages.length > 2 && (
                             <div className="px-5 py-2">
-                                <button 
+                                <button
                                     onClick={() => handleWhatsAppDirect()}
                                     className="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebd59] text-white py-3 rounded-2xl font-bold transition-all shadow-lg active:scale-[0.98]"
                                 >
@@ -353,19 +355,19 @@ export default function Chatbot() {
                         )}
 
                         {/* Input Area */}
-                        <div className="p-5 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+                        <div className="p-5 bg-card border-t border-border">
                             <form onSubmit={handleSend} className="flex gap-3">
                                 <input
                                     type="text"
                                     value={inputValue}
                                     onChange={(e) => setInputValue(e.target.value)}
                                     placeholder={t('placeholder')}
-                                    className="flex-grow bg-gray-100 dark:bg-gray-800 text-[15px] border-none rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-blue-500/50 transition-all dark:text-white"
+                                    className="flex-grow bg-navy-surface text-[15px] text-foreground border border-border rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-gold/50 transition-all"
                                 />
-                                <button 
+                                <button
                                     type="submit"
                                     disabled={!inputValue.trim() || isTyping}
-                                    className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white p-4 rounded-2xl shadow-xl transition-all active:scale-95"
+                                    className="bg-gold hover:bg-gold-hover disabled:opacity-50 text-gold-foreground p-4 rounded-2xl shadow-xl transition-all active:scale-95"
                                 >
                                     <Send size={22} />
                                 </button>

@@ -10,14 +10,14 @@ export default function ImpressumPage() {
             <div className="fixed inset-0 w-full h-full -z-10">
                 <Image 
                     src="/impressum-hero.png" 
-                    alt="Impressum Zusammen Umzüge" 
+                    alt="Impressum Alpharaum" 
                     fill 
                     className="object-cover object-center scale-105"
                     quality={100}
                     priority
                 />
                 {/* Deep Overlay to keep it professional and not 'in your face' */}
-                <div className="absolute inset-0 bg-gray-950/80 backdrop-blur-[4px]"></div>
+                <div className="absolute inset-0 bg-[#0B1522]/85 backdrop-blur-[4px]"></div>
             </div>
 
             {/* Scrollable Content Area */}
@@ -26,20 +26,20 @@ export default function ImpressumPage() {
                     <h1 className="text-4xl md:text-5xl lg:text-6xl uppercase tracking-[0.2em] font-light text-white drop-shadow-2xl">
                         {t('imprintTitle')}
                     </h1>
-                    <div className="w-20 h-1 bg-blue-500 mx-auto mt-8 opacity-70"></div>
+                    <div className="w-20 h-1 bg-[#D7A33D] mx-auto mt-8 opacity-85"></div>
                 </div>
 
-                <p className="text-gray-400 mb-10 italic text-center text-sm md:text-base font-light tracking-wide max-w-2xl mx-auto">
+                <p className="text-gray-300 mb-10 italic text-center text-sm md:text-base font-light tracking-wide max-w-2xl mx-auto">
                     {t('contentNotice')}
                 </p>
 
                 {/* Glassmorphism Content Box */}
-                <div className="bg-black/40 backdrop-blur-2xl p-8 md:p-12 rounded-3xl shadow-2xl border border-white/10 space-y-10 text-gray-300">
+                <div className="bg-[#0B2742]/55 backdrop-blur-2xl p-8 md:p-12 rounded-3xl shadow-2xl border border-[#D7A33D]/20 space-y-10 text-gray-200">
 
                     <section className="group">
-                        <h2 className="text-xl font-medium mb-3 text-white uppercase tracking-wider group-hover:text-blue-400 transition-colors">Angaben gemäß § 5 TMG</h2>
+                        <h2 className="text-xl font-medium mb-3 text-white uppercase tracking-wider group-hover:text-[#D7A33D] transition-colors">Angaben gemäß § 5 TMG</h2>
                         <p className="leading-relaxed font-light text-lg">
-                            <strong className="text-white font-normal">Zusammen Umzüge</strong><br />
+                            <strong className="text-white font-normal">Alpharaum</strong><br />
                             Inhaber: Mustapha Benlaaouni<br />
                             Zehnthofstraße 55<br />
                             55252 Mainz-Kastel

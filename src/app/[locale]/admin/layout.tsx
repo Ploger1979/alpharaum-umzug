@@ -18,7 +18,7 @@ export default async function AdminLayout({
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <div className="min-h-screen bg-background text-foreground">
             {/* We can add a shared Admin Header here if we want, or keep it per page. 
                 For now, we just wrap the children to ensure auth. */}
             {children}

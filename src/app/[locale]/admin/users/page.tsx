@@ -94,19 +94,19 @@ export default function AdminUsersPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-[#0f172a] p-4 md:p-8 font-sans text-gray-900 dark:text-white transition-all duration-300">
+        <div className="min-h-screen bg-background p-4 md:p-8 font-sans text-foreground transition-all duration-300">
 
             {/* Header */}
             <div className="max-w-6xl mx-auto mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <h1 className="text-3xl font-bold text-gray-800 dark:text-[#FFC107] flex items-center gap-3 transition-colors">
-                    <Shield size={32} className="text-[#FFC107]" />
+                <h1 className="text-3xl font-bold text-foreground dark:text-gold flex items-center gap-3 transition-colors">
+                    <Shield size={32} className="text-gold" />
                     {t('title')}
                 </h1>
-                <Link href={`/${locale}/admin/requests`} className="px-4 py-2 border border-gray-300 dark:border-[#FFC107] text-gray-700 dark:text-[#FFC107] rounded hover:bg-[#FFC107] hover:text-black transition flex items-center gap-2">
+                <Link href={`/${locale}/admin/requests`} className="px-4 py-2 border border-border dark:border-gold text-foreground dark:text-gold rounded hover:bg-gold hover:text-gold-foreground transition flex items-center gap-2">
                     <ArrowLeft size={18} className="rtl:rotate-180" />
                     {t('backToDashboard')}
                 </Link>
-                <Link href={`/${locale}/admin/requests`} className="px-4 py-2 bg-[#FFC107] text-black font-bold rounded hover:bg-[#ffb300] transition flex items-center gap-2">
+                <Link href={`/${locale}/admin/requests`} className="px-4 py-2 bg-gold hover:bg-gold-hover text-gold-foreground font-bold rounded transition flex items-center gap-2">
                     <Shield size={18} />
                     Anfragen verwalten
                 </Link>
@@ -115,33 +115,33 @@ export default function AdminUsersPage() {
             <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
 
                 {/* List of Users */}
-                <div className="bg-white dark:bg-[#1e293b] rounded-xl p-6 shadow-xl border border-gray-200 dark:border-gray-700 order-2 md:order-1 transition-colors">
-                    <h2 className="text-xl font-bold text-gray-800 dark:text-[#FFC107] mb-6 flex items-center gap-2">
-                        <Shield size={24} className="text-[#FFC107]" />
+                <div className="bg-card rounded-xl p-6 shadow-xl border border-border order-2 md:order-1 transition-colors">
+                    <h2 className="text-xl font-bold text-foreground dark:text-gold mb-6 flex items-center gap-2">
+                        <Shield size={24} className="text-gold" />
                         {t('listTitle')}
                     </h2>
 
                     {loading ? (
                         <div className="flex justify-center py-8">
-                            <Loader2 className="animate-spin text-[#FFC107]" size={32} />
+                            <Loader2 className="animate-spin text-gold" size={32} />
                         </div>
                     ) : (
                         <div className="space-y-4">
                             {users.map((user) => (
-                                <div key={user._id} className="bg-gray-50 dark:bg-[#334155] p-4 rounded-lg flex justify-between items-center border border-gray-200 dark:border-gray-600 hover:border-[#FFC107] dark:hover:border-[#FFC107] transition group">
+                                <div key={user._id} className="bg-background p-4 rounded-lg flex justify-between items-center border border-border hover:border-gold transition group">
                                     <div>
-                                        <p className="font-bold text-gray-900 dark:text-white text-lg">{user.name}</p>
-                                        <p className="text-gray-500 dark:text-gray-400 text-sm">{user.email}</p>
-                                        <p className="text-gray-500 dark:text-gray-500 text-xs mt-1 flex items-center gap-1">
+                                        <p className="font-bold text-foreground text-lg">{user.name}</p>
+                                        <p className="text-muted-foreground text-sm">{user.email}</p>
+                                        <p className="text-muted-foreground text-xs mt-1 flex items-center gap-1">
                                             <Calendar size={12} />
                                             {new Date(user.createdAt).toLocaleDateString()}
-                                            <span className="ltr:ml-2 rtl:mr-2 px-2 py-0.5 bg-[#FFC107] text-black rounded text-[10px] font-bold uppercase">{user.role || 'admin'}</span>
+                                            <span className="ltr:ml-2 rtl:mr-2 px-2 py-0.5 bg-gold text-gold-foreground rounded text-[10px] font-bold uppercase">{user.role || 'admin'}</span>
                                         </p>
                                     </div>
                                     <button
                                         onClick={() => handleDelete(user._id)}
                                         disabled={actionLoading}
-                                        className="p-2 text-gray-400 dark:text-gray-500 hover:text-red-500 hover:bg-red-100 dark:hover:bg-red-900/20 rounded transition opacity-100 md:opacity-0 group-hover:opacity-100"
+                                        className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-100 dark:hover:bg-red-900/20 rounded transition opacity-100 md:opacity-0 group-hover:opacity-100"
                                         title={t('delete')}
                                     >
                                         <Trash2 size={20} />
@@ -149,44 +149,44 @@ export default function AdminUsersPage() {
                                 </div>
                             ))}
                             {users.length === 0 && (
-                                <p className="text-center text-gray-400 py-4">No users found.</p>
+                                <p className="text-center text-muted-foreground py-4">No users found.</p>
                             )}
                         </div>
                     )}
                 </div>
 
                 {/* Add New User Form */}
-                <div className="bg-white dark:bg-[#1e293b] rounded-xl p-6 shadow-xl border border-gray-200 dark:border-gray-700 h-fit order-1 md:order-2 transition-colors">
-                    <h2 className="text-xl font-bold text-gray-800 dark:text-[#FFC107] mb-6 flex items-center gap-2">
-                        <UserPlus size={24} className="text-[#FFC107]" />
+                <div className="bg-card rounded-xl p-6 shadow-xl border border-border h-fit order-1 md:order-2 transition-colors">
+                    <h2 className="text-xl font-bold text-foreground dark:text-gold mb-6 flex items-center gap-2">
+                        <UserPlus size={24} className="text-gold" />
                         {t('addTitle')}
                     </h2>
 
                     <form onSubmit={handleAdd} className="space-y-5">
                         <div>
-                            <label className="block text-gray-600 dark:text-gray-300 mb-2 text-sm font-medium">{t('name')}</label>
+                            <label className="block text-muted-foreground mb-2 text-sm font-medium">{t('name')}</label>
                             <input
                                 type="text"
                                 value={newName}
                                 onChange={(e) => setNewName(e.target.value)}
                                 required
-                                className="w-full bg-gray-50 dark:bg-[#0f172a] border border-gray-300 dark:border-gray-600 rounded-lg p-3 text-gray-900 dark:text-white focus:border-[#FFC107] focus:ring-1 focus:ring-[#FFC107] focus:outline-none transition"
+                                className="w-full bg-background border border-border rounded-lg p-3 text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition"
                                 placeholder="Name"
                             />
                         </div>
                         <div>
-                            <label className="block text-gray-600 dark:text-gray-300 mb-2 text-sm font-medium">{t('email')}</label>
+                            <label className="block text-muted-foreground mb-2 text-sm font-medium">{t('email')}</label>
                             <input
                                 type="email"
                                 value={newEmail}
                                 onChange={(e) => setNewEmail(e.target.value)}
                                 required
-                                className="w-full bg-gray-50 dark:bg-[#0f172a] border border-gray-300 dark:border-gray-600 rounded-lg p-3 text-gray-900 dark:text-white focus:border-[#FFC107] focus:ring-1 focus:ring-[#FFC107] focus:outline-none transition"
+                                className="w-full bg-background border border-border rounded-lg p-3 text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition"
                                 placeholder="name@example.com"
                             />
                         </div>
                         <div>
-                            <label className="block text-gray-600 dark:text-gray-300 mb-2 text-sm font-medium">{t('password')}</label>
+                            <label className="block text-muted-foreground mb-2 text-sm font-medium">{t('password')}</label>
                             <div className="relative">
                                 <input
                                     type={showPassword ? "text" : "password"}
@@ -194,7 +194,7 @@ export default function AdminUsersPage() {
                                     onChange={(e) => setNewPassword(e.target.value)}
                                     required
                                     minLength={6}
-                                    className="w-full bg-gray-50 dark:bg-[#0f172a] border border-gray-300 dark:border-gray-600 rounded-lg p-3 text-gray-900 dark:text-white focus:border-[#FFC107] focus:ring-1 focus:ring-[#FFC107] focus:outline-none transition ltr:pr-10 rtl:pl-10"
+                                    className="w-full bg-background border border-border rounded-lg p-3 text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition ltr:pr-10 rtl:pl-10"
                                     placeholder="••••••"
                                 />
                                 <button
@@ -225,7 +225,7 @@ export default function AdminUsersPage() {
                         <button
                             type="submit"
                             disabled={actionLoading}
-                            className="w-full bg-[#FFC107] hover:bg-[#ffb300] text-black font-bold py-3 rounded-lg transition shadow-lg flex justify-center items-center gap-2 mt-4"
+                            className="w-full bg-gold hover:bg-gold-hover text-gold-foreground font-bold py-3 rounded-lg transition shadow-lg flex justify-center items-center gap-2 mt-4"
                         >
                             {actionLoading ? <Loader2 className="animate-spin" size={20} /> : t('addBtn')}
                         </button>

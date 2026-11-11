@@ -8,6 +8,7 @@ import Cookies from 'js-cookie';
 import { useRouter, useSearchParams } from 'next/navigation';
 import AddressAutocomplete from './AddressAutocomplete';
 import { formatGermanAddress } from '@/lib/address-formatter';
+import { BRAND } from '@/lib/brand';
 
 const defaultServices = [
     { name: 'Umzugskartons', included: true },
@@ -34,7 +35,7 @@ export default function OfferGenerator() {
     const [customerPhone, setCustomerPhone] = useState('');
     const [customerEmail, setCustomerEmail] = useState('');
 
-    const COMPANY_TAX_ID = '040 805 34168';
+    const COMPANY_TAX_ID = BRAND.taxId;
 
     // Route & Move Details
     const [fromAddress, setFromAddress] = useState('');
@@ -55,7 +56,7 @@ export default function OfferGenerator() {
     const [offerNr, setOfferNr] = useState('');
     const [offerId, setOfferId] = useState('');
     const [viewingType, setViewingType] = useState('besichtigung_vor_ort');
-    const [greetingText, setGreetingText] = useState('Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihr Vertrauen in Zusammen Umzüge. Basierend auf unseren Besprechungen erhalten Sie hiermit Ihr persönliches Umzugsangebot.');
+    const [greetingText, setGreetingText] = useState(`Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihr Vertrauen in ${BRAND.name}. Basierend auf unseren Besprechungen erhalten Sie hiermit Ihr persönliches Umzugsangebot.`);
 
     const [includedServices, setIncludedServices] = useState(defaultServices);
 
@@ -253,9 +254,9 @@ export default function OfferGenerator() {
             return;
         }
         
-        const LIVE_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zusammenumzuege.de';
+        const LIVE_DOMAIN = BRAND.websiteUrl;
         const publicLink = `${LIVE_DOMAIN}/${locale}/angebot/${offerId}`;
-        const msg = `Guten Tag ${customerName},\n\nvielen Dank für Ihr Vertrauen. Hier ist Ihr persönliches Festpreis-Umzugsangebot (Nr. ${offerNr}).\nSie können es unter folgendem Link sicher online ansehen und als PDF herunterladen:\n${publicLink}\n\nBei Fragen stehen wir Ihnen gerne zur Verfügung!\n\nIhr Team von Zusammen Umzüge`;
+        const msg = `Guten Tag ${customerName},\n\nvielen Dank für Ihr Vertrauen. Hier ist Ihr persönliches Festpreis-Umzugsangebot (Nr. ${offerNr}).\nSie können es unter folgendem Link sicher online ansehen und als PDF herunterladen:\n${publicLink}\n\nBei Fragen stehen wir Ihnen gerne zur Verfügung!\n\nIhr Team von ${BRAND.name}`;
         
         let targetPhone = customerPhone.replace(/[^0-9+]/g, '');
         if (targetPhone.startsWith('0')) {
@@ -342,15 +343,15 @@ export default function OfferGenerator() {
 
             {/* Header / Navigation */}
             <div className="max-w-7xl mx-auto mb-6 flex flex-col sm:flex-row justify-between items-center gap-4 print:hidden">
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-[#16a34a] flex items-center gap-2">
-                    <Printer className="text-[#16a34a]" />
+                <h1 className="text-2xl font-bold text-foreground dark:text-gold flex items-center gap-2">
+                    <Printer className="text-gold" />
                     Umzugsangebot erstellen
                 </h1>
                 <div className="flex flex-wrap justify-center gap-3 w-full sm:w-auto">
                     {/* Back to Dashboard Button for Admins */}
                     <Link
                         href={`/${locale}/admin/requests`}
-                        className="px-4 py-2 bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700 rounded-lg flex items-center gap-2 transition font-medium shadow-sm border border-gray-300 dark:border-gray-700"
+                        className="px-4 py-2 bg-card text-foreground hover:bg-navy-surface rounded-lg flex items-center gap-2 transition font-medium shadow-sm border border-border"
                         title="Back to Dashboard"
                     >
                         <ArrowLeft size={18} />
@@ -360,7 +361,7 @@ export default function OfferGenerator() {
                     {/* Action Buttons */}
                     <button
                         onClick={handleWhatsAppShare}
-                        className="px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
+                        className="px-4 py-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
                         title="Teilen via WhatsApp"
                     >
                         <MessageCircle size={18} />
@@ -368,23 +369,23 @@ export default function OfferGenerator() {
                     <button
                         onClick={handleEmailShare}
                         disabled={isSendingEmail}
-                        className={`px-4 py-2 text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition ${isSendingEmail ? 'bg-gray-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'}`}
+                        className={`px-4 py-2 text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition ${isSendingEmail ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#0B2742] hover:bg-[#14375A] border border-[#D7A33D]/40'}`}
                         title="Teilen via E-Mail"
                     >
-                        <Mail size={18} />
+                        <Mail size={18} className="text-[#D7A33D]" />
                         {isSendingEmail && <span className="text-sm">...</span>}
                     </button>
                     
                     <button
                         onClick={handleSave}
-                        className="px-6 py-2 bg-[#16a34a] hover:bg-green-700 text-white font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105 ml-2"
+                        className="px-6 py-2 bg-[#0B2742] hover:bg-[#14375A] text-white font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105 ml-2"
                     >
-                        <Save size={18} />
+                        <Save size={18} className="text-[#D7A33D]" />
                         <span className="hidden sm:inline">Speichern</span>
                     </button>
                     <button
                         onClick={handlePrint}
-                        className="px-6 py-2 bg-[#FFC107] hover:bg-[#ffb300] text-black font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105"
+                        className="px-6 py-2 bg-[#D7A33D] hover:bg-[#C28D28] text-[#0B2742] font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105"
                     >
                         <Printer size={18} />
                         <span className="hidden sm:inline">Drucken / PDF</span>
@@ -456,75 +457,75 @@ export default function OfferGenerator() {
                     </div>
 
                     {/* Move Route & Details */}
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide flex items-center gap-2">
-                            <Truck size={16} className="text-[#16a34a]" /> Umzugsdaten / Route (Von → Nach)
+                    <div className="space-y-3 p-4 bg-background rounded-lg border border-border">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide flex items-center gap-2">
+                            <Truck size={16} className="text-gold" /> Umzugsdaten / Route (Von → Nach)
                         </h3>
                         
                         {/* Beladeadresse (Von) */}
-                        <div className="space-y-2 border-l-2 border-blue-500 pl-3">
-                            <label className="text-xs font-semibold text-gray-700 dark:text-gray-300 block">Auszug (Beladeadresse)</label>
+                        <div className="space-y-2 border-l-2 border-[#0B2742] dark:border-gold pl-3">
+                            <label className="text-xs font-semibold text-foreground block">Auszug (Beladeadresse)</label>
                             <AddressAutocomplete 
                                 placeholder="Adresse Beladeort..." 
                                 value={fromAddress} 
                                 onChange={(val: string) => setFromAddress(val)} 
                                 rows={1} 
-                                className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" 
+                                className="w-full bg-card border border-border rounded p-2 text-sm text-foreground focus:outline-none" 
                             />
                             <div className="grid grid-cols-2 gap-2">
-                                <input type="text" value={floorFrom} onChange={e => setFloorFrom(e.target.value)} placeholder="Etage (z.B. 2. OG)" className="bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-xs text-gray-900 dark:text-white focus:outline-none" />
-                                <label className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300 cursor-pointer">
-                                    <input type="checkbox" checked={elevatorFrom} onChange={e => setElevatorFrom(e.target.checked)} className="w-4 h-4 text-[#16a34a] rounded" />
+                                <input type="text" value={floorFrom} onChange={e => setFloorFrom(e.target.value)} placeholder="Etage (z.B. 2. OG)" className="bg-card border border-border rounded p-2 text-xs text-foreground focus:outline-none" />
+                                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                                    <input type="checkbox" checked={elevatorFrom} onChange={e => setElevatorFrom(e.target.checked)} className="w-4 h-4 accent-[#D7A33D] rounded" />
                                     Aufzug vorhanden
                                 </label>
                             </div>
                         </div>
 
                         {/* Entladeadresse (Nach) */}
-                        <div className="space-y-2 border-l-2 border-green-500 pl-3 pt-2">
-                            <label className="text-xs font-semibold text-gray-700 dark:text-gray-300 block">Einzug (Entladeadresse)</label>
+                        <div className="space-y-2 border-l-2 border-gold pl-3 pt-2">
+                            <label className="text-xs font-semibold text-foreground block">Einzug (Entladeadresse)</label>
                             <AddressAutocomplete 
                                 placeholder="Adresse Entladeort..." 
                                 value={toAddress} 
                                 onChange={(val: string) => setToAddress(val)} 
                                 rows={1} 
-                                className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" 
+                                className="w-full bg-card border border-border rounded p-2 text-sm text-foreground focus:outline-none" 
                             />
                             <div className="grid grid-cols-2 gap-2">
-                                <input type="text" value={floorTo} onChange={e => setFloorTo(e.target.value)} placeholder="Etage (z.B. 1. OG)" className="bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-xs text-gray-900 dark:text-white focus:outline-none" />
-                                <label className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300 cursor-pointer">
-                                    <input type="checkbox" checked={elevatorTo} onChange={e => setElevatorTo(e.target.checked)} className="w-4 h-4 text-[#16a34a] rounded" />
+                                <input type="text" value={floorTo} onChange={e => setFloorTo(e.target.value)} placeholder="Etage (z.B. 1. OG)" className="bg-card border border-border rounded p-2 text-xs text-foreground focus:outline-none" />
+                                <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+                                    <input type="checkbox" checked={elevatorTo} onChange={e => setElevatorTo(e.target.checked)} className="w-4 h-4 accent-[#D7A33D] rounded" />
                                     Aufzug vorhanden
                                 </label>
                             </div>
                         </div>
 
                         {/* Entfernung / Strecke */}
-                        <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
-                            <label className="text-xs font-semibold text-gray-700 dark:text-gray-300 block mb-1">Fahrstrecke / Entfernung (ca. km)</label>
+                        <div className="pt-2 border-t border-border">
+                            <label className="text-xs font-semibold text-foreground block mb-1">Fahrstrecke / Entfernung (ca. km)</label>
                             <input 
                                 type="text" 
                                 value={distance} 
                                 onChange={e => setDistance(e.target.value)} 
                                 placeholder="z.B. ca. 35 km" 
-                                className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-xs text-gray-900 dark:text-white focus:outline-none" 
+                                className="w-full bg-card border border-border rounded p-2 text-xs text-foreground focus:outline-none" 
                             />
                         </div>
                     </div>
 
                     {/* Texts */}
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Texte</h3>
-                        <textarea value={greetingText} onChange={e => setGreetingText(e.target.value)} placeholder="Begrüßungstext" rows={3} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                    <div className="space-y-3 p-4 bg-background rounded-lg border border-border">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Texte</h3>
+                        <textarea value={greetingText} onChange={e => setGreetingText(e.target.value)} placeholder="Begrüßungstext" rows={3} className="w-full bg-card border border-border rounded p-2 text-sm text-foreground focus:outline-none" />
                     </div>
 
                     {/* Services */}
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Inkludierte Leistungen</h3>
+                    <div className="space-y-3 p-4 bg-background rounded-lg border border-border">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Inkludierte Leistungen</h3>
                         <div className="grid grid-cols-2 gap-2">
                             {includedServices.map((service, idx) => (
-                                <label key={idx} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
-                                    <input type="checkbox" checked={service.included} onChange={() => toggleService(idx)} className="w-4 h-4 text-[#16a34a] rounded focus:ring-[#16a34a]" />
+                                <label key={idx} className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
+                                    <input type="checkbox" checked={service.included} onChange={() => toggleService(idx)} className="w-4 h-4 accent-[#D7A33D] rounded focus:ring-gold" />
                                     {service.name}
                                 </label>
                             ))}
@@ -532,31 +533,31 @@ export default function OfferGenerator() {
                     </div>
 
                     {/* Inventory */}
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Inventarliste</h3>
+                    <div className="space-y-3 p-4 bg-background rounded-lg border border-border">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Inventarliste</h3>
                         <div className="flex flex-wrap gap-2">
                             {inventoryList.map((item, idx) => (
-                                <div key={idx} className="bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 px-2 py-1 rounded text-sm flex items-center gap-2 text-gray-800 dark:text-white">
+                                <div key={idx} className="bg-card border border-border px-2 py-1 rounded text-sm flex items-center gap-2 text-foreground">
                                     {item}
                                     <button onClick={() => removeInventoryItem(idx)} className="text-red-500 hover:text-red-700"><Trash2 size={14}/></button>
                                 </div>
                             ))}
                         </div>
                         <div className="flex gap-2">
-                            <input type="text" value={newInventoryItem} onChange={e => setNewInventoryItem(e.target.value)} onKeyPress={e => e.key === 'Enter' && addInventoryItem()} placeholder="Neues Element..." className="flex-1 bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-1 text-sm focus:outline-none text-gray-900 dark:text-white" />
-                            <button onClick={addInventoryItem} className="bg-[#16a34a] text-white px-2 rounded"><Plus size={16}/></button>
+                            <input type="text" value={newInventoryItem} onChange={e => setNewInventoryItem(e.target.value)} onKeyPress={e => e.key === 'Enter' && addInventoryItem()} placeholder="Neues Element..." className="flex-1 bg-card border border-border rounded p-1 text-sm focus:outline-none text-foreground" />
+                            <button onClick={addInventoryItem} className="bg-gold text-gold-foreground px-2 rounded"><Plus size={16}/></button>
                         </div>
                     </div>
 
                     {/* Pricing */}
-                    <div className="space-y-4 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Preise & Optionen</h3>
+                    <div className="space-y-4 p-4 bg-background rounded-lg border border-border">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Preise & Optionen</h3>
                         
-                        <div className="space-y-2 border-l-2 border-[#16a34a] pl-3 mb-4">
-                            <h4 className="text-sm font-semibold text-gray-800 dark:text-gray-200">Festpreis</h4>
+                        <div className="space-y-2 border-l-2 border-gold pl-3 mb-4">
+                            <h4 className="text-sm font-semibold text-foreground">Festpreis</h4>
                             <div className="flex items-center gap-2">
-                                <span className="text-sm text-gray-500">Preis (€):</span>
-                                <input type="number" value={fixedPrice} onChange={e => setFixedPrice(Number(e.target.value))} className="w-40 bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white font-bold" />
+                                <span className="text-sm text-muted-foreground">Preis (€):</span>
+                                <input type="number" value={fixedPrice} onChange={e => setFixedPrice(Number(e.target.value))} className="w-40 bg-card border border-border rounded p-2 text-sm text-foreground font-bold" />
                             </div>
                         </div>
 
@@ -601,13 +602,13 @@ export default function OfferGenerator() {
                         </button>
                         <button 
                             onClick={handlePrint} 
-                            className="bg-[#FFC107] p-4 rounded-full shadow-xl flex items-center justify-center text-black transform hover:scale-110 transition-transform"
+                            className="bg-[#D7A33D] p-4 rounded-full shadow-xl flex items-center justify-center text-[#0B2742] transform hover:scale-110 transition-transform"
                         >
                             <Printer size={24} />
                         </button>
                         <button 
                             onClick={handleSave} 
-                            className="bg-[#16a34a] p-4 rounded-full shadow-xl flex items-center justify-center text-white transform hover:scale-110 transition-transform"
+                            className="bg-[#0B2742] p-4 rounded-full shadow-xl flex items-center justify-center text-[#D7A33D] border border-[#D7A33D]/40 transform hover:scale-110 transition-transform"
                         >
                             <Save size={24} />
                         </button>
@@ -650,11 +651,11 @@ export default function OfferGenerator() {
                     {/* WATERMARK */}
                     <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden print:overflow-visible">
                         <img
-                            src="/logo-new-Circle-Ohne-bg.png"
+                            src={BRAND.logos.emblemLight}
                             alt="Watermark"
                             style={{
                                 width: '62%',
-                                opacity: 0.07,
+                                opacity: 0.06,
                                 filter: 'grayscale(20%)',
                                 transform: 'translateY(12%)',
                             }}
@@ -664,24 +665,24 @@ export default function OfferGenerator() {
                     {/* Wrap content in flex-col for screen (to push footer down), but block for print (for natural page breaks) */}
                     <div className="relative z-10 flex flex-col h-full print:block">
                         {/* Header: Logo & Company */}
-                        <div className="relative flex justify-between items-start border-b-4 border-[#16a34a] pb-6 mb-8 print:pb-2 print:mb-4">
+                        <div className="relative flex justify-between items-start border-b-4 border-[#D7A33D] pb-6 mb-8 print:pb-2 print:mb-4">
                             <div className="flex flex-col justify-start mt-2 z-10">
                                 <p className="text-xs text-gray-600 leading-tight">
-                                    <strong className="text-sm text-[#16a34a]">Zusammen Umzüge</strong><br />
-                                    Ihr zuverlässiger Partner.<br />
-                                    Zehnthofstrasse 55<br />
-                                    55252 Wiesbaden
+                                    <strong className="text-sm text-[#0B2742]">{BRAND.name}</strong><br />
+                                    {BRAND.tagline}<br />
+                                    {BRAND.address.street}<br />
+                                    {BRAND.address.city}
                                 </p>
                             </div>
                             <div className="absolute left-1/2 -translate-x-1/2 top-0 flex justify-center items-start">
-                                <img src="/Logo-Mit-Webseite-Circle.png" alt="Zusammen Umzüge" className="h-28 w-auto object-contain drop-shadow-sm" />
+                                <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-28 w-auto object-contain drop-shadow-sm" />
                             </div>
                             <div className="text-end z-10">
-                                <h1 className="text-xl font-extrabold text-[#16a34a] uppercase tracking-wider mb-2 whitespace-nowrap">UMZUGSANGEBOT</h1>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#16a34a]">Angebots-Nr.:</span> <span className="text-black text-lg">{offerNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span></p>
-                                <p className="text-sm font-bold text-[#16a34a] whitespace-nowrap">Steuer-Nr.: <span className="text-black">{COMPANY_TAX_ID}</span></p>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#16a34a]">Datum:</span> <span className="text-black">{new Date(offerDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span></p>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#16a34a]">Gültig bis:</span> <span className="text-black">{new Date(validUntil).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span></p>
+                                <h1 className="text-xl font-extrabold text-[#0B2742] uppercase tracking-wider mb-2 whitespace-nowrap">UMZUGSANGEBOT</h1>
+                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">Angebots-Nr.:</span> <span className="text-black text-lg">{offerNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span></p>
+                                <p className="text-sm font-bold text-[#0B2742] whitespace-nowrap">Steuer-Nr.: <span className="text-black">{COMPANY_TAX_ID}</span></p>
+                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">Datum:</span> <span className="text-black">{new Date(offerDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span></p>
+                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">Gültig bis:</span> <span className="text-black">{new Date(validUntil).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span></p>
                             </div>
                         </div>
 
@@ -704,10 +705,10 @@ export default function OfferGenerator() {
                         </div>
 
                         {/* Umzugsdaten / Route (Von -> Nach) */}
-                        <div className="bg-transparent border-s-4 border-[#16a34a] p-4 print:p-2.5 mb-6 print:mb-3 rounded-e-lg bg-green-50/20">
-                            <div className="flex justify-between items-center mb-2 print:mb-1 border-b border-[#16a34a]/20 pb-1.5">
-                                <h3 className="text-xs font-bold text-[#16a34a] uppercase flex items-center gap-2">
-                                    <Truck size={14} /> Umzugsdaten / Route
+                        <div className="border-s-4 border-[#D7A33D] p-4 print:p-2.5 mb-6 print:mb-3 rounded-e-lg bg-[#F6F8FB]">
+                            <div className="flex justify-between items-center mb-2 print:mb-1 border-b border-[#0B2742]/15 pb-1.5">
+                                <h3 className="text-xs font-bold text-[#0B2742] uppercase flex items-center gap-2">
+                                    <Truck size={14} className="text-[#D7A33D]" /> Umzugsdaten / Route
                                 </h3>
                                 <div className="flex items-center gap-4 text-xs font-semibold text-gray-700">
                                     {moveDate && (
@@ -725,7 +726,7 @@ export default function OfferGenerator() {
                                 </div>
                             </div>
                             <div className="grid grid-cols-2 gap-x-6 gap-y-2 print:gap-y-1 text-sm print:text-[13px] text-gray-800 pt-0.5">
-                                <div className="flex flex-col border-b sm:border-b-0 border-[#16a34a]/20 pb-1 sm:pb-0">
+                                <div className="flex flex-col border-b sm:border-b-0 border-[#0B2742]/15 pb-1 sm:pb-0">
                                     <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Beladeadresse (Auszug):</span>
                                     <span className="font-medium whitespace-pre-line text-gray-900">{fromAddress || 'Keine Angabe'}</span>
                                     <span className="text-xs text-gray-600 mt-0.5 font-semibold">
@@ -743,8 +744,8 @@ export default function OfferGenerator() {
                         </div>
 
                         <div className="mb-6 print:mb-3 text-center">
-                            <h2 className="text-2xl font-bold text-gray-800 uppercase tracking-wide">Ihr persönliches Umzugsangebot</h2>
-                            <p className="text-[#16a34a] font-semibold">{getSubtitle()}</p>
+                            <h2 className="text-2xl font-bold text-[#0B2742] uppercase tracking-wide">Ihr persönliches Umzugsangebot</h2>
+                            <p className="text-[#D7A33D] font-bold">{getSubtitle()}</p>
                         </div>
 
                         <div className="mb-6 print:mb-3 text-sm text-gray-800 leading-relaxed whitespace-pre-line">
@@ -754,18 +755,18 @@ export default function OfferGenerator() {
                         {/* Two Column Layout for Services and Inventory */}
                         <div className="grid grid-cols-2 gap-8 print:gap-4 mb-8 print:mb-4">
                             <div>
-                                <h4 className="font-bold text-[#16a34a] uppercase text-sm mb-3 border-b-2 border-gray-200 pb-1">Inkludierte Leistungen</h4>
+                                <h4 className="font-bold text-[#0B2742] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inkludierte Leistungen</h4>
                                 <ul className="text-sm text-gray-700 space-y-2">
                                     {includedServices.filter(s => s.included).map((service, idx) => (
                                         <li key={idx} className="flex items-start gap-2">
-                                            <CheckCircle2 size={16} className="text-[#16a34a] flex-shrink-0 mt-0.5" />
+                                            <CheckCircle2 size={16} className="text-[#D7A33D] flex-shrink-0 mt-0.5" />
                                             <span>{service.name}</span>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
                             <div>
-                                <h4 className="font-bold text-[#16a34a] uppercase text-sm mb-3 border-b-2 border-gray-200 pb-1">Inventarliste (Auszug)</h4>
+                                <h4 className="font-bold text-[#0B2742] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inventarliste (Auszug)</h4>
                                 <ul className="text-sm text-gray-700 space-y-1 list-disc list-inside">
                                     {inventoryList.map((item, idx) => (
                                         <li key={idx}>{item}</li>
@@ -776,13 +777,13 @@ export default function OfferGenerator() {
 
                         {/* Pricing Box */}
                         <div className="flex justify-end mb-8 print:mb-2 avoid-break-inside">
-                            <div className="border border-[#16a34a] rounded-lg p-3 bg-green-50/40 w-full max-w-[280px] shadow-sm">
-                                <h5 className="font-bold text-lg text-[#16a34a] mb-2">Ihr Festpreis</h5>
-                                <div className="pt-2 border-t border-[#16a34a]/20">
+                            <div className="border-2 border-[#D7A33D] rounded-lg p-3 bg-[#F6F8FB] w-full max-w-[280px] shadow-sm">
+                                <h5 className="font-bold text-lg text-[#0B2742] mb-2">Ihr Festpreis</h5>
+                                <div className="pt-2 border-t border-[#D7A33D]/30">
                                     <div className="flex justify-between items-baseline">
                                         <span className="text-xs text-gray-600 font-bold uppercase tracking-widest">Gesamt</span>
                                         <div className="text-end">
-                                            <span className="text-2xl font-black text-gray-900">{fixedPrice.toFixed(2)} €</span>
+                                            <span className="text-2xl font-black text-[#0B2742]">{fixedPrice.toFixed(2)} €</span>
                                             <p className="text-[10px] text-gray-500 mt-0.5 font-medium">{taxMode === 'inkl_mwst' ? 'inkl. 19% MwSt.' : 'zzgl. 19% MwSt.'}</p>
                                         </div>
                                     </div>
@@ -805,19 +806,19 @@ export default function OfferGenerator() {
                             <div className="mt-6 pt-6 print:mt-1 print:pt-1 border-t border-gray-200">
                                 <div className="flex justify-between items-center bg-transparent p-4 print:p-2 print:py-1.5 rounded-lg border border-gray-200 text-xs print:text-[12px] text-gray-500">
                                     <div>
-                                        <h4 className="font-extrabold text-[#16a34a] uppercase mb-2 text-sm">Bankverbindung</h4>
-                                        <p className="font-bold text-gray-900 text-sm">Mustapha Benlaaouni</p>
-                                        <p className="font-bold text-gray-900 text-sm mb-2">Commerzbank AG</p>
-                                        <div className="font-mono bg-white border border-[#16a34a]/30 py-2 px-3 rounded text-black font-extrabold inline-block whitespace-nowrap text-xs tracking-wider shadow-sm">
-                                            IBAN: DE25 5504 0022 0231 4730 00
+                                        <h4 className="font-extrabold text-[#0B2742] uppercase mb-2 text-sm">Bankverbindung</h4>
+                                        <p className="font-bold text-gray-900 text-sm">{BRAND.bank.accountHolder}</p>
+                                        <p className="font-bold text-gray-900 text-sm mb-2">{BRAND.bank.bankName}</p>
+                                        <div className="font-mono bg-white border border-[#D7A33D]/50 py-2 px-3 rounded text-[#0B2742] font-extrabold inline-block whitespace-nowrap text-xs tracking-wider shadow-sm">
+                                            IBAN: {BRAND.bank.iban}
                                         </div>
                                     </div>
                                     <div className="text-end">
                                         <h4 className="font-extrabold text-gray-700 uppercase mb-2 print:mb-0.5 text-sm print:text-[14px]">Kontakt</h4>
-                                        <p>Telefon: <span className="text-[#16a34a] font-extrabold">+49 178 2722300</span></p>
-                                        <p>E-Mail: <span className="text-[#16a34a] font-extrabold">info@zusammen-umzuege.de</span></p>
-                                        <p>Webseite: <span className="text-[#16a34a] font-extrabold">www.zusammen-umzuege.de</span></p>
-                                        <p className="mt-4 print:mt-1 text-lg print:text-sm font-bold text-[#16a34a] italic">Wir freuen uns auf Ihren Auftrag!</p>
+                                        <p>Telefon: <span className="text-[#0B2742] font-extrabold">{BRAND.phoneIntl}</span></p>
+                                        <p>E-Mail: <span className="text-[#0B2742] font-extrabold">{BRAND.email}</span></p>
+                                        <p>Webseite: <span className="text-[#0B2742] font-extrabold">www.{BRAND.websiteDomain}</span></p>
+                                        <p className="mt-4 print:mt-1 text-lg print:text-sm font-bold text-[#D7A33D] italic">Wir freuen uns auf Ihren Auftrag!</p>
                                     </div>
                                 </div>
                             </div>

@@ -65,31 +65,31 @@ export async function POST(req: NextRequest) {
             <style>
                 * { margin: 0; padding: 0; box-sizing: border-box; }
                 body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; }
-                .wrapper { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
-                .header { background: linear-gradient(135deg, #1a2d5a 0%, #d97706 100%); padding: 32px 40px; text-align: center; }
-                .logo-text { font-size: 22px; font-weight: 900; color: #fcd34d; display: block; margin-bottom: 8px; letter-spacing: 0.5px; }
+                .wrapper { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(11,39,66,0.10); }
+                .header { background: linear-gradient(135deg, #0B1522 0%, #0B2742 100%); border-bottom: 4px solid #D7A33D; padding: 32px 40px; text-align: center; }
+                .logo-text { font-size: 22px; font-weight: 900; color: #D7A33D; display: block; margin-bottom: 8px; letter-spacing: 0.12em; }
                 .header h1 { color: #fff; font-size: 22px; font-weight: 700; }
-                .header p { color: rgba(255,255,255,0.80); font-size: 13px; margin-top: 6px; }
+                .header p { color: rgba(241,245,249,0.80); font-size: 13px; margin-top: 6px; }
                 .body { padding: 36px 40px; }
-                .badge { display: inline-block; background: #fef3c7; color: #d97706; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 24px; }
+                .badge { display: inline-block; background: #fef3c7; color: #0B2742; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-bottom: 24px; }
                 .grid-2 { display: flex; gap: 16px; margin-bottom: 20px; }
                 .grid-2 > div { flex: 1; }
                 .field { margin-bottom: 20px; }
                 .field-label { font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-                .field-value { font-size: 15px; color: #1f2937; font-weight: 500; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 14px; }
-                .message-box { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; padding: 16px 18px; font-size: 15px; color: #1f2937; line-height: 1.75; white-space: pre-wrap; }
+                .field-value { font-size: 15px; color: #0B2742; font-weight: 500; background: #F6F8FB; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px 14px; }
+                .message-box { background: #F6F8FB; border-left: 4px solid #D7A33D; border-radius: 0 8px 8px 0; padding: 16px 18px; font-size: 15px; color: #0B2742; line-height: 1.75; white-space: pre-wrap; }
                 .divider { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
                 .timestamp { font-size: 12px; color: #9ca3af; }
                 .timestamp strong { color: #6b7280; }
-                .footer { background: #1a2d5a; padding: 22px 40px; text-align: center; }
-                .footer p { color: rgba(255,255,255,0.60); font-size: 12px; line-height: 1.7; }
-                .footer a { color: #fcd34d; text-decoration: none; font-weight: 600; }
+                .footer { background: #0B2742; padding: 22px 40px; text-align: center; }
+                .footer p { color: rgba(241,245,249,0.75); font-size: 12px; line-height: 1.7; }
+                .footer a { color: #D7A33D; text-decoration: none; font-weight: 600; }
             </style>
         </head>
         <body>
             <div class="wrapper">
                 <div class="header">
-                    <span class="logo-text">Zusammen Umzüge</span>
+                    <span class="logo-text">ALPHARAUM</span>
                     <h1>📬 Neue Kontaktanfrage</h1>
                     <p>Eine neue Nachricht wurde über das Kontaktformular gesendet.</p>
                 </div>
@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
         `;
 
         await transporter.sendMail({
-            from: `"Zusammen Umzüge" <${process.env.SMTP_USER}>`,
+            from: `"Alpharaum" <${process.env.SMTP_USER}>`,
             to: 'info@zusammenumzuege.de',
             subject: `📬 Neue Anfrage von ${safeFirstName} ${safeLastName}`,
             html: htmlContent,

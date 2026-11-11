@@ -6,7 +6,7 @@ test.describe('Public Request Navigation', () => {
         await page.goto('/de');
         
         // Wait for page load
-        await expect(page).toHaveTitle(/Zusammen/i);
+        await expect(page).toHaveTitle(/Alpharaum/i);
 
         // Wait for page hydration
         await page.waitForLoadState('networkidle');

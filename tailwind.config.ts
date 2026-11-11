@@ -26,19 +26,20 @@ const config: Config = {
                     700: 'var(--color-primary-700)',
                     800: 'var(--color-primary-800)',
                     900: 'var(--color-primary-900)',
-                    DEFAULT: 'var(--color-primary-700)',
+                    DEFAULT: 'var(--color-primary-900)',
                 },
                 secondary: {
                     DEFAULT: 'var(--color-secondary)',
                     hover: 'var(--color-secondary-hover)',
                     light: 'var(--color-secondary-light)',
                 },
-                // 🎨 الألوان الدلالية (Semantic Colors)
-                // هذه الألوان تتغير تلقائيًا بناءً على الوضع (ليلي/نهاري)
-
+                gold: {
+                    DEFAULT: 'var(--gold)',
+                    hover: 'var(--gold-hover)',
+                    foreground: 'var(--gold-foreground)',
+                },
                 background: "var(--background)",
                 foreground: "var(--foreground)",
-
                 card: {
                     DEFAULT: "var(--card)",
                     foreground: "var(--card-foreground)",

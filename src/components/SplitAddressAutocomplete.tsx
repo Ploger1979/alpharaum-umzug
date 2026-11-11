@@ -118,7 +118,7 @@ export default function SplitAddressAutocomplete({
                                 onClick={() => handleSelectSuggestion(s)}
                                 className="p-3 hover:bg-gray-100 dark:hover:bg-[#0f172a] cursor-pointer text-sm text-gray-800 dark:text-gray-200 flex items-start gap-2 border-b border-gray-100 dark:border-gray-700 last:border-0 transition-colors"
                             >
-                                <MapPin size={16} className="text-[#16a34a] mt-0.5 flex-shrink-0" />
+                                <MapPin size={16} className="text-gold mt-0.5 flex-shrink-0" />
                                 <span>{s.description.replace(/, Deutschland$/, '').replace(/, Germany$/, '')}</span>
                             </li>
                         ))}

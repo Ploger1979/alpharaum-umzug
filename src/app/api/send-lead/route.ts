@@ -76,12 +76,12 @@ export async function POST(req: Request) {
         'Authorization': `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: 'Zusammen Umzüge AI <onboarding@resend.dev>',
+        from: 'Alpharaum AI <onboarding@resend.dev>',
         to: ['info@zusammenumzuege.de'], 
         subject: `🚚 Neuer Lead: ${safeName} (${distanceText})`,
         html: `
           <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #eee;">
-            <h1 style="color: #333;">Neuer Umzugs-Lead (Chatbot)</h1>
+            <h1 style="color: #0B2742;">Neuer Umzugs-Lead (Chatbot)</h1>
             <p><strong>Name:</strong> ${safeName}</p>
             <p><strong>Telefon:</strong> ${safePhone}</p>
             <p><strong>Von:</strong> ${safeFrom || '...'}</p>
@@ -94,7 +94,7 @@ export async function POST(req: Request) {
             <div style="background: #f9f9f9; padding: 10px; border-radius: 5px;">
               <pre style="white-space: pre-wrap;">${safeMsg}</pre>
             </div>
-            <p style="color: #999; font-size: 12px; margin-top: 20px;">Gesendet von Ihrem Zusammen Umzüge KI-Assistentات.</p>
+            <p style="color: #999; font-size: 12px; margin-top: 20px;">Gesendet von Ihrem Alpharaum KI-Assistenten.</p>
           </div>
         `,
       }),

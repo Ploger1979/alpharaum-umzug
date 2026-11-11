@@ -12,21 +12,21 @@ export default function ServicesPage() {
     const t = useTranslations('ServicesPage');
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+        <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
             
             <main className="py-12 md:py-20">
                 <div className="container mx-auto px-4">
                     
-                    {/* Unique Professional Banner - Natural Size & Clear Context */}
+                    {/* Alpharaum Services Banner */}
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="relative w-full max-w-5xl mx-auto mb-12 overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-white dark:border-gray-800"
+                        className="relative w-full max-w-5xl mx-auto mb-12 overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-card"
                     >
                         <Image 
                             src="/services-banner-Deutsch.webp" 
-                            alt="Zusammen Moving Services Banner"
+                            alt="Alpharaum Umzugsservices Banner"
                             width={1200}
                             height={600}
                             className="w-full h-auto object-contain"
@@ -40,7 +40,7 @@ export default function ServicesPage() {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white mb-6 tracking-tight"
+                            className="text-4xl md:text-6xl font-black text-foreground mb-6 tracking-tight"
                         >
                             {t('heroTitle')}
                         </motion.h1>
@@ -50,10 +50,10 @@ export default function ServicesPage() {
                             transition={{ delay: 0.3 }}
                             className="flex flex-col items-center gap-4"
                         >
-                            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                            <p className="text-xl md:text-2xl text-muted-foreground font-medium leading-relaxed">
                                 {t('heroSubtitle').split(' – ')[0]}
                             </p>
-                            <span className="inline-flex items-center px-6 py-2 rounded-full bg-secondary/10 dark:bg-secondary/20 text-secondary border border-secondary/20 text-lg md:text-xl font-black tracking-widest uppercase shadow-sm">
+                            <span className="inline-flex items-center px-6 py-2 rounded-full bg-gold/15 dark:bg-gold/20 text-gold border border-gold/30 text-lg md:text-xl font-black tracking-widest uppercase shadow-sm">
                                 <span className="mr-2 opacity-50">✦</span>
                                 {t('heroSubtitle').split(' – ')[1]}
                                 <span className="ml-2 opacity-50">✦</span>
@@ -67,7 +67,7 @@ export default function ServicesPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                         viewport={{ once: true }}
-                        className="bg-white dark:bg-gray-900 p-8 md:p-14 rounded-[4rem] shadow-xl border border-gray-100 dark:border-gray-800 mb-20"
+                        className="bg-card p-8 md:p-14 rounded-[4rem] shadow-xl border border-border mb-20"
                     >
                         {/* No redundant introductory text - Start directly with content */}
                         <ServiceCards showHeading={false} />
@@ -90,9 +90,9 @@ export default function ServicesPage() {
 
                     {/* Professional Contact CTA */}
                     <section className="max-w-4xl mx-auto text-center">
-                        <div className="p-12 md:p-16 rounded-[4rem] bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-800 border border-gray-100 dark:border-gray-700 shadow-2xl">
-                            <h2 className="text-3xl md:text-4xl font-black mb-6 dark:text-white">{t('customReq')}</h2>
-                            <p className="text-lg text-gray-600 dark:text-gray-400 mb-10">
+                        <div className="p-12 md:p-16 rounded-[4rem] bg-card border border-border shadow-2xl">
+                            <h2 className="text-3xl md:text-4xl font-black mb-6 text-foreground">{t('customReq')}</h2>
+                            <p className="text-lg text-muted-foreground mb-10">
                                 {t('customDesc')}
                             </p>
                             <div className="flex justify-center">

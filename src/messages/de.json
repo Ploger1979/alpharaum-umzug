@@ -9,13 +9,13 @@
         "about_us": "Über uns"
     },
     "Hero": {
-        "trust": "Vertrauen, das verbindet",
-        "title": "Stressfreier Umzug Deutschlandweit",
-        "subtitle": "In Ihr neues Zuhause - Überall in Deutschland",
-        "desc": "Professionell, schnell und zuverlässig. Wir erledigen Ihren Umzug, Transport oder Entrümpelung in ganz Deutschland – stressfrei und zum fairen Preis.",
-        "fastTransport": "Schneller Transport",
-        "fullyInsured": "Voll Versichert",
-        "fairPrices": "Faire Preise"
+        "trust": "ALPHARAUM • WIR SCHAFFEN RAUM FÜR NEUES",
+        "title": "Raum für Ihren Neuanfang.",
+        "subtitle": "Präzise geplant – bundesweit umgesetzt.",
+        "desc": "Mit Alpharaum wechseln Sie entspannt in Ihr neues Kapitel: Von der strukturierten Planung über sichere Möbelmontage bis zur besenreinen Übergabe – deutschlandweit mit System und Handschlagqualität.",
+        "fastTransport": "Termingerecht & Planbar",
+        "fullyInsured": "Rundum Vollversichert",
+        "fairPrices": "Festpreis-Garantie"
     },
     "ServiceCards": {
         "subtitle": "Unsere Services",
@@ -151,14 +151,14 @@
         "submit": "Absenden"
     },
     "ServicesPage": {
-        "title": "Professionelle Umzugsservices & Logistik Deutschlandweit",
-        "desc": "Ihr zuverlässiges Umzugsunternehmen für Privatumzüge, Firmenumzüge und professionelle Entrümpelungen. Wir bieten maßgeschneiderte Lösungen für jeden Umzug – schnell, sicher und zum Festpreis.",
+        "title": "Strukturierte Umzüge, Montage & Entrümpelung | Alpharaum",
+        "desc": "Alpharaum bietet maßgeschneiderte Umzugs- und Räumungskonzepte für Privat- und Geschäftskunden – sauber organisiert, vollversichert und zum garantierten Festpreis.",
         "customReq": "Individuelle Umzugslösungen gesucht?",
-        "customDesc": "Jeder Umzug ist einzigartig. Ob Klaviertransport, Senioren-Umzug oder komplettes Büro-Management – wir finden die passende Lösung für Sie. Kontaktieren Sie uns für eine kostenlose Beratung.",
+        "customDesc": "Jeder Raumwechsel ist einzigartig. Ob Klaviertransport, Senioren-Umzug oder komplettes Objektmanagement – wir entwickeln das passende Konzept für Sie.",
         "contactBtn": "Jetzt kostenloses Angebot anfordern",
         "whatsapp": "Direktberatung via WhatsApp",
-        "heroTitle": "Full-Service Umzugsunternehmen",
-        "heroSubtitle": "Ihr Partner für Umzüge, Transporte & Entrümpelung – Überall in Deutschland"
+        "heroTitle": "Umzüge mit System & Klarheit",
+        "heroSubtitle": "Von der ersten Planung bis zur besenreinen Übergabe – Ihr Partner für einen reibungslosen Neuanfang"
     },
     "MovingLabels": {
         "title": "Unser intelligentes Farbsystem",
@@ -209,9 +209,9 @@
         "desc": "Erzählen Sie uns von Ihrem Vorhaben. Wir erstellen Ihnen ein individuelles Festpreis-Angebot."
     },
     "Metadata": {
-        "title": "Zusammen Umzüge | Professionelles Umzugsunternehmen Deutschlandweit",
-        "description": "Ihr Partner für stressfreie Umzüge in ganz Deutschland. Günstige Umzugsfirma für Privatumzüge, Firmenumzüge, Möbeltransport & Entrümpelung. Jetzt kostenloses Angebot anfordern!",
-        "keywords": "Umzugsunternehmen Deutschlandweit, Günstige Umzugsfirma, Privatumzug Berlin, Firmenumzug, Möbeltransport, Entrümpelung, Wohnungsauflösung, Seniorenumzug, Umzugsservice Deutschland"
+        "title": "Alpharaum | Raum für Ihren Neuanfang – Umzüge & Entrümpelungen",
+        "description": "Alpharaum – Wir schaffen Raum für Neues. Präzise geplante Privat- & Firmenumzüge, fachgerechte Möbelmontage & besenreine Entrümpelungen bundesweit zum garantierten Festpreis.",
+        "keywords": "Alpharaum, Umzugsunternehmen Deutschlandweit, Umzüge mit System, Entrümpelungen, Haushaltsauflösungen, Privatumzug, Firmenumzug, Möbelmontage, Möbeltransport"
     },
     "Invoice": {
         "title": "Rechnungsgenerator",
@@ -347,8 +347,8 @@
         "requests": "Anfragen"
     },
     "Chatbot": {
-        "title": "Zusammen Service-Team",
-        "welcome": "Hallo! 👋 Ich bin Ihr Zusammen Service-Assistent. Wie kann ich Ihnen heute bei Ihrem Umzug helfen?",
+        "title": "Alpharaum Service-Team",
+        "welcome": "Hallo! 👋 Ich bin Ihr Alpharaum Service-Assistent. Wie kann ich Ihnen heute bei Ihrem Umzug helfen?",
         "placeholder": "Schreiben Sie eine Nachricht...",
         "send": "Senden",
         "agent": "Service-Team",
@@ -359,7 +359,7 @@
         "leadTrigger": "Das kann ich gerne für Sie prüfen! Um Ihnen ein genaues Angebot zu erstellen, benötige ich kurz zwei Informationen. Wie ist Ihr Name?",
         "askPhone": "Vielen Dank, {name}! Und unter welcher Telefonnummer können wir Sie am besten erreichen?",
         "success": "Perfekt! Ich habe Ihre Daten an unser Team weitergeleitet. Sie können uns auch direkt per WhatsApp kontaktieren, um den Prozess zu beschleunigen.",
-        "whatsappLead": "Hallo Zusammen Umzüge, ich habe Interesse an einem Umzug. Mein Name: {name}, Tel: {phone}. Bitte um Rückruf.",
+        "whatsappLead": "Hallo Alpharaum, ich habe Interesse an einem Umzug. Mein Name: {name}, Tel: {phone}. Bitte um Rückruf.",
         "leadCapture": "Könnten Sie mir bitte Ihren Namen und Ihre Telefonnummer hinterlassen? Einer unserer Experten wird sich umgehend bei Ihnen melden."
     }
 }

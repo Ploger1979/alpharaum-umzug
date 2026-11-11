@@ -1,44 +1,74 @@
 @import "tailwindcss";
 @variant dark (&:where(.dark, .dark *));
 
-@theme {
-  /* 
-   * 🎨 الألوان الأساسية (Primary Colors) - الأزرق الاحترافي
-   */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
-
-  --color-primary: var(--color-primary-700);
-
-  /* 
-   * 🌟 الألوان الثانوية (Secondary Colors) - العنبري/الذهبي
-   */
-  --color-secondary: #f59e0b;
-  --color-secondary-hover: #d97706;
-  --color-secondary-light: #fffbeb;
-}
-
-/* 
- * ⚙️ متغيرات النظام - العودة إلى الألوان الأصلية
+/*
+ * Alpharaum Theme Palette
+ * Light: Background #F6F8FB | Card #FFFFFF | Text #0B2742 | Gold #D7A33D | Gold Text #0B2742
+ * Dark:  Background #0B1522 | Card #14263B | Text #F1F5F9 | Gold #D7A33D | Gold Text #0B2742
  */
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #F6F8FB;
+  --card: #FFFFFF;
+  --card-foreground: #0B2742;
+  --foreground: #0B2742;
+  --muted: #EBF0F6;
+  --muted-foreground: #475569;
+  --border: #DCE4EE;
+  --input: #DCE4EE;
+  --navy-surface: #E9EFF6;
+  --gold: #D7A33D;
+  --gold-hover: #C28E2B;
+  --gold-foreground: #0B2742;
 }
 
 .dark {
-  --background: #020617;
-  /* Slate 950 */
-  --foreground: #f1f5f9;
-  /* Slate 100 */
+  --background: #0B1522;
+  --card: #14263B;
+  --card-foreground: #F1F5F9;
+  --foreground: #F1F5F9;
+  --muted: #1A314C;
+  --muted-foreground: #CBD5E1;
+  --border: #203A58;
+  --input: #203A58;
+  --navy-surface: #102033;
+  --gold: #D7A33D;
+  --gold-hover: #E2B355;
+  --gold-foreground: #0B2742;
+}
+
+@theme inline {
+  /* Semantic Brand Tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-navy-surface: var(--navy-surface);
+
+  /* Gold Brand Accent */
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-secondary: var(--gold);
+  --color-secondary-hover: var(--gold-hover);
+  --color-secondary-light: #FDF7EA;
+
+  /* Navy Brand Primary Scale */
+  --color-primary-50: #F0F4F9;
+  --color-primary-100: #DCE5F0;
+  --color-primary-200: #B9CBE1;
+  --color-primary-300: #8BA8CB;
+  --color-primary-400: #5B81AE;
+  --color-primary-500: #355D8D;
+  --color-primary-600: #1F446E;
+  --color-primary-700: #143354;
+  --color-primary-800: #0F2B46;
+  --color-primary-900: #0B2742;
+
+  --color-primary: var(--color-primary-900);
 }
 
 body {
@@ -51,13 +81,13 @@ body {
 @media print {
   body {
     background: white;
+    color: #0B2742;
   }
   @page {
     size: A4;
     margin: 0;
   }
-  
-  /* Enforce print styles */
+
   .print\:hidden {
     display: none !important;
   }
@@ -79,10 +109,10 @@ body {
 }
 
 /* Hide number input arrows */
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
-  -webkit-appearance: none; 
-  margin: 0; 
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 input[type=number] {
   -moz-appearance: textfield;

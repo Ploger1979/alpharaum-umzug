@@ -38,39 +38,39 @@ export async function POST(req: NextRequest) {
 
         // Force the live domain so that emails sent during local testing 
         // still contain the professional live URLs for the customer.
-        const LIVE_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zusammenumzuege.de';
+        const LIVE_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://zusammenumzuege.de';
         
         const publicLink = `${LIVE_DOMAIN}/de/angebot/${offer._id}`;
-        const logoUrl = `${LIVE_DOMAIN}/Logo-Mit-Webseite-Circle.png`;
+        const logoUrl = `${LIVE_DOMAIN}/brand/alpharaum-logo-light.png`;
 
         const htmlContent = `
         <!DOCTYPE html>
         <html>
         <head>
             <style>
-                body { font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px; color: #333; }
-                .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; border-top: 5px solid #16a34a; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+                body { font-family: Arial, sans-serif; background-color: #F6F8FB; padding: 20px; color: #0B2742; }
+                .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; border-top: 5px solid #D7A33D; box-shadow: 0 4px 12px rgba(11,39,66,0.08); }
                 .logo { text-align: center; margin-bottom: 30px; }
-                .logo img { height: 80px; }
-                h1 { color: #16a34a; font-size: 22px; margin-bottom: 15px; }
-                p { line-height: 1.6; font-size: 15px; }
+                .logo img { height: 88px; }
+                h1 { color: #0B2742; font-size: 22px; margin-bottom: 15px; }
+                p { line-height: 1.6; font-size: 15px; color: #1e293b; }
                 .button-container { text-align: center; margin: 35px 0; }
-                .btn { background-color: #16a34a; color: white !important; padding: 14px 28px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px; display: inline-block; }
-                .footer { margin-top: 40px; font-size: 12px; color: #777; text-align: center; border-top: 1px solid #eee; padding-top: 16px; }
-                .details-box { background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+                .btn { background-color: #D7A33D; color: #0B2742 !important; padding: 14px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px; display: inline-block; }
+                .footer { margin-top: 40px; font-size: 12px; color: #64748b; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+                .details-box { background-color: #F6F8FB; border: 1px solid #e2e8f0; border-left: 4px solid #D7A33D; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
             </style>
         </head>
         <body>
             <div class="container">
                 <div class="logo">
-                    <img src="${logoUrl}" alt="Zusammen Umzüge Logo">
+                    <img src="${logoUrl}" alt="Alpharaum Logo">
                 </div>
                 
                 <h1>Ihr Umzugsangebot ist da!</h1>
                 
                 <p>Guten Tag ${offer.customerName},</p>
                 
-                <p>vielen Dank für Ihr Vertrauen in Zusammen Umzüge. Basierend auf unseren Besprechungen haben wir Ihr persönliches Festpreis-Angebot (Nr. <strong>${offer.offerNr}</strong>) für Sie erstellt.</p>
+                <p>vielen Dank für Ihr Vertrauen in Alpharaum. Basierend auf unseren Besprechungen haben wir Ihr persönliches Festpreis-Angebot (Nr. <strong>${offer.offerNr}</strong>) für Sie erstellt.</p>
                 
                 <div class="details-box">
                     <strong>Angebotsdetails:</strong><br>
@@ -87,12 +87,12 @@ export async function POST(req: NextRequest) {
                 <p>Für Rückfragen stehen wir Ihnen jederzeit gerne zur Verfügung. Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an.</p>
                 
                 <p>Mit freundlichen Grüßen,<br>
-                <strong>Ihr Team von Zusammen Umzüge</strong></p>
+                <strong>Ihr Team von Alpharaum</strong></p>
 
                 <div class="footer">
-                    Zusammen Umzüge | Mustapha Benlaaouni<br>
-                    Zehnthofstrasse 55, 55252 Wiesbaden<br>
-                    Tel: +49 178 2722300 | E-Mail: info@zusammen-umzuege.de
+                    Alpharaum | Mustapha Benlaaouni<br>
+                    Zehnthofstraße 55, 55252 Mainz-Kastel<br>
+                    Tel: +49 178 2722300 | E-Mail: info@zusammenumzuege.de
                 </div>
             </div>
         </body>
@@ -100,11 +100,11 @@ export async function POST(req: NextRequest) {
         `;
 
         await transporter.sendMail({
-            from: `"Zusammen Umzüge" <${process.env.SMTP_USER || 'info@zusammen-umzuege.de'}>`,
+            from: `"Alpharaum" <${process.env.SMTP_USER || 'info@zusammenumzuege.de'}>`,
             to: email,
-            subject: `Ihr Umzugsangebot von Zusammen Umzüge (Nr. ${offer.offerNr})`,
+            subject: `Ihr Umzugsangebot von Alpharaum (Nr. ${offer.offerNr})`,
             html: htmlContent,
-            replyTo: process.env.SMTP_USER || 'info@zusammen-umzuege.de'
+            replyTo: process.env.SMTP_USER || 'info@zusammenumzuege.de'
         });
 
         return NextResponse.json({ success: true });

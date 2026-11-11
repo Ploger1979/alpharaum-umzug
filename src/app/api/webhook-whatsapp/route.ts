@@ -115,7 +115,7 @@ async function getGeminiReply(history: any[]): Promise<string> {
         return "Entschuldigung, unser System wird gerade gewartet. Bitte rufen Sie uns direkt an.";
     }
 
-    const systemPrompt = `Du bist ein PRÄZISER Sales-Profi für die Firma 'Zusammen Umzüge' (WhatsApp Bot).
+    const systemPrompt = `Du bist ein PRÄZISER Sales-Profi für die Firma 'Alpharaum' (WhatsApp Bot).
 DEINE MISSIONSREGELN:
 1. SPRACHE: Immer Deutsch.
 2. STIL: Extrem kurz, knackig und freundlich (WhatsApp-Stil). 

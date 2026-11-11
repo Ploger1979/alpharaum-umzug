@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { BRAND } from '@/lib/brand';
 
 const SMTP_HOST = process.env.SMTP_HOST;
 const SMTP_PORT = process.env.SMTP_PORT || 587;
@@ -33,9 +34,9 @@ export async function sendPasswordResetEmail(email: string, token: string) {
 
     try {
         await transporter.sendMail({
-            from: `"Zusammen Umzüge" <${SMTP_USER}>`,
+            from: `"${BRAND.name}" <${SMTP_USER}>`,
             to: email,
-            subject: 'Zusammen Umzüge - Passwort zurücksetzen',
+            subject: `${BRAND.name} - Passwort zurücksetzen`,
             html: `
 <!DOCTYPE html>
 <html>
@@ -44,22 +45,22 @@ export async function sendPasswordResetEmail(email: string, token: string) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Passwort zurücksetzen</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<body style="margin: 0; padding: 0; background-color: #F6F8FB; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="min-width: 100%;">
         <tr>
             <td align="center" style="padding: 40px 0;">
-                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(11,39,66,0.08);">
                     <!-- Header -->
                     <tr>
-                        <td align="center" style="background-color: #111827; padding: 30px;">
-                            <h1 style="color: #FFC107; margin: 0; font-size: 24px; font-weight: bold;">Zusammen Umzüge</h1>
+                        <td align="center" style="background-color: #0B2742; padding: 30px; border-bottom: 4px solid #D7A33D;">
+                            <h1 style="color: #D7A33D; margin: 0; font-size: 24px; font-weight: bold; letter-spacing: 0.08em;">${BRAND.logoWordmark}</h1>
                         </td>
                     </tr>
                     
                     <!-- Body -->
                     <tr>
                         <td style="padding: 40px 30px;">
-                            <h2 style="color: #1f2937; margin-top: 0; font-size: 20px;">Passwort zurücksetzen</h2>
+                            <h2 style="color: #0B2742; margin-top: 0; font-size: 20px;">Passwort zurücksetzen</h2>
                             <p style="color: #4b5563; font-size: 16px; line-height: 1.5; margin-bottom: 24px;">
                                 Hallo,
                                 <br><br>
@@ -69,7 +70,7 @@ export async function sendPasswordResetEmail(email: string, token: string) {
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
                                 <tr>
                                     <td align="center" style="padding-bottom: 24px;">
-                                        <a href="${resetLink}" style="background-color: #10B981; color: #ffffff; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
+                                        <a href="${resetLink}" style="background-color: #D7A33D; color: #0B2742; padding: 14px 32px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; font-size: 16px;">
                                             Neues Passwort erstellen
                                         </a>
                                     </td>
@@ -86,9 +87,9 @@ export async function sendPasswordResetEmail(email: string, token: string) {
                     
                     <!-- Footer -->
                     <tr>
-                        <td style="background-color: #f9fafb; padding: 20px 30px; border-top: 1px solid #e5e7eb;">
-                            <p style="color: #9ca3af; font-size: 12px; text-align: center; margin: 0;">
-                                &copy; ${new Date().getFullYear()} Zusammen Umzüge. Alle Rechte vorbehalten.
+                        <td style="background-color: #F6F8FB; padding: 20px 30px; border-top: 1px solid #e5e7eb;">
+                            <p style="color: #6b7280; font-size: 12px; text-align: center; margin: 0;">
+                                &copy; ${new Date().getFullYear()} ${BRAND.name}. Alle Rechte vorbehalten.
                                 <br>
                                 Dies ist eine automatisch generierte E-Mail.
                             </p>

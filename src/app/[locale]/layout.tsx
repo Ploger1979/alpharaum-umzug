@@ -21,72 +21,77 @@ const geistMono = Geist_Mono({
 });
 
 import { getTranslations } from 'next-intl/server';
+import { BRAND } from '@/lib/brand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
+  const siteUrl = BRAND.websiteUrl.replace(/\/$/, '');
+  const ogImageUrl = `${siteUrl}${BRAND.logos.og}`;
+  const iconUrl = `${siteUrl}${BRAND.logos.icon}`;
+  const fullLogoUrl = `${siteUrl}${BRAND.logos.fullLight}`;
+
   return {
-    metadataBase: new URL('https://zusammenumzuege.de'),
+    metadataBase: new URL(siteUrl),
     title: t('title'),
     description: t('description'),
     keywords: t('keywords'),
     openGraph: {
       title: t('title'),
       description: t('description'),
-      url: 'https://zusammenumzuege.de',
-      siteName: 'Zusammen Umzüge',
+      url: siteUrl,
+      siteName: BRAND.name,
       images: [
         {
-          url: 'https://zusammenumzuege.de/Final-Logo-Mit-Webseite-MintGreen.png',
+          url: ogImageUrl,
           width: 1200,
-          height: 1200,
-          alt: 'Zusammen Umzüge Logo',
+          height: 630,
+          alt: `${BRAND.name} – ${BRAND.tagline}`,
         },
       ],
       locale: locale,
       type: 'website',
     },
-      twitter: {
+    twitter: {
       card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
-      images: ['https://zusammenumzuege.de/Final-Logo-Mit-Webseite-MintGreen.png'],
+      images: [ogImageUrl],
     },
     verification: {
       google: '2IhAGtUCnfAXY5Wg_9tDrCqUw7TbpeUSHnD8Pd4lr0M',
     },
     icons: {
       icon: [
-        { url: '/Final-Logo-Mit-Webseite-MintGreen.png' },
+        { url: BRAND.logos.icon, sizes: '512x512', type: 'image/png' },
         { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       ],
-      apple: 'https://zusammenumzuege.de/Final-Logo-Mit-Webseite-MintGreen.png',
+      apple: iconUrl,
     },
-    manifest: '/manifest.json?v=3',
+    manifest: '/manifest.json?v=4',
     appleWebApp: {
       capable: true,
-      title: 'Zusammen',
+      title: BRAND.name,
       statusBarStyle: 'black-translucent',
     },
     other: {
       'structured-data': JSON.stringify({
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "Zusammen Umzüge",
-        "image": [
-          "https://zusammenumzuege.de/Logo-Mit-Webseite-Circle.png",
-          "https://zusammenumzuege.de/Bilder-Unsere-Leistungen/07a5c069-c816-4739-b08c-05341ed2f182.jpg"
-        ],
-        "@id": "https://zusammenumzuege.de",
-        "url": "https://zusammenumzuege.de",
+        "name": BRAND.name,
+        "slogan": BRAND.tagline,
+        "image": [fullLogoUrl],
+        "@id": siteUrl,
+        "url": siteUrl,
         "telephone": "+491782722300",
+        "email": BRAND.email,
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Zehnthofstraße 55",
-          "addressLocality": "Mainz-Kastel",
-          "postalCode": "55252",
-          "addressCountry": "DE"
+          "streetAddress": BRAND.address.street,
+          "addressLocality": BRAND.address.city,
+          "postalCode": BRAND.address.postalCode,
+          "addressCountry": BRAND.address.country
         },
         "geo": {
           "@type": "GeoCoordinates",
@@ -113,8 +118,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export const viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: light)', color: '#F6F8FB' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1522' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -138,6 +143,8 @@ export default async function RootLayout({
   // Providing all messages to the client
   const messages = await getMessages();
 
+  const siteUrl = BRAND.websiteUrl.replace(/\/$/, '');
+
   return (
     <html lang="de" dir="ltr" suppressHydrationWarning>
       <head>
@@ -147,19 +154,18 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
-              "name": "Zusammen Umzüge",
-              "image": [
-                "https://zusammenumzuege.de/Logo-Mit-Webseite-Circle.png",
-                "https://zusammenumzuege.de/Bilder-Unsere-Leistungen/07a5c069-c816-4739-b08c-05341ed2f182.jpg"
-              ],
-              "url": "https://zusammenumzuege.de",
+              "name": BRAND.name,
+              "slogan": BRAND.tagline,
+              "image": [`${siteUrl}${BRAND.logos.fullLight}`],
+              "url": siteUrl,
               "telephone": "+491782722300",
+              "email": BRAND.email,
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Zehnthofstraße 55",
-                "addressLocality": "Mainz-Kastel",
-                "postalCode": "55252",
-                "addressCountry": "DE"
+                "streetAddress": BRAND.address.street,
+                "addressLocality": BRAND.address.city,
+                "postalCode": BRAND.address.postalCode,
+                "addressCountry": BRAND.address.country
               }
             })
           }}
@@ -170,7 +176,7 @@ export default async function RootLayout({
             ${geistSans.variable} ${geistMono.variable}
             antialiased transition-colors duration-300
             font-sans
-            bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100
+            bg-background text-foreground
         `}
       >
         <NextIntlClientProvider messages={messages}>

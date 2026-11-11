@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { Send, Printer, CheckCircle2, FileText, AlertCircle, ShieldCheck, Mail, User, MapPin, Calendar, Hash, Phone, Building, Download, Sparkles } from 'lucide-react';
 import { formatGermanAddress } from '@/lib/address-formatter';
+import { BRAND } from '@/lib/brand';
 
 export default function WiderrufForm() {
     const [name, setName] = useState('');
@@ -168,14 +169,14 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                 setErrorMsg(data.error || 'Fehler beim Senden des Widerrufs. Bitte versuchen Sie es erneut oder rufen Sie uns an.');
             }
         } catch {
-            setErrorMsg('Netzwerkfehler. Bitte prüfen Sie Ihre Verbindung oder senden Sie eine E-Mail an info@zusammenumzuege.de.');
+            setErrorMsg(`Netzwerkfehler. Bitte prüfen Sie Ihre Verbindung oder senden Sie eine E-Mail an ${BRAND.email}.`);
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    // Load image as Base64 for jsPDF embedding
-    const loadBase64Image = (url: string): Promise<string> => {
+    // Load image as Base64 for jsPDF embedding while preserving aspect ratio
+    const loadBase64Image = (url: string): Promise<{ dataUrl: string; width: number; height: number }> => {
         return new Promise((resolve, reject) => {
             const img = new window.Image();
             img.crossOrigin = 'Anonymous';
@@ -185,7 +186,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                 canvas.height = img.height;
                 const ctx = canvas.getContext('2d');
                 ctx?.drawImage(img, 0, 0);
-                resolve(canvas.toDataURL('image/png'));
+                resolve({ dataUrl: canvas.toDataURL('image/png'), width: img.width, height: img.height });
             };
             img.onerror = (err) => reject(err);
             img.src = url;
@@ -199,43 +200,47 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
             const { jsPDF } = await import('jspdf');
             const doc = new jsPDF('p', 'mm', 'a4');
 
-            // Load green circular logo
-            const logoBase64 = await loadBase64Image('/logo-new-transparent.png').catch(() => null);
+            // Load Alpharaum logo for light PDF paper
+            const logoAsset = await loadBase64Image(BRAND.logos.emblemLight).catch(() => null);
 
-            if (logoBase64) {
-                doc.addImage(logoBase64, 'PNG', 15, 12, 16, 16);
+            if (logoAsset) {
+                const maxH = 14;
+                const ratio = logoAsset.width / Math.max(logoAsset.height, 1);
+                const drawW = maxH * ratio;
+                doc.addImage(logoAsset.dataUrl, 'PNG', 15, 13, drawW, maxH);
+                const textX = 15 + drawW + 4;
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(16);
-                doc.setTextColor(15, 23, 42);
-                doc.text('ZUSAMMEN UMZÜGE', 34, 20);
+                doc.setTextColor(11, 39, 66);
+                doc.text(BRAND.logoWordmark, textX, 20);
 
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(8.5);
                 doc.setTextColor(71, 85, 105);
-                doc.text('Ihr professioneller Partner für Umzüge & Logistik', 34, 25);
+                doc.text(BRAND.tagline, textX, 25);
             } else {
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(16);
-                doc.setTextColor(15, 23, 42);
-                doc.text('ZUSAMMEN UMZÜGE', 15, 20);
+                doc.setTextColor(11, 39, 66);
+                doc.text(BRAND.logoWordmark, 15, 20);
 
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(8.5);
                 doc.setTextColor(71, 85, 105);
-                doc.text('Ihr professioneller Partner für Umzüge & Logistik', 15, 25);
+                doc.text(BRAND.tagline, 15, 25);
             }
 
             // Right side Company Meta
             doc.setFontSize(8);
             doc.setFont('helvetica', 'normal');
             doc.setTextColor(71, 85, 105);
-            doc.text('Zusammen Umzüge', 195, 18, { align: 'right' });
-            doc.text('Inhaber: Mustapha Benlaaouni', 195, 22, { align: 'right' });
-            doc.text('Zehnthofstraße 55, 55252 Mainz-Kastel', 195, 26, { align: 'right' });
-            doc.text('Steuernummer: 040 805 34168', 195, 30, { align: 'right' });
-            doc.text('E-Mail: info@zusammenumzuege.de | Tel: 01782722300', 195, 34, { align: 'right' });
+            doc.text(BRAND.name, 195, 18, { align: 'right' });
+            doc.text(`Inhaber: ${BRAND.owner}`, 195, 22, { align: 'right' });
+            doc.text(`${BRAND.address.street}, ${BRAND.address.city}`, 195, 26, { align: 'right' });
+            doc.text(`Steuernummer: ${BRAND.taxId}`, 195, 30, { align: 'right' });
+            doc.text(`E-Mail: ${BRAND.email} | Tel: ${BRAND.phoneDisplay}`, 195, 34, { align: 'right' });
 
-            doc.setDrawColor(15, 23, 42);
+            doc.setDrawColor(11, 39, 66);
             doc.setLineWidth(0.6);
             doc.line(15, 38, 195, 38);
 
@@ -302,7 +307,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(8);
             doc.setTextColor(51, 65, 85);
-            const text = 'Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung von Umzugsdienstleistungen, Möbeltransporten oder Entrümpelungen bei der Firma Zusammen Umzüge.';
+            const text = `Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung von Umzugsdienstleistungen, Möbeltransporten oder Entrümpelungen bei der Firma ${BRAND.name}.`;
             const splitText = doc.splitTextToSize(text, 172);
             doc.text(splitText, 19, y + 11);
 
@@ -342,11 +347,11 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
             doc.line(15, 274, 195, 274);
             doc.setFontSize(7);
             doc.setTextColor(148, 163, 184);
-            doc.text('Zusammen Umzüge | Inhaber: Mustapha Benlaaouni | Zehnthofstraße 55, 55252 Mainz-Kastel | E-Mail: info@zusammenumzuege.de', 105, 279, { align: 'center' });
-            doc.text('Dieses Dokument wurde offiziell generiert über das Online-Portal von zusammenumzuege.de', 105, 283, { align: 'center' });
+            doc.text(`${BRAND.name} | Inhaber: ${BRAND.owner} | ${BRAND.address.street}, ${BRAND.address.city} | E-Mail: ${BRAND.email}`, 105, 279, { align: 'center' });
+            doc.text(`Dieses Dokument wurde offiziell generiert über das Online-Portal von ${BRAND.websiteDomain}`, 105, 283, { align: 'center' });
 
             // Direct File Download Trigger
-            doc.save(`Widerrufsbelehrung_Zusammen_Umzuege_${orderNr || 'Muster'}.pdf`);
+            doc.save(`Widerrufsbelehrung_Alpharaum_${orderNr || 'Muster'}.pdf`);
         } catch (err) {
             console.error('PDF Generation Error:', err);
         } finally {
@@ -365,26 +370,26 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
             <div className="print:hidden space-y-12">
                 
                 {/* Intro Card */}
-                <div className="bg-black/40 backdrop-blur-3xl p-8 md:p-10 rounded-3xl border border-white/10 shadow-2xl space-y-6 text-gray-300">
+                <div className="bg-[#14263B]/90 backdrop-blur-3xl p-8 md:p-10 rounded-3xl border border-[#D7A33D]/25 shadow-2xl space-y-6 text-gray-200">
                     <div className="flex items-center gap-4 pb-6 border-b border-white/10">
-                        <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-2xl text-blue-400">
+                        <div className="p-3 bg-[#D7A33D]/15 border border-[#D7A33D]/30 rounded-2xl text-[#D7A33D]">
                             <ShieldCheck className="w-8 h-8" />
                         </div>
                         <div>
                             <h2 className="text-2xl font-semibold text-white">Gesetzliches Widerrufsrecht</h2>
-                            <p className="text-sm text-gray-400">Verbraucherinformationen gemäß § 312g BGB & Art. 246a EGBGB</p>
+                            <p className="text-sm text-gray-300">Verbraucherinformationen gemäß § 312g BGB & Art. 246a EGBGB</p>
                         </div>
                     </div>
 
-                    <div className="space-y-4 font-light text-base md:text-lg leading-relaxed text-gray-300">
+                    <div className="space-y-4 font-light text-base md:text-lg leading-relaxed text-gray-200">
                         <p>
                             Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag über Umzugsdienstleistungen, Transporte oder Entrümpelungen zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab dem Tag des Vertragsabschlusses.
                         </p>
-                        <div className="bg-white/5 p-5 rounded-2xl border border-white/10 text-sm space-y-1 text-gray-200">
+                        <div className="bg-[#0B1522]/70 p-5 rounded-2xl border border-[#D7A33D]/20 text-sm space-y-1 text-gray-200">
                             <strong className="text-white block text-base font-normal">Widerruf zu richten an:</strong>
-                            <span><strong>Zusammen Umzüge</strong> | Inhaber: Mustapha Benlaaouni</span><br />
-                            <span>Zehnthofstraße 55, 55252 Mainz-Kastel</span><br />
-                            <span>E-Mail: <a href="mailto:info@zusammenumzuege.de" className="text-blue-400 hover:underline">info@zusammenumzuege.de</a> | Telefon: 01782722300</span>
+                            <span><strong>{BRAND.name}</strong> | Inhaber: {BRAND.owner}</span><br />
+                            <span>{BRAND.address.street}, {BRAND.address.city}</span><br />
+                            <span>E-Mail: <a href={`mailto:${BRAND.email}`} className="text-[#D7A33D] hover:underline">{BRAND.email}</a> | Telefon: {BRAND.phoneDisplay}</span>
                         </div>
                         <p className="text-sm text-gray-400 italic">
                             Hinweis: Bei Dienstleistungen, die auf Ihren ausdrücklichen Wunsch bereits vor Ablauf der 14-Tage-Frist begonnen wurden, ist der Wert der bereits erbrachten Teilleistungen zu vergüten.
@@ -612,8 +617,8 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         onChange={(e) => setAgreed(e.target.checked)}
                                         className="mt-1 w-5 h-5 rounded border-white/20 bg-black/50 text-blue-500 focus:ring-blue-500 focus:ring-offset-0"
                                     />
-                                    <span className="text-sm text-gray-300 group-hover:text-white transition-colors leading-relaxed">
-                                        Hiermit erkläre ich ausdrücklich den Widerruf des von mir abgeschlossenen Vertrags über die genannten Umzugs- / Transportdienstleistungen mit <strong>Zusammen Umzüge</strong>.
+                                    <span className="text-sm text-gray-200 group-hover:text-white transition-colors leading-relaxed">
+                                        Hiermit erkläre ich ausdrücklich den Widerruf des von mir abgeschlossenen Vertrags über die genannten Umzugs- / Transportdienstleistungen mit <strong>{BRAND.name}</strong>.
                                     </span>
                                 </label>
                             </div>
@@ -624,7 +629,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/25 transition-all disabled:opacity-50"
+                                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D7A33D] hover:bg-[#C28D28] text-[#0B2742] font-bold rounded-xl shadow-lg shadow-[#D7A33D]/20 transition-all disabled:opacity-50"
                                 >
                                     {isSubmitting ? (
                                         <span>Widerruf wird gesendet...</span>
@@ -641,9 +646,9 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                     type="button"
                                     disabled={isGeneratingPDF}
                                     onClick={handleDirectPDFDownload}
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/20 transition-all border border-emerald-400/30 disabled:opacity-50"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0B2742] hover:bg-[#14375A] text-white font-semibold rounded-xl shadow-lg transition-all border border-[#D7A33D]/40 disabled:opacity-50"
                                 >
-                                    <Download className="w-5 h-5" />
+                                    <Download className="w-5 h-5 text-[#D7A33D]" />
                                     <span>{isGeneratingPDF ? 'PDF wird erstellt...' : 'PDF Download'}</span>
                                 </button>
 
@@ -653,7 +658,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                     onClick={handlePrintPaper}
                                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium rounded-xl border border-white/10 transition-all"
                                 >
-                                    <Printer className="w-5 h-5 text-blue-400" />
+                                    <Printer className="w-5 h-5 text-[#D7A33D]" />
                                     <span>Drucken</span>
                                 </button>
                             </div>
@@ -666,26 +671,25 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
             {/* Print & PDF Export View: Official Branded Document for PDF / Printing (Fits 1 A4 Page) */}
             <div id="widerruf-document-container" className="hidden print:block font-sans text-black p-6 max-w-3xl mx-auto space-y-4 bg-white print:p-4 print:space-y-4">
                 {/* Header with Logo */}
-                <div className="flex justify-between items-start border-b-2 border-gray-900 pb-3">
+                <div className="flex justify-between items-start border-b-2 border-[#0B2742] pb-3">
                     <div>
-                        <div className="relative w-40 h-12 mb-1">
+                        <div className="relative w-48 h-14 mb-1">
                             <Image
-                                src="/logo-new-transparent.png"
-                                alt="Zusammen Umzüge"
+                                src={BRAND.logos.compactLight}
+                                alt={BRAND.name}
                                 fill
                                 className="object-contain object-left"
                             />
                         </div>
-                        <h1 className="text-lg font-bold uppercase tracking-wider text-gray-900">Zusammen Umzüge</h1>
-                        <p className="text-[11px] text-gray-600">Ihr professioneller Partner für Umzüge & Logistik</p>
+                        <p className="text-[11px] text-gray-600">{BRAND.tagline}</p>
                     </div>
                     <div className="text-right text-[11px] text-gray-600 space-y-0.5">
-                        <p className="font-bold text-gray-900 text-xs">Zusammen Umzüge</p>
-                        <p>Inhaber: Mustapha Benlaaouni</p>
-                        <p>Zehnthofstraße 55, 55252 Mainz-Kastel</p>
-                        <p>Steuernummer: 040 805 34168</p>
-                        <p>E-Mail: info@zusammenumzuege.de</p>
-                        <p>Tel: 01782722300</p>
+                        <p className="font-bold text-[#0B2742] text-xs">{BRAND.name}</p>
+                        <p>Inhaber: {BRAND.owner}</p>
+                        <p>{BRAND.address.street}, {BRAND.address.city}</p>
+                        <p>Steuernummer: {BRAND.taxId}</p>
+                        <p>E-Mail: {BRAND.email}</p>
+                        <p>Tel: {BRAND.phoneDisplay}</p>
                     </div>
                 </div>
 
@@ -741,7 +745,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                 <div className="space-y-1.5 text-[11px] leading-normal text-gray-800 border-l-4 border-gray-800 pl-3 py-1.5 bg-gray-50 rounded-r-md">
                     <p className="font-bold text-gray-900 text-xs">Erklärung:</p>
                     <p>
-                        Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung von Umzugsdienstleistungen, Möbeltransporten oder Entrümpelungen bei der Firma <strong>Zusammen Umzüge</strong>.
+                        Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung von Umzugsdienstleistungen, Möbeltransporten oder Entrümpelungen bei der Firma <strong>{BRAND.name}</strong>.
                     </p>
                     {notes && (
                         <p>
@@ -776,8 +780,8 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
 
                 {/* Footer Notice */}
                 <div className="pt-4 border-t border-gray-300 text-center text-[9px] text-gray-500 space-y-0.5">
-                    <p>Zusammen Umzüge | Inhaber: Mustapha Benlaaouni | Zehnthofstraße 55, 55252 Mainz-Kastel | E-Mail: info@zusammenumzuege.de</p>
-                    <p>Dieses Dokument wurde offiziell generiert über das Online-Portal von zusammenumzuege.de</p>
+                    <p>{BRAND.name} | Inhaber: {BRAND.owner} | {BRAND.address.street}, {BRAND.address.city} | E-Mail: {BRAND.email}</p>
+                    <p>Dieses Dokument wurde offiziell generiert über das Online-Portal von {BRAND.websiteDomain}</p>
                 </div>
             </div>
         </div>

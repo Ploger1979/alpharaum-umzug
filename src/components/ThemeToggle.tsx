@@ -6,7 +6,7 @@ import { useTheme } from 'next-themes';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function ThemeToggle() {
-    const { theme, setTheme } = useTheme();
+    const { resolvedTheme, setTheme } = useTheme();
     const [mounted, setMounted] = React.useState(false);
 
     React.useEffect(() => {
@@ -17,12 +17,13 @@ export function ThemeToggle() {
         return <div className="w-9 h-9" />; // Placeholder
     }
 
-    const isDark = theme === 'dark';
+    const isDark = resolvedTheme === 'dark';
 
     return (
         <button
+            type="button"
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            className="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-600 dark:text-gray-300"
+            className="relative p-2 rounded-lg hover:bg-navy-surface dark:hover:bg-card transition-colors text-foreground"
             aria-label="Toggle Theme"
         >
             <AnimatePresence mode="wait" initial={false}>
@@ -33,7 +34,7 @@ export function ThemeToggle() {
                     exit={{ y: 10, opacity: 0, rotate: 45 }}
                     transition={{ duration: 0.2 }}
                 >
-                    {isDark ? <Moon size={22} className="text-secondary" /> : <Sun size={22} className="text-primary-600" />}
+                    {isDark ? <Moon size={22} className="text-gold" /> : <Sun size={22} className="text-foreground" />}
                 </motion.div>
             </AnimatePresence>
         </button>

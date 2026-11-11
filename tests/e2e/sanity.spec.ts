@@ -5,8 +5,8 @@ test('homepage loads and basic elements are visible', async ({ page }) => {
   await page.goto('/de');
 
   // Verify the page title or basic element
-  // Checking for 'Zusammen Umzüge' which should be present in the title or text
-  await expect(page).toHaveTitle(/Zusammen/);
+  // Checking for 'Alpharaum' which should be present in the title or text
+  await expect(page).toHaveTitle(/Alpharaum/i);
 
   // Check if a header exists to ensure the server rendered correctly
   const header = page.locator('header');
