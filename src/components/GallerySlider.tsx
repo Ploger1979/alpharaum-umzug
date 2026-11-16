@@ -7,7 +7,6 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 
 const images = [
-    '/Bilder-Unsere-Leistungen/07a5c069-c816-4739-b08c-05341ed2f182.jpg',
     '/Bilder-Unsere-Leistungen/1633a422-6bfa-4844-b313-9727d6b3dac1.jpg',
     '/Bilder-Unsere-Leistungen/18733066-d70b-41e1-8d13-9787a2086085.jpg',
     '/Bilder-Unsere-Leistungen/1f1b8ac2-7851-4db6-99a0-7129a6f1a502.jpg',
@@ -20,9 +19,7 @@ const images = [
     '/Bilder-Unsere-Leistungen/55f8bf17-8830-4ed8-911f-f6b70da1b629.jpg',
     '/Bilder-Unsere-Leistungen/9f8fccad-eca5-495d-af1a-d3ebc97db0e9.jpg',
     '/Bilder-Unsere-Leistungen/b1ef8322-abbf-4cb7-8881-cc72dbbc21a8.jpg',
-    '/Bilder-Unsere-Leistungen/brand-vans-hero.jpg',
     '/Bilder-Unsere-Leistungen/d68a6842-bb99-4080-b22c-74fafa83405c.jpg',
-    '/Bilder-Unsere-Leistungen/e8ec320e-2537-4fc9-a271-a4a5f2cc7e37.jpg',
     '/Bilder-Unsere-Leistungen/eabe8b36-bc18-4ff8-928b-fd61ff9ee78e.jpg',
     '/Bilder-Unsere-Leistungen/f02f12eb-505d-452a-b649-949ffd6cdc1d.jpg',
 ];

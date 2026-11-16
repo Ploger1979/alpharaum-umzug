@@ -2,38 +2,44 @@
 @variant dark (&:where(.dark, .dark *));
 
 /*
- * Alpharaum Theme Palette
- * Light: Background #F6F8FB | Card #FFFFFF | Text #0B2742 | Gold #D7A33D | Gold Text #0B2742
- * Dark:  Background #0B1522 | Card #14263B | Text #F1F5F9 | Gold #D7A33D | Gold Text #0B2742
+ * Alpharaum Theme Palette:
+ * Light: Background #FAF8F5 (Soft Warm Off-White / Light Beige) | Card #FFFFFF | Text #0A241C | Gold #D4AF37
+ * Dark:  Background #25201A (Strong Dark Earth / Warm Charcoal-Taupe) | Card #302A22 | Text #F8F5EE | Gold #E5B842
  */
 :root {
-  --background: #F6F8FB;
+  --background: #FAF8F5;
   --card: #FFFFFF;
-  --card-foreground: #0B2742;
-  --foreground: #0B2742;
-  --muted: #EBF0F6;
-  --muted-foreground: #475569;
-  --border: #DCE4EE;
-  --input: #DCE4EE;
-  --navy-surface: #E9EFF6;
-  --gold: #D7A33D;
-  --gold-hover: #C28E2B;
-  --gold-foreground: #0B2742;
+  --card-foreground: #0A241C;
+  --foreground: #0A241C;
+  --muted: #F2EDE4;
+  --muted-foreground: #4D5C54;
+  --border: #E8E2D8;
+  --input: #E8E2D8;
+  --navy-surface: #F5EFE6;
+  --gold: #D4AF37;
+  --gold-hover: #C59B27;
+  --gold-foreground: #07140E;
+  --emerald: #0F3D32;
+  --emerald-hover: #165345;
+  --emerald-foreground: #FFFFFF;
 }
 
 .dark {
-  --background: #0B1522;
-  --card: #14263B;
-  --card-foreground: #F1F5F9;
-  --foreground: #F1F5F9;
-  --muted: #1A314C;
-  --muted-foreground: #CBD5E1;
-  --border: #203A58;
-  --input: #203A58;
-  --navy-surface: #102033;
-  --gold: #D7A33D;
-  --gold-hover: #E2B355;
-  --gold-foreground: #0B2742;
+  --background: #25201A;
+  --card: #302A22;
+  --card-foreground: #F8F5EE;
+  --foreground: #F8F5EE;
+  --muted: #3B332A;
+  --muted-foreground: #D6CCA8;
+  --border: #4A4035;
+  --input: #4A4035;
+  --navy-surface: #2D261E;
+  --gold: #E5B842;
+  --gold-hover: #F5D77F;
+  --gold-foreground: #25201A;
+  --emerald: #34D399;
+  --emerald-hover: #5EEAD4;
+  --emerald-foreground: #25201A;
 }
 
 @theme inline {
@@ -56,19 +62,21 @@
   --color-secondary-hover: var(--gold-hover);
   --color-secondary-light: #FDF7EA;
 
-  /* Navy Brand Primary Scale */
-  --color-primary-50: #F0F4F9;
-  --color-primary-100: #DCE5F0;
-  --color-primary-200: #B9CBE1;
-  --color-primary-300: #8BA8CB;
-  --color-primary-400: #5B81AE;
-  --color-primary-500: #355D8D;
-  --color-primary-600: #1F446E;
-  --color-primary-700: #143354;
-  --color-primary-800: #0F2B46;
-  --color-primary-900: #0B2742;
+  /* Emerald Brand Primary Scale */
+  --color-primary-50: #F0F7F4;
+  --color-primary-100: #DCEEE5;
+  --color-primary-200: #BADDCF;
+  --color-primary-300: #8DC4AF;
+  --color-primary-400: #5DA78C;
+  --color-primary-500: #388A6E;
+  --color-primary-600: #256F57;
+  --color-primary-700: #1B5845;
+  --color-primary-800: #144537;
+  --color-primary-900: #0F3D32;
 
   --color-primary: var(--color-primary-900);
+  --color-emerald: var(--emerald);
+  --color-emerald-hover: var(--emerald-hover);
 }
 
 body {

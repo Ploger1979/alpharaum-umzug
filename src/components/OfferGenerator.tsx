@@ -651,13 +651,12 @@ export default function OfferGenerator() {
                     {/* WATERMARK */}
                     <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden print:overflow-visible">
                         <img
-                            src={BRAND.logos.emblemLight}
+                            src={BRAND.logos.fullLight}
                             alt="Watermark"
                             style={{
-                                width: '62%',
-                                opacity: 0.06,
-                                filter: 'grayscale(20%)',
-                                transform: 'translateY(12%)',
+                                width: '64%',
+                                opacity: 0.055,
+                                transform: 'translateY(8%)',
                             }}
                         />
                     </div>
@@ -675,7 +674,7 @@ export default function OfferGenerator() {
                                 </p>
                             </div>
                             <div className="absolute left-1/2 -translate-x-1/2 top-0 flex justify-center items-start">
-                                <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-28 w-auto object-contain drop-shadow-sm" />
+                                <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-20 w-auto object-contain drop-shadow-sm" />
                             </div>
                             <div className="text-end z-10">
                                 <h1 className="text-xl font-extrabold text-[#0B2742] uppercase tracking-wider mb-2 whitespace-nowrap">UMZUGSANGEBOT</h1>

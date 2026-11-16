@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { BRAND } from '@/lib/brand';
 
 export default function DatenschutzPage() {
     const t = useTranslations('Legal');
@@ -81,7 +82,7 @@ export default function DatenschutzPage() {
                             Inhaber: Mustapha Benlaaouni<br />
                             Zehnthofstraße 55<br />
                             55252 Mainz-Kastel<br /><br />
-                            E-Mail: <span className="text-[#D7A33D]">info@zusammenumzuege.de</span>
+                            E-Mail: <span className="text-[#D7A33D]">{BRAND.email}</span>
                         </p>
                     </section>
 

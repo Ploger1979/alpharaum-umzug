@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
+import AppInstallBanner from "@/components/AppInstallBanner";
 import type { Metadata } from 'next';
 import Script from 'next/script';
 
@@ -34,6 +35,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
   return {
     metadataBase: new URL(siteUrl),
+    alternates: {
+      canonical: siteUrl,
+    },
     title: t('title'),
     description: t('description'),
     keywords: t('keywords'),
@@ -41,13 +45,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t('title'),
       description: t('description'),
       url: siteUrl,
-      siteName: BRAND.name,
+      siteName: `${BRAND.name} Umzug`,
       images: [
         {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${BRAND.name} – ${BRAND.tagline}`,
+          alt: `${BRAND.name} Umzug – ${BRAND.tagline}`,
         },
       ],
       locale: locale,
@@ -72,20 +76,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     manifest: '/manifest.json?v=4',
     appleWebApp: {
       capable: true,
-      title: BRAND.name,
+      title: `${BRAND.name} Umzug`,
       statusBarStyle: 'black-translucent',
     },
     other: {
       'structured-data': JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": BRAND.name,
+        "@type": ["MovingCompany", "LocalBusiness"],
+        "name": `${BRAND.name} Umzug`,
+        "alternateName": BRAND.name,
         "slogan": BRAND.tagline,
         "image": [fullLogoUrl],
         "@id": siteUrl,
         "url": siteUrl,
         "telephone": "+491782722300",
         "email": BRAND.email,
+        "priceRange": "€€",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": BRAND.address.street,
@@ -98,6 +104,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           "latitude": 50.0076,
           "longitude": 8.2831
         },
+        "areaServed": [
+          { "@type": "City", "name": "Mainz" },
+          { "@type": "City", "name": "Wiesbaden" },
+          { "@type": "City", "name": "Frankfurt am Main" },
+          { "@type": "Country", "name": "Deutschland" }
+        ],
         "openingHoursSpecification": {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": [
@@ -153,20 +165,28 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "name": BRAND.name,
+              "@type": ["MovingCompany", "LocalBusiness"],
+              "name": `${BRAND.name} Umzug`,
+              "alternateName": BRAND.name,
               "slogan": BRAND.tagline,
               "image": [`${siteUrl}${BRAND.logos.fullLight}`],
               "url": siteUrl,
               "telephone": "+491782722300",
               "email": BRAND.email,
+              "priceRange": "€€",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": BRAND.address.street,
                 "addressLocality": BRAND.address.city,
                 "postalCode": BRAND.address.postalCode,
                 "addressCountry": BRAND.address.country
-              }
+              },
+              "areaServed": [
+                { "@type": "City", "name": "Mainz" },
+                { "@type": "City", "name": "Wiesbaden" },
+                { "@type": "City", "name": "Frankfurt am Main" },
+                { "@type": "Country", "name": "Deutschland" }
+              ]
             })
           }}
         />
@@ -202,6 +222,7 @@ export default async function RootLayout({
               </main>
               <Footer />
               <Chatbot />
+              <AppInstallBanner />
             </div>
           </ThemeProvider>
         </NextIntlClientProvider>

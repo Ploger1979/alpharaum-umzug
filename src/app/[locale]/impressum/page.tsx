@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { BRAND } from '@/lib/brand';
 
 export default function ImpressumPage() {
     const t = useTranslations('Legal');
@@ -49,8 +50,8 @@ export default function ImpressumPage() {
                     <section className="group">
                         <h2 className="text-xl font-medium mb-3 text-white uppercase tracking-wider group-hover:text-blue-400 transition-colors">Kontakt</h2>
                         <p className="leading-relaxed font-light text-lg">
-                            Telefon: 01782722300<br />
-                            E-Mail: info@zusammenumzuege.de
+                            Telefon: {BRAND.phoneDisplay}<br />
+                            E-Mail: {BRAND.email}
                         </p>
                     </section>
 

@@ -7,4 +7,4 @@ Allow: /
 User-agent: Facebot
 Allow: /
 
-Sitemap: https://zusammenumzuege.de/sitemap.xml
+Sitemap: https://alpharaum-umzug.de/sitemap.xml

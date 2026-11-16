@@ -38,8 +38,8 @@ export async function POST(req: NextRequest) {
 
         // Force the live domain so that emails sent during local testing 
         // still contain the professional live URLs for the customer.
-        const LIVE_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://zusammenumzuege.de';
-        
+        const LIVE_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://alpharaum-umzug.de';
+
         const publicLink = `${LIVE_DOMAIN}/de/angebot/${offer._id}`;
         const logoUrl = `${LIVE_DOMAIN}/brand/alpharaum-logo-light.png`;
 
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
                 <div class="footer">
                     Alpharaum | Mustapha Benlaaouni<br>
                     Zehnthofstraße 55, 55252 Mainz-Kastel<br>
-                    Tel: +49 178 2722300 | E-Mail: info@zusammenumzuege.de
+                    Tel: +49 178 2722300 | E-Mail: info@alpharaum-umzug.de
                 </div>
             </div>
         </body>
@@ -100,11 +100,11 @@ export async function POST(req: NextRequest) {
         `;
 
         await transporter.sendMail({
-            from: `"Alpharaum" <${process.env.SMTP_USER || 'info@zusammenumzuege.de'}>`,
+            from: `"Alpharaum" <${process.env.SMTP_USER || 'info@alpharaum-umzug.de'}>`,
             to: email,
             subject: `Ihr Umzugsangebot von Alpharaum (Nr. ${offer.offerNr})`,
             html: htmlContent,
-            replyTo: process.env.SMTP_USER || 'info@zusammenumzuege.de'
+            replyTo: process.env.SMTP_USER || 'info@alpharaum-umzug.de'
         });
 
         return NextResponse.json({ success: true });

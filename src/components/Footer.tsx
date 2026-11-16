@@ -22,7 +22,7 @@ export default function Footer() {
                         <BrandLogo
                             variant="full"
                             alt={`${BRAND.name} – ${BRAND.tagline}`}
-                            className="h-24 sm:h-28 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
+                            className="h-14 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
                         />
                     </Link>
                     <p className="text-muted-foreground text-sm leading-relaxed mb-6">

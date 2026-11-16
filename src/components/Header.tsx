@@ -113,10 +113,10 @@ export default function Header() {
 
                         <Link
                             href={getLocalizedPath('angebot')}
-                            className="group bg-gold hover:bg-gold-hover text-gold-foreground px-5 py-2.5 rounded-full font-bold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 transform flex items-center gap-2 text-sm"
+                            className="group bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#AA7C11] hover:brightness-110 active:scale-[0.98] text-[#07140E] font-black px-5 py-2.5 rounded-full shadow-md shadow-[#D7A33D]/25 border border-[#F5D77F]/60 transition-all duration-300 transform flex items-center gap-2 text-sm"
                         >
                             <span>Schnelles Angebot</span>
-                            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform stroke-[2.5]" />
                         </Link>
                     </div>
                 </div>
@@ -159,7 +159,7 @@ export default function Header() {
                         <Link
                             href={getLocalizedPath('angebot')}
                             onClick={() => setIsMenuOpen(false)}
-                            className="bg-gold hover:bg-gold-hover transition-colors duration-300 text-gold-foreground p-3 rounded-xl font-bold text-center shadow-sm block"
+                            className="bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#AA7C11] hover:brightness-110 text-[#07140E] p-3 rounded-xl font-black text-center shadow-md shadow-[#D7A33D]/20 border border-[#F5D77F]/50 block"
                         >
                             Schnelles Angebot
                         </Link>

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://zusammenumzuege.de'
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alpharaum-umzug.de'
     const locales = ['de']
     const routes = [
         '',

@@ -77,7 +77,7 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         from: 'Alpharaum AI <onboarding@resend.dev>',
-        to: ['info@zusammenumzuege.de'], 
+        to: [process.env.LEAD_NOTIFICATION_EMAIL || 'info@alpharaum-umzug.de'], 
         subject: `🚚 Neuer Lead: ${safeName} (${distanceText})`,
         html: `
           <div style="font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #eee;">

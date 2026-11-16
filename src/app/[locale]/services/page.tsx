@@ -25,7 +25,7 @@ export default function ServicesPage() {
                         className="relative w-full max-w-5xl mx-auto mb-12 overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-card"
                     >
                         <Image 
-                            src="/services-banner-Deutsch.webp" 
+                            src="/brand/services-banner-v2.jpg" 
                             alt="Alpharaum Umzugsservices Banner"
                             width={1200}
                             height={600}

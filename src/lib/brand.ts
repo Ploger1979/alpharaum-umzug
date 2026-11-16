@@ -18,9 +18,9 @@ export const BRAND = {
     /**
      * Domain and email kept on existing infrastructure until new Alpharaum domain/mailboxes are provisioned.
      */
-    email: 'info@zusammenumzuege.de',
-    websiteDomain: 'zusammenumzuege.de',
-    websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://zusammenumzuege.de',
+    email: 'info@alpharaum-umzug.de',
+    websiteDomain: 'alpharaum-umzug.de',
+    websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://alpharaum-umzug.de',
     taxId: '040 805 34168',
     bank: {
         accountHolder: 'Mustapha Benlaaouni',
@@ -35,6 +35,7 @@ export const BRAND = {
     logos: {
         fullLight: '/brand/alpharaum-logo-light.png',
         fullDark: '/brand/alpharaum-logo-dark.png',
+        fullWeb: '/brand/alpharaum-logo-full-web.png',
         compactLight: '/brand/alpharaum-compact-light.png',
         compactDark: '/brand/alpharaum-compact-dark.png',
         emblemLight: '/brand/alpharaum-emblem-light.png',
@@ -47,18 +48,20 @@ export const BRAND = {
     },
     colors: {
         light: {
-            background: '#F6F8FB',
+            background: '#FAF8F5',
             card: '#FFFFFF',
-            text: '#0B2742',
-            gold: '#D7A33D',
-            goldButtonText: '#0B2742',
+            text: '#0A241C',
+            gold: '#D4AF37',
+            goldButtonText: '#07140E',
+            emerald: '#0F3D32',
         },
         dark: {
-            background: '#0B1522',
-            card: '#14263B',
-            text: '#F1F5F9',
-            gold: '#D7A33D',
-            goldButtonText: '#0B2742',
+            background: '#25201A',
+            card: '#302A22',
+            text: '#F8F5EE',
+            gold: '#E5B842',
+            goldButtonText: '#25201A',
+            emerald: '#34D399',
         },
     },
 } as const;

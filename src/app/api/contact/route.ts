@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
                 </div>
                 <div class="footer">
                     <p>
-                        <a href="https://zusammenumzuege.de">zusammenumzuege.de</a>
+                        <a href="https://alpharaum-umzug.de">alpharaum-umzug.de</a>
                         &nbsp;·&nbsp;
                         <a href="tel:+491782722300">01782 722 300</a>
                     </p>
@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
 
         await transporter.sendMail({
             from: `"Alpharaum" <${process.env.SMTP_USER}>`,
-            to: 'info@zusammenumzuege.de',
+            to: process.env.CONTACT_EMAIL || 'info@alpharaum-umzug.de',
             subject: `📬 Neue Anfrage von ${safeFirstName} ${safeLastName}`,
             html: htmlContent,
             text: `Neue Kontaktanfrage\n\nName: ${safeFirstName} ${safeLastName}\nTelefon: ${safePhone || 'Nicht angegeben'}\n\nNachricht:\n${safeMessage}`,

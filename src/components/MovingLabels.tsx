@@ -51,7 +51,7 @@ export default function MovingLabels() {
                             className="relative w-full aspect-[4/5] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-[6px] border-card hover:scale-[1.02] transition-transform duration-500 z-10"
                         >
                             <Image
-                                src="/neu-box-logo.png"
+                                src="/brand/neu-box-v2.png"
                                 alt={`${BRAND.name} Umzugskarton mit Farbsystem`}
                                 fill
                                 sizes="(max-width: 768px) 50vw, 30vw"
@@ -68,7 +68,7 @@ export default function MovingLabels() {
                             className="relative w-full aspect-[4/5] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-[6px] border-card hover:scale-[1.02] transition-transform duration-500 z-10"
                         >
                             <Image
-                                src="/real-boxes-3.jpg"
+                                src="/brand/real-boxes-v2.jpg"
                                 alt={`${BRAND.name} Umzugskartons gestapelt`}
                                 fill
                                 sizes="(max-width: 768px) 50vw, 30vw"
