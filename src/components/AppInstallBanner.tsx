@@ -113,24 +113,24 @@ export default function AppInstallBanner() {
     return (
         <aside
             aria-label="App-Installation"
-            className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-50 animate-fade-in-up print:hidden"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92vw] sm:w-[470px] max-w-lg z-40 animate-fade-in-up print:hidden"
         >
-            <div className="relative overflow-hidden rounded-2xl bg-card/95 dark:bg-[#25201A]/95 backdrop-blur-md border border-[#D7A33D]/40 dark:border-[#E5B842]/40 shadow-2xl p-4 sm:p-5 text-foreground transition-all duration-300">
+            <div className="relative overflow-hidden rounded-3xl bg-white/85 dark:bg-[#25201A]/90 backdrop-blur-2xl border border-white/60 dark:border-[#D7A33D]/35 shadow-[0_20px_60px_rgba(0,0,0,0.18)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.7)] p-4 sm:p-5 text-foreground transition-all duration-300">
                 {/* Decorative Top Accent Bar */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D7A33D] via-[#E5B842] to-[#D7A33D]" />
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D7A33D] via-[#F5D77F] to-[#D7A33D]" />
 
                 {/* Close Button */}
                 <button
                     onClick={handleDismiss}
                     aria-label="Schließen"
-                    className="absolute top-3 right-3 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                    className="absolute top-3 right-3 p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 >
                     <X className="w-4 h-4" />
                 </button>
 
                 <div className="flex items-start gap-3.5 pr-6">
                     {/* App Icon */}
-                    <div className="relative shrink-0 w-14 h-14 rounded-xl overflow-hidden shadow-md border border-[#D7A33D]/30 bg-black/5 dark:bg-black/30">
+                    <div className="relative shrink-0 w-14 h-14 rounded-2xl overflow-hidden shadow-lg border border-[#D7A33D]/40 bg-card">
                         <Image
                             src={BRAND.logos.icon}
                             alt="Alpharaum App Icon"
@@ -142,11 +142,11 @@ export default function AppInstallBanner() {
 
                     {/* App Information */}
                     <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 mb-0.5">
-                            <span className="font-bold text-base tracking-tight text-[#0B2742] dark:text-[#F1F5F9]">
+                        <div className="flex items-center gap-1.5 mb-1">
+                            <span className="font-extrabold text-base tracking-tight text-foreground">
                                 Alpharaum Umzug App
                             </span>
-                            <span className="inline-flex items-center gap-0.5 text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded-full bg-[#D7A33D]/20 text-[#0B2742] dark:text-[#F5D77F] border border-[#D7A33D]/30">
+                            <span className="inline-flex items-center gap-0.5 text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-gold/20 text-gold border border-gold/30">
                                 <Sparkles className="w-2.5 h-2.5" /> PWA
                             </span>
                         </div>
@@ -158,15 +158,15 @@ export default function AppInstallBanner() {
 
                 {/* iOS Installation Instruction Guide */}
                 {showIOSGuide && (
-                    <div className="mt-3.5 pt-3 border-t border-border/60 bg-[#F6F8FB] dark:bg-black/30 rounded-xl p-3 text-xs leading-relaxed animate-fade-in">
-                        <p className="font-bold text-[#0B2742] dark:text-[#F1F5F9] mb-1.5">
+                    <div className="mt-3.5 pt-3 border-t border-border/60 bg-card/60 dark:bg-black/40 rounded-2xl p-3 text-xs leading-relaxed animate-fade-in">
+                        <p className="font-bold text-foreground mb-1.5">
                             So installieren Sie die App auf Ihrem iPhone / iPad:
                         </p>
                         <ol className="space-y-1.5 text-muted-foreground list-none pl-0">
                             <li className="flex items-center gap-2">
                                 <span className="font-bold text-foreground">1.</span>
                                 <span>Tippen Sie unten auf das Teilen-Symbol</span>
-                                <Share2 className="w-3.5 h-3.5 text-[#0B2742] dark:text-[#34D399] inline shrink-0" />
+                                <Share2 className="w-3.5 h-3.5 text-gold inline shrink-0" />
                             </li>
                             <li className="flex items-center gap-2">
                                 <span className="font-bold text-foreground">2.</span>
@@ -189,7 +189,7 @@ export default function AppInstallBanner() {
                     </button>
                     <button
                         onClick={handleInstallClick}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#0B2742] bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 active:scale-[0.98] shadow-md shadow-[#D7A33D]/25 transition-all duration-200"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-[#25201A] bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 active:scale-[0.98] shadow-md shadow-[#D7A33D]/25 transition-all duration-200"
                     >
                         <Download className="w-3.5 h-3.5" />
                         App jetzt installieren

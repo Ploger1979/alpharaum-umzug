@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { MessageCircle, X, Send, User, Bot, Loader2, Plus, MessageSquare } from 'lucide-react';
+import { MessageCircle, X, Send, User, Bot, Loader2, Plus, MessageSquare, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { isLeadComplete } from '@/lib/chat-lead-validation';
 import { BRAND } from '@/lib/brand';
@@ -220,21 +220,28 @@ export default function Chatbot() {
             {/* Container for Floating Buttons (Stacked Vertically) */}
             <div className="print:hidden fixed bottom-6 right-6 z-50 flex flex-col items-center gap-4">
                 
-                {/* Chatbot Toggle Button */}
+                {/* Chatbot Smart Trigger Button */}
                 <motion.button
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.92 }}
                     onClick={() => setIsOpen(!isOpen)}
-                    className="relative w-16 h-16 bg-[#0B2742] text-[#F1F5F9] rounded-full shadow-xl flex items-center justify-center border-[3px] border-gold"
+                    className="relative w-16 h-16 rounded-full bg-white/95 dark:bg-[#25201A]/95 backdrop-blur-2xl text-foreground shadow-[0_12px_35px_rgba(215,163,61,0.35)] hover:shadow-[0_16px_45px_rgba(215,163,61,0.55)] flex items-center justify-center border-2 border-[#D7A33D] transition-all duration-300 group"
                     aria-label={t('title')}
                 >
-                    {isOpen ? <X size={30} /> : <MessageSquare size={30} />}
+                    {isOpen ? (
+                        <X size={28} className="text-foreground transition-transform duration-300 group-hover:rotate-90" />
+                    ) : (
+                        <div className="relative flex items-center justify-center">
+                            <Bot size={30} className="text-[#D7A33D] transition-transform duration-300 group-hover:scale-110" />
+                            <Sparkles size={14} className="absolute -top-1 -right-2 text-[#E5B842] animate-pulse" />
+                        </div>
+                    )}
                     {!isOpen && (
-                        <span className="absolute -top-1 -right-1 flex h-5 w-5">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-5 w-5 bg-gold border-2 border-[#0B2742]"></span>
+                        <span className="absolute -top-1 -right-1 flex h-4 w-4">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D7A33D] opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-4 w-4 bg-[#D7A33D] border-2 border-white dark:border-[#25201A]"></span>
                         </span>
                     )}
                 </motion.button>
@@ -249,63 +256,67 @@ export default function Chatbot() {
                             initial={{ scale: 0, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0, opacity: 0 }}
-                            whileHover={{ scale: 1.1 }}
-                            whileTap={{ scale: 0.9 }}
-                            className="relative w-[60px] h-[60px] bg-[#25D366] text-white rounded-full shadow-xl flex items-center justify-center border-[3px] border-white dark:border-gray-800"
+                            whileHover={{ scale: 1.08 }}
+                            whileTap={{ scale: 0.92 }}
+                            className="relative w-[58px] h-[58px] bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.35)] flex items-center justify-center border-2 border-white dark:border-[#25201A] transition-all duration-300"
+                            aria-label="WhatsApp"
                         >
-                            {/* Original WhatsApp SVG */}
-                            <svg viewBox="0 0 24 24" fill="currentColor" className="w-[34px] h-[34px]">
+                            <svg viewBox="0 0 24 24" fill="currentColor" className="w-[32px] h-[32px]">
                                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
                             </svg>
-                            {/* Subtle continuous Pulse for WhatsApp */}
-                            <span className="absolute -inset-1 rounded-full border-2 border-[#25D366] animate-ping opacity-20"></span>
+                            <span className="absolute -inset-1 rounded-full border-2 border-[#25D366] animate-ping opacity-20 pointer-events-none"></span>
                         </motion.a>
                     )}
                 </AnimatePresence>
             </div>
 
-            {/* Chat Window */}
+            {/* Smart Chat Window */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: 100, scale: 0.8 }}
+                        initial={{ opacity: 0, y: 80, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 100, scale: 0.8 }}
-                        className="fixed bottom-24 right-6 z-50 w-[90vw] sm:w-[420px] h-[600px] bg-card rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden border border-border flex flex-col"
+                        exit={{ opacity: 0, y: 80, scale: 0.9 }}
+                        transition={{ type: 'spring', damping: 25, stiffness: 280 }}
+                        className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[420px] h-[600px] max-h-[80vh] bg-card/95 dark:bg-[#1E1914]/95 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_25px_65px_rgba(0,0,0,0.3)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.7)] overflow-hidden border border-border dark:border-[#D7A33D]/30 flex flex-col"
                     >
                         {/* Header */}
-                        <div className="bg-[#0B2742] p-5 text-[#F1F5F9] flex items-center justify-between shadow-2xl border-b border-gold/30">
-                            <div className="flex items-center gap-4">
+                        <div className="bg-card dark:bg-[#25201A] p-5 text-foreground flex items-center justify-between shadow-sm border-b border-border dark:border-[#D7A33D]/20">
+                            <div className="flex items-center gap-3.5">
                                 <div className="relative">
-                                    <div className="w-12 h-12 bg-gold rounded-2xl flex items-center justify-center shadow-lg border border-gold/40">
-                                        <Bot size={28} className="text-gold-foreground" />
+                                    <div className="w-12 h-12 bg-gradient-to-br from-[#F5D77F] via-[#D7A33D] to-[#B88728] rounded-2xl flex items-center justify-center shadow-md">
+                                        <Bot size={26} className="text-[#1E1914]" />
                                     </div>
-                                    <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-[#0B2742] rounded-full"></span>
+                                    <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-card dark:border-[#25201A] rounded-full"></span>
                                 </div>
                                 <div>
-                                    <h2 className="text-sm font-bold text-[#F1F5F9] flex-1 truncate">{t('title')}</h2>
-                                    <span className="text-xs text-gold font-bold uppercase tracking-widest">{t('status')}</span>
+                                    <h2 className="text-base font-extrabold text-foreground flex-1 truncate">{t('title')}</h2>
+                                    <div className="flex items-center gap-1.5 mt-0.5">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                        <span className="text-[11px] text-gold font-bold tracking-wider uppercase">KI-Berater • {t('status')}</span>
+                                    </div>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1.5">
                                 <button 
                                     onClick={startNewChat}
                                     title={t('newChat')}
-                                    className="p-2.5 hover:bg-white/10 rounded-xl transition-all active:scale-95 group"
+                                    className="p-2 text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-all active:scale-95 group"
                                 >
-                                    <Plus size={22} className="group-hover:rotate-90 transition-transform duration-300" />
+                                    <Plus size={20} className="group-hover:rotate-90 transition-transform duration-300" />
                                 </button>
                                 <button 
                                     onClick={() => setIsOpen(false)}
-                                    className="p-2.5 hover:bg-white/10 rounded-xl transition-all"
+                                    aria-label="Schließen"
+                                    className="p-2 text-muted-foreground hover:text-foreground hover:bg-black/5 dark:hover:bg-white/10 rounded-xl transition-all"
                                 >
-                                    <X size={22} />
+                                    <X size={20} />
                                 </button>
                             </div>
                         </div>
 
                         {/* Messages Area */}
-                        <div className="flex-grow overflow-y-auto p-6 space-y-6 bg-background/60">
+                        <div className="flex-grow overflow-y-auto p-5 space-y-5 bg-background/60 dark:bg-[#181410]/60">
                             {messages.map((msg) => (
                                 <motion.div
                                     key={msg.id}
@@ -313,16 +324,18 @@ export default function Chatbot() {
                                     animate={{ opacity: 1, x: 0 }}
                                     className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                                 >
-                                    <div className={`flex gap-3 max-w-[85%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-auto ${
-                                            msg.sender === 'user' ? 'bg-gold text-gold-foreground' : 'bg-card text-gold border border-border'
-                                        }`}>
-                                            {msg.sender === 'user' ? <User size={18} /> : <Bot size={18} />}
-                                        </div>
-                                        <div className={`p-4 rounded-2xl text-[15px] leading-relaxed shadow-sm ${
+                                    <div className={`flex gap-2.5 max-w-[85%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-auto shadow-sm ${
                                             msg.sender === 'user'
-                                                ? 'bg-[#0B2742] text-[#F1F5F9] rounded-tr-none'
-                                                : 'bg-card text-foreground border border-border rounded-tl-none'
+                                                ? 'bg-gold text-[#1E1914]'
+                                                : 'bg-card dark:bg-[#25201A] text-gold border border-border dark:border-[#D7A33D]/30'
+                                        }`}>
+                                            {msg.sender === 'user' ? <User size={15} /> : <Bot size={15} />}
+                                        </div>
+                                        <div className={`p-4 rounded-2xl text-[14px] leading-relaxed shadow-sm ${
+                                            msg.sender === 'user'
+                                                ? 'bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] text-[#1E1914] font-bold rounded-tr-none'
+                                                : 'bg-card text-foreground border border-border dark:border-[#D7A33D]/20 rounded-tl-none'
                                         }`}>
                                             {msg.text}
                                         </div>
@@ -331,7 +344,7 @@ export default function Chatbot() {
                             ))}
                             {isTyping && (
                                 <div className="flex justify-start">
-                                    <div className="flex gap-1.5 bg-card p-4 rounded-2xl shadow-sm border border-border">
+                                    <div className="flex gap-1.5 bg-card dark:bg-[#25201A] p-3.5 rounded-2xl shadow-sm border border-border dark:border-[#D7A33D]/20">
                                         <span className="w-2 h-2 bg-gold rounded-full animate-bounce"></span>
                                         <span className="w-2 h-2 bg-gold rounded-full animate-bounce [animation-delay:0.2s]"></span>
                                         <span className="w-2 h-2 bg-gold rounded-full animate-bounce [animation-delay:0.4s]"></span>
@@ -346,30 +359,31 @@ export default function Chatbot() {
                             <div className="px-5 py-2">
                                 <button
                                     onClick={() => handleWhatsAppDirect()}
-                                    className="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebd59] text-white py-3 rounded-2xl font-bold transition-all shadow-lg active:scale-[0.98]"
+                                    className="w-full flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebd59] text-white py-3 rounded-2xl font-bold transition-all shadow-md active:scale-[0.98]"
                                 >
-                                    <MessageCircle size={20} />
-                                    <span>Direkt per WhatsApp</span>
+                                    <MessageCircle size={18} />
+                                    <span>Direkt per WhatsApp anfragen</span>
                                 </button>
                             </div>
                         )}
 
                         {/* Input Area */}
-                        <div className="p-5 bg-card border-t border-border">
-                            <form onSubmit={handleSend} className="flex gap-3">
+                        <div className="p-4 bg-card dark:bg-[#25201A] border-t border-border dark:border-[#D7A33D]/20">
+                            <form onSubmit={handleSend} className="flex gap-2.5">
                                 <input
                                     type="text"
                                     value={inputValue}
                                     onChange={(e) => setInputValue(e.target.value)}
                                     placeholder={t('placeholder')}
-                                    className="flex-grow bg-navy-surface text-[15px] text-foreground border border-border rounded-2xl px-5 py-3.5 outline-none focus:ring-2 focus:ring-gold/50 transition-all"
+                                    className="flex-grow bg-background text-[14px] text-foreground border border-border focus:border-gold rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-gold/30 transition-all placeholder:text-muted-foreground"
                                 />
                                 <button
                                     type="submit"
                                     disabled={!inputValue.trim() || isTyping}
-                                    className="bg-gold hover:bg-gold-hover disabled:opacity-50 text-gold-foreground p-4 rounded-2xl shadow-xl transition-all active:scale-95"
+                                    aria-label="Nachricht senden"
+                                    className="bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 disabled:opacity-50 text-[#1E1914] font-black p-3.5 rounded-2xl shadow-md transition-all active:scale-95"
                                 >
-                                    <Send size={22} />
+                                    <Send size={18} />
                                 </button>
                             </form>
                         </div>

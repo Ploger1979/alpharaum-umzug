@@ -51,7 +51,7 @@ export default function MovingLabels() {
                             className="relative w-full aspect-[4/5] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-[6px] border-card hover:scale-[1.02] transition-transform duration-500 z-10"
                         >
                             <Image
-                                src="/brand/neu-box-v2.png"
+                                src="/brand/umzug.png"
                                 alt={`${BRAND.name} Umzugskarton mit Farbsystem`}
                                 fill
                                 sizes="(max-width: 768px) 50vw, 30vw"
