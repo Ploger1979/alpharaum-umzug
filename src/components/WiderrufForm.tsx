@@ -370,67 +370,67 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
             <div className="print:hidden space-y-12">
                 
                 {/* Intro Card */}
-                <div className="bg-[#14263B]/90 backdrop-blur-3xl p-8 md:p-10 rounded-3xl border border-[#D7A33D]/25 shadow-2xl space-y-6 text-gray-200">
-                    <div className="flex items-center gap-4 pb-6 border-b border-white/10">
-                        <div className="p-3 bg-[#D7A33D]/15 border border-[#D7A33D]/30 rounded-2xl text-[#D7A33D]">
+                <div className="bg-white/85 dark:bg-[#25201A]/85 backdrop-blur-2xl p-8 md:p-10 rounded-[2.5rem] border border-white/60 dark:border-[#D7A33D]/25 shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] space-y-6 text-foreground transition-colors duration-300">
+                    <div className="flex items-center gap-4 pb-6 border-b border-border">
+                        <div className="p-3 bg-gold/15 border border-gold/30 rounded-2xl text-gold">
                             <ShieldCheck className="w-8 h-8" />
                         </div>
                         <div>
-                            <h2 className="text-2xl font-semibold text-white">Gesetzliches Widerrufsrecht</h2>
-                            <p className="text-sm text-gray-300">Verbraucherinformationen gemäß § 312g BGB & Art. 246a EGBGB</p>
+                            <h2 className="text-2xl font-black text-foreground">Gesetzliches Widerrufsrecht</h2>
+                            <p className="text-sm text-muted-foreground">Verbraucherinformationen gemäß § 312g BGB & Art. 246a EGBGB</p>
                         </div>
                     </div>
 
-                    <div className="space-y-4 font-light text-base md:text-lg leading-relaxed text-gray-200">
+                    <div className="space-y-4 font-normal text-base md:text-lg leading-relaxed text-foreground/90">
                         <p>
                             Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag über Umzugsdienstleistungen, Transporte oder Entrümpelungen zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab dem Tag des Vertragsabschlusses.
                         </p>
-                        <div className="bg-[#0B1522]/70 p-5 rounded-2xl border border-[#D7A33D]/20 text-sm space-y-1 text-gray-200">
-                            <strong className="text-white block text-base font-normal">Widerruf zu richten an:</strong>
+                        <div className="bg-card/70 dark:bg-black/30 p-5 rounded-2xl border border-border dark:border-[#D7A33D]/20 text-sm space-y-1 text-foreground">
+                            <strong className="text-foreground block text-base font-bold">Widerruf zu richten an:</strong>
                             <span><strong>{BRAND.name}</strong> | Inhaber: {BRAND.owner}</span><br />
                             <span>{BRAND.address.street}, {BRAND.address.city}</span><br />
-                            <span>E-Mail: <a href={`mailto:${BRAND.email}`} className="text-[#D7A33D] hover:underline">{BRAND.email}</a> | Telefon: {BRAND.phoneDisplay}</span>
+                            <span>E-Mail: <a href={`mailto:${BRAND.email}`} className="text-gold font-semibold hover:underline">{BRAND.email}</a> | Telefon: {BRAND.phoneDisplay}</span>
                         </div>
-                        <p className="text-sm text-gray-400 italic">
+                        <p className="text-sm text-muted-foreground italic">
                             Hinweis: Bei Dienstleistungen, die auf Ihren ausdrücklichen Wunsch bereits vor Ablauf der 14-Tage-Frist begonnen wurden, ist der Wert der bereits erbrachten Teilleistungen zu vergüten.
                         </p>
                     </div>
                 </div>
 
                 {/* Form Card */}
-                <div className="bg-black/50 backdrop-blur-3xl p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
-                    <div className="absolute -right-20 -top-20 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div className="bg-white/85 dark:bg-[#25201A]/85 backdrop-blur-2xl p-8 md:p-12 rounded-[2.5rem] border border-white/60 dark:border-[#D7A33D]/25 shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] relative overflow-hidden text-foreground transition-colors duration-300">
+                    <div className="absolute -right-20 -top-20 w-60 h-60 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                    <div className="mb-8 pb-6 border-b border-white/10">
-                        <h3 className="text-2xl font-bold text-white flex items-center gap-3">
-                            <FileText className="w-6 h-6 text-blue-400" />
+                    <div className="mb-8 pb-6 border-b border-border">
+                        <h3 className="text-2xl font-black text-foreground flex items-center gap-3">
+                            <FileText className="w-6 h-6 text-gold" />
                             Interaktives Muster-Widerrufsformular
                         </h3>
-                        <p className="text-sm text-gray-400 mt-1">Füllen Sie das Formular aus, um den Widerruf digital einzureichen oder als offizielles PDF mit Firmen-Logo zu speichern.</p>
+                        <p className="text-sm text-muted-foreground mt-1">Füllen Sie das Formular aus, um den Widerruf digital einzureichen oder als offizielles PDF mit Firmen-Logo zu speichern.</p>
                     </div>
 
                     {submitted ? (
                         <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-8 text-center space-y-4">
-                            <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto">
+                            <div className="w-16 h-16 bg-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center mx-auto">
                                 <CheckCircle2 className="w-10 h-10" />
                             </div>
-                            <h4 className="text-2xl font-bold text-white">Widerruf erfolgreich eingereicht!</h4>
-                            <p className="text-gray-300 max-w-xl mx-auto">
-                                Wir haben Ihre Widerrufserklärung für den Auftrag <strong className="text-white">{orderNr}</strong> erhalten. Eine Eingangsbestätigung wurde an <strong className="text-white">{email}</strong> übermittelt.
+                            <h4 className="text-2xl font-black text-foreground">Widerruf erfolgreich eingereicht!</h4>
+                            <p className="text-foreground/90 max-w-xl mx-auto">
+                                Wir haben Ihre Widerrufserklärung für den Auftrag <strong className="text-foreground">{orderNr}</strong> erhalten. Eine Eingangsbestätigung wurde an <strong className="text-foreground">{email}</strong> übermittelt.
                             </p>
                             <div className="pt-4 flex justify-center gap-4">
                                 <button
                                     type="button"
                                     disabled={isGeneratingPDF}
                                     onClick={handleDirectPDFDownload}
-                                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-medium transition-colors text-sm"
+                                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold transition-colors text-sm shadow-md"
                                 >
                                     <Download className="w-4 h-4" />
                                     {isGeneratingPDF ? 'PDF wird erstellt...' : 'PDF Download'}
                                 </button>
                                 <button
                                     onClick={() => setSubmitted(false)}
-                                    className="px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm transition-colors"
+                                    className="px-6 py-2.5 rounded-xl bg-card hover:bg-muted border border-border text-foreground text-sm font-semibold transition-colors"
                                 >
                                     Neuen Widerruf ausfüllen
                                 </button>
@@ -440,7 +440,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                         <form onSubmit={handleDigitalSubmit} suppressHydrationWarning className="space-y-6">
                             
                             {errorMsg && (
-                                <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 flex items-center gap-3 text-rose-300 text-sm">
+                                <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 flex items-center gap-3 text-rose-500 text-sm font-medium">
                                     <AlertCircle className="w-5 h-5 flex-shrink-0" />
                                     <span>{errorMsg}</span>
                                 </div>
@@ -449,8 +449,8 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                             <div className="grid md:grid-cols-2 gap-6">
                                 {/* Name */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                                        <User className="w-4 h-4 text-blue-400" />
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                                        <User className="w-4 h-4 text-gold" />
                                         Name des Verbrauchers *
                                     </label>
                                     <input
@@ -459,14 +459,14 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
                                         placeholder="z. B. Max Mustermann"
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                 </div>
 
                                 {/* Email */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                                        <Mail className="w-4 h-4 text-blue-400" />
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                                        <Mail className="w-4 h-4 text-gold" />
                                         E-Mail-Adresse *
                                     </label>
                                     <input
@@ -475,14 +475,14 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                         placeholder="z. B. max@beispiel.de"
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                 </div>
 
                                 {/* Phone */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                                        <Phone className="w-4 h-4 text-blue-400" />
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                                        <Phone className="w-4 h-4 text-gold" />
                                         Telefonnummer (optional)
                                     </label>
                                     <input
@@ -490,14 +490,14 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         value={phone}
                                         onChange={(e) => setPhone(e.target.value)}
                                         placeholder="z. B. 0178 1234567"
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                 </div>
 
                                 {/* Order / Quote Nr */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                                        <Hash className="w-4 h-4 text-blue-400" />
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                                        <Hash className="w-4 h-4 text-gold" />
                                         Auftrags- / Angebotsnummer *
                                     </label>
                                     <input
@@ -506,18 +506,18 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         value={orderNr}
                                         onChange={(e) => setOrderNr(e.target.value)}
                                         placeholder="z. B. ANG-2026-1042"
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                 </div>
 
                                 {/* German Address Split 1: Street & House Number with Google Maps Autocomplete */}
                                 <div className="relative" ref={wrapperRef}>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center justify-between">
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center justify-between">
                                         <span className="flex items-center gap-2">
-                                            <MapPin className="w-4 h-4 text-blue-400" />
+                                            <MapPin className="w-4 h-4 text-gold" />
                                             Straße & Hausnummer *
                                         </span>
-                                        <span className="text-[11px] text-blue-400 flex items-center gap-1">
+                                        <span className="text-[11px] text-gold font-semibold flex items-center gap-1">
                                             <Sparkles className="w-3 h-3" /> Google Maps Suche
                                         </span>
                                     </label>
@@ -527,20 +527,20 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         value={street}
                                         onChange={handleStreetChange}
                                         placeholder="z. B. Musterstraße 12"
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                     
                                     {/* Google Maps Dropdown Suggestions */}
                                     {isOpen && suggestions.length > 0 && (
-                                        <div className="absolute left-0 right-0 top-full mt-2 bg-gray-900/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl z-50 max-h-60 overflow-y-auto divide-y divide-white/5">
+                                        <div className="absolute left-0 right-0 top-full mt-2 bg-card/95 backdrop-blur-xl border border-border rounded-2xl shadow-2xl z-50 max-h-60 overflow-y-auto divide-y divide-border">
                                             {suggestions.map((item, idx) => (
                                                 <button
                                                     key={idx}
                                                     type="button"
                                                     onClick={() => handleSelectSuggestion(item.description)}
-                                                    className="w-full px-4 py-3 text-left text-sm text-gray-200 hover:bg-blue-600/20 hover:text-white transition-colors flex items-center gap-3"
+                                                    className="w-full px-4 py-3 text-left text-sm text-foreground hover:bg-gold/15 transition-colors flex items-center gap-3"
                                                 >
-                                                    <MapPin className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                                                    <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
                                                     <span className="truncate">{item.description}</span>
                                                 </button>
                                             ))}
@@ -550,8 +550,8 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
 
                                 {/* German Address Split 2: PLZ & Ort */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                                        <Building className="w-4 h-4 text-blue-400" />
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                                        <Building className="w-4 h-4 text-gold" />
                                         PLZ & Ort *
                                     </label>
                                     <input
@@ -560,42 +560,42 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         value={plzCity}
                                         onChange={(e) => setPlzCity(e.target.value)}
                                         placeholder="z. B. 10115 Berlin"
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                 </div>
 
                                 {/* Contract Date - Default EMPTY */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                                        <Calendar className="w-4 h-4 text-blue-400" />
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                                        <Calendar className="w-4 h-4 text-gold" />
                                         Datum des Vertragsabschlusses
                                     </label>
                                     <input
                                         type="date"
                                         value={contractDate}
                                         onChange={(e) => setContractDate(e.target.value)}
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                 </div>
 
                                 {/* Cancellation Date - Default EMPTY */}
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center gap-2">
-                                        <Calendar className="w-4 h-4 text-blue-400" />
+                                    <label className="block text-sm font-bold text-foreground mb-2 flex items-center gap-2">
+                                        <Calendar className="w-4 h-4 text-gold" />
                                         Datum der Widerrufsausübung
                                     </label>
                                     <input
                                         type="date"
                                         value={cancellationDate}
                                         onChange={(e) => setCancellationDate(e.target.value)}
-                                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                        className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                     />
                                 </div>
                             </div>
 
                             {/* Additional notes */}
                             <div>
-                                <label className="block text-sm font-medium text-gray-300 mb-2">
+                                <label className="block text-sm font-bold text-foreground mb-2">
                                     Anmerkungen / Grund (optional)
                                 </label>
                                 <textarea
@@ -603,7 +603,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                     value={notes}
                                     onChange={(e) => setNotes(e.target.value)}
                                     placeholder="Zusätzliche Angaben oder Anmerkungen zum Widerruf..."
-                                    className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                                    className="w-full px-4 py-3 bg-card dark:bg-[#181410] border border-border focus:border-gold rounded-2xl text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-gold/30 transition-all text-sm font-medium"
                                 />
                             </div>
 
@@ -615,10 +615,10 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                         required
                                         checked={agreed}
                                         onChange={(e) => setAgreed(e.target.checked)}
-                                        className="mt-1 w-5 h-5 rounded border-white/20 bg-black/50 text-blue-500 focus:ring-blue-500 focus:ring-offset-0"
+                                        className="mt-1 w-5 h-5 rounded border-border bg-card text-gold focus:ring-gold focus:ring-offset-0"
                                     />
-                                    <span className="text-sm text-gray-200 group-hover:text-white transition-colors leading-relaxed">
-                                        Hiermit erkläre ich ausdrücklich den Widerruf des von mir abgeschlossenen Vertrags über die genannten Umzugs- / Transportdienstleistungen mit <strong>{BRAND.name}</strong>.
+                                    <span className="text-sm text-foreground/90 group-hover:text-foreground transition-colors leading-relaxed">
+                                        Hiermit erkläre ich ausdrücklich den Widerruf des von mir abgeschlossenen Vertrags über die genannten Umzugs- / Transportdienstleistungen mit <strong className="text-foreground">{BRAND.name}</strong>.
                                     </span>
                                 </label>
                             </div>
@@ -629,7 +629,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D7A33D] hover:bg-[#C28D28] text-[#0B2742] font-bold rounded-xl shadow-lg shadow-[#D7A33D]/20 transition-all disabled:opacity-50"
+                                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#25201A] font-black rounded-2xl shadow-lg shadow-[#D7A33D]/25 transition-all disabled:opacity-50"
                                 >
                                     {isSubmitting ? (
                                         <span>Widerruf wird gesendet...</span>
@@ -646,9 +646,9 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                     type="button"
                                     disabled={isGeneratingPDF}
                                     onClick={handleDirectPDFDownload}
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#0B2742] hover:bg-[#14375A] text-white font-semibold rounded-xl shadow-lg transition-all border border-[#D7A33D]/40 disabled:opacity-50"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-card dark:bg-[#1E1914] hover:bg-muted text-foreground font-bold rounded-2xl shadow-md transition-all border border-gold/40 disabled:opacity-50"
                                 >
-                                    <Download className="w-5 h-5 text-[#D7A33D]" />
+                                    <Download className="w-5 h-5 text-gold" />
                                     <span>{isGeneratingPDF ? 'PDF wird erstellt...' : 'PDF Download'}</span>
                                 </button>
 
@@ -656,9 +656,9 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                 <button
                                     type="button"
                                     onClick={handlePrintPaper}
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-medium rounded-xl border border-white/10 transition-all"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-card dark:bg-[#1E1914] hover:bg-muted text-foreground font-bold rounded-2xl border border-border shadow-md transition-all"
                                 >
-                                    <Printer className="w-5 h-5 text-[#D7A33D]" />
+                                    <Printer className="w-5 h-5 text-gold" />
                                     <span>Drucken</span>
                                 </button>
                             </div>

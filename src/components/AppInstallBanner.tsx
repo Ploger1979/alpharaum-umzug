@@ -129,14 +129,23 @@ export default function AppInstallBanner() {
                 </button>
 
                 <div className="flex items-start gap-3.5 pr-6">
-                    {/* App Icon */}
-                    <div className="relative shrink-0 w-14 h-14 rounded-2xl overflow-hidden shadow-lg border border-[#D7A33D]/40 bg-card">
+                    {/* App Icon (Theme-Adaptive: dunkle-Minze in Light Mode, dunkle-Sand in Dark Mode) */}
+                    <div className="relative shrink-0 w-14 h-14 rounded-2xl overflow-hidden shadow-md">
+                        {/* Light Mode: dunkle-Minze */}
                         <Image
-                            src={BRAND.logos.icon}
+                            src="/brand/app-icon-dunkle-minze.png"
                             alt="Alpharaum App Icon"
                             fill
                             sizes="56px"
-                            className="object-cover"
+                            className="object-cover dark:hidden"
+                        />
+                        {/* Dark Mode: dunkle-Sand */}
+                        <Image
+                            src="/brand/app-icon-dunkle-sand.png"
+                            alt="Alpharaum App Icon"
+                            fill
+                            sizes="56px"
+                            className="object-cover hidden dark:block"
                         />
                     </div>
 
