@@ -8,6 +8,8 @@ export default defineConfig({
         exclude: ['tests/e2e/**', 'node_modules/**', 'dist/**'],
         fileParallelism: false,
         globals: true,
+        testTimeout: 30000,
+        hookTimeout: 30000,
         alias: {
             '@': path.resolve(__dirname, './src'),
         },

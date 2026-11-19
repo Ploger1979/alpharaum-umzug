@@ -337,35 +337,35 @@ export default function InvoiceGenerator() {
                     {/* Back to Dashboard Button for Admins */}
                     <Link
                         href={`/${locale}/admin/requests`}
-                        className="px-4 py-2 bg-card text-foreground hover:bg-navy-surface rounded-lg flex items-center gap-2 transition font-medium shadow-sm border border-border"
+                        className="px-4 py-2 bg-card text-foreground hover:bg-muted rounded-xl flex items-center gap-2 transition-all duration-300 font-bold shadow-sm border border-border hover:border-gold/40 transform hover:-translate-y-0.5 active:translate-y-0"
                         title={t('backToDashboard') || "Back to Dashboard"}
                     >
-                        <ArrowLeft size={18} />
+                        <ArrowLeft size={18} className="text-gold" />
                         <span>{t('backToDashboard') || "Dashboard"}</span>
                     </Link>
                     
                     {/* Action Buttons */}
                     <button
                         onClick={handleSave}
-                        className="px-5 py-2 bg-[#0B2742] hover:bg-[#14375A] text-white font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105"
+                        className="px-4 py-2 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
                     >
-                        <Save size={18} className="text-[#D7A33D]" />
+                        <Save size={18} className="text-gold" />
                         <span className="hidden sm:inline">Speichern</span>
                     </button>
                     <button
                         onClick={handleDownloadPDF}
                         disabled={isGeneratingPDF}
-                        className="px-5 py-2 bg-[#14263B] hover:bg-[#0B2742] text-white border border-[#D7A33D]/40 font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="px-5 py-2 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
                         title="PDF herunterladen"
                     >
                         {isGeneratingPDF ? (
                             <>
-                                <Loader2 size={18} className="animate-spin text-[#D7A33D]" />
+                                <Loader2 size={18} className="animate-spin text-[#08110D]" />
                                 <span className="hidden sm:inline">PDF wird erstellt...</span>
                             </>
                         ) : (
                             <>
-                                <Download size={18} className="text-[#D7A33D]" />
+                                <Download size={18} className="text-[#08110D]" />
                                 <span className="hidden sm:inline">PDF herunterladen</span>
                                 <span className="sm:hidden">PDF</span>
                             </>
@@ -373,10 +373,10 @@ export default function InvoiceGenerator() {
                     </button>
                     <button
                         onClick={handlePrint}
-                        className="px-5 py-2 bg-[#D7A33D] hover:bg-[#C28D28] text-[#0B2742] font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105"
+                        className="px-4 py-2 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground border border-border hover:border-gold/40 font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
                         title="Drucken"
                     >
-                        <Printer size={18} />
+                        <Printer size={18} className="text-gold" />
                         <span className="hidden sm:inline">Drucken</span>
                         <span className="sm:hidden">Drucken</span>
                     </button>
@@ -387,8 +387,8 @@ export default function InvoiceGenerator() {
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 lg:gap-12 print:block print:max-w-none">
 
                 {/* 1. INPUT FORM (Hidden in Print) */}
-                <div className="w-full lg:w-[45%] bg-card backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-border h-fit print:hidden transition-colors duration-300">
-                    <h2 className="text-lg font-bold text-foreground dark:text-gold mb-4 border-b border-border pb-3 flex items-center gap-2">
+                <div className="w-full lg:w-[45%] bg-card dark:bg-[#13221C]/95 backdrop-blur-md p-6 rounded-2xl shadow-2xl border border-border dark:border-[#233B31] h-fit print:hidden transition-colors duration-300">
+                    <h2 className="text-lg font-bold text-foreground dark:text-gold mb-4 border-b border-border dark:border-[#233B31] pb-3 flex items-center gap-2">
                         <Layers size={20} className="text-gold" />
                         {requestId ? t('editInvoice') || 'Rechnung bearbeiten' : t('createTitle')}
                     </h2>
@@ -397,48 +397,48 @@ export default function InvoiceGenerator() {
                         {/* Meta Data */}
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">{t('invoiceDate')}</label>
+                                <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wide mb-1">{t('invoiceDate')}</label>
                                 <input
                                     type="date"
                                     value={invoiceDate}
                                     onChange={(e) => setInvoiceDate(e.target.value)}
-                                    className="w-full bg-gray-50 dark:bg-[#0f172a] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors"
+                                    className="w-full bg-background dark:bg-[#0B1411] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">{t('invoiceNr')}</label>
+                                <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wide mb-1">{t('invoiceNr')}</label>
                                 <input
                                     type="text"
                                     value={invoiceNr}
                                     onChange={(e) => setInvoiceNr(e.target.value)}
                                     placeholder={!requestId ? "Wird automatisch generiert" : ""}
                                     disabled={!requestId}
-                                    className="w-full bg-gray-50 dark:bg-[#0f172a] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors disabled:opacity-50"
+                                    className="w-full bg-background dark:bg-[#0B1411] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors disabled:opacity-50"
                                 />
                             </div>
-                            <div>
-                                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">Steuer-Nr.</label>
+                            <div className="col-span-2 sm:col-span-1">
+                                <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wide mb-1">Steuer-Nr.</label>
                                 <input
                                     type="text"
                                     value={companyTaxId}
                                     onChange={(e) => setCompanyTaxId(e.target.value)}
                                     placeholder="z.B. 123/456/789"
-                                    className="w-full bg-gray-50 dark:bg-[#0f172a] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors"
+                                    className="w-full bg-background dark:bg-[#0B1411] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
                                 />
                             </div>
                         </div>
 
                         {/* Customer Info & Source */}
-                        <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
+                        <div className="space-y-3 p-4 bg-muted/60 dark:bg-[#0B1411] rounded-xl border border-border dark:border-[#233B31] transition-colors">
                             <div className="flex justify-between items-center mb-2">
-                                <div className="flex items-center gap-2 text-gray-700 dark:text-gray-300 font-semibold">
-                                    <Shield size={16} /> {t('customerInfo')}
+                                <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
+                                    <Shield size={16} className="text-gold" /> {t('customerInfo')}
                                 </div>
                                 {/* Source Dropdown */}
                                 <select 
                                     value={source} 
                                     onChange={(e) => setSource(e.target.value)}
-                                    className="bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 text-xs rounded p-1 text-gray-700 dark:text-gray-300 focus:outline-none"
+                                    className="bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] text-xs rounded-lg p-1.5 text-foreground focus:outline-none focus:border-gold"
                                 >
                                     <option value="Website">Website</option>
                                     <option value="WhatsApp">WhatsApp</option>
@@ -451,7 +451,7 @@ export default function InvoiceGenerator() {
                                 type="text"
                                 value={customerName}
                                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCustomerName(e.target.value)}
-                                className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors"
+                                className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
                                 placeholder={t('customerName')}
                             />
                             <AddressAutocomplete
@@ -459,43 +459,43 @@ export default function InvoiceGenerator() {
                                 value={customerAddress}
                                 onChange={(val: string) => setCustomerAddress(val)}
                                 rows={2}
-                                className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors"
+                                className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
                             />
                             <div className="grid grid-cols-2 gap-3 mt-3">
                                 <input
                                     type="text"
                                     value={customerPhone}
                                     onChange={(e) => setCustomerPhone(e.target.value)}
-                                    className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors"
+                                    className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
                                     placeholder={t('phone') || 'Telefon'}
                                 />
                                 <input
                                     type="email"
                                     value={customerEmail}
                                     onChange={(e) => setCustomerEmail(e.target.value)}
-                                    className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors"
+                                    className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
                                     placeholder={t('email') || 'E-Mail'}
                                 />
                             </div>
                         </div>
 
                         {/* Move Details */}
-                        <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
-                            <div className="flex items-center gap-2 mb-2 text-[#FFC107] font-semibold">
-                                <Truck size={16} /> Details
+                        <div className="space-y-3 p-4 bg-muted/60 dark:bg-[#0B1411] rounded-xl border border-border dark:border-[#233B31] transition-colors">
+                            <div className="flex items-center gap-2 mb-2 text-gold font-semibold text-sm">
+                                <Truck size={16} className="text-gold" /> Details
                             </div>
                             <div className="grid grid-cols-2 gap-3">
-                                <AddressAutocomplete placeholder={t('from')} value={fromAddress} onChange={(val: string) => setFromAddress(val)} rows={2} className="w-full text-sm border-gray-200 dark:border-gray-600 rounded p-2 bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors" />
-                                <AddressAutocomplete placeholder={t('to')} value={toAddress} onChange={(val: string) => setToAddress(val)} rows={2} className="w-full text-sm border-gray-200 dark:border-gray-600 rounded p-2 bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors" />
+                                <AddressAutocomplete placeholder={t('from')} value={fromAddress} onChange={(val: string) => setFromAddress(val)} rows={2} className="w-full text-sm border border-border dark:border-[#233B31] rounded-xl p-2.5 bg-card dark:bg-[#13221C] text-foreground focus:border-gold focus:outline-none transition-colors" />
+                                <AddressAutocomplete placeholder={t('to')} value={toAddress} onChange={(val: string) => setToAddress(val)} rows={2} className="w-full text-sm border border-border dark:border-[#233B31] rounded-xl p-2.5 bg-card dark:bg-[#13221C] text-foreground focus:border-gold focus:outline-none transition-colors" />
                                 <div className="relative">
-                                    <input type="number" placeholder={t('distance')} value={distance} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDistance(e.target.value)} className="w-full text-sm border-gray-200 dark:border-gray-600 rounded p-2 ps-8 bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors" />
-                                    <Navigation size={14} className="absolute top-3 start-2.5 text-gray-400" />
+                                    <input type="number" placeholder={t('distance')} value={distance} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDistance(e.target.value)} className="w-full text-sm border border-border dark:border-[#233B31] rounded-xl p-2.5 ps-8 bg-card dark:bg-[#13221C] text-foreground focus:border-gold focus:outline-none transition-colors" />
+                                    <Navigation size={14} className="absolute top-3.5 start-2.5 text-muted-foreground" />
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
-                                    <input type="text" placeholder={t('floor')} value={floor} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFloor(e.target.value)} className="w-full text-sm border-gray-200 dark:border-gray-600 rounded p-2 bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors" />
-                                    <select value={elevator} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setElevator(e.target.value)} className="w-full text-sm border-gray-200 dark:border-gray-600 rounded p-2 bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white focus:border-[#FFC107] focus:outline-none transition-colors">
-                                        <option value="No" className="text-black dark:text-white">{t('noElevator')}</option>
-                                        <option value="Yes" className="text-black dark:text-white">{t('elevator')}</option>
+                                    <input type="text" placeholder={t('floor')} value={floor} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFloor(e.target.value)} className="w-full text-sm border border-border dark:border-[#233B31] rounded-xl p-2.5 bg-card dark:bg-[#13221C] text-foreground focus:border-gold focus:outline-none transition-colors" />
+                                    <select value={elevator} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setElevator(e.target.value)} className="w-full text-sm border border-border dark:border-[#233B31] rounded-xl p-2.5 bg-card dark:bg-[#13221C] text-foreground focus:border-gold focus:outline-none transition-colors">
+                                        <option value="No" className="text-foreground bg-card">{t('noElevator')}</option>
+                                        <option value="Yes" className="text-foreground bg-card">{t('elevator')}</option>
                                     </select>
                                 </div>
                             </div>
@@ -503,27 +503,27 @@ export default function InvoiceGenerator() {
 
                         {/* Items Manager */}
                         <div>
-                            <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2 flex justify-between items-center">
+                            <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-2 flex justify-between items-center">
                                 <span>{t('items')}</span>
-                                <button onClick={addItem} className="text-[#FFC107] hover:text-[#ffb300] text-xs flex items-center gap-1 font-bold transition">
+                                <button onClick={addItem} className="text-gold hover:text-gold-hover text-xs flex items-center gap-1 font-bold transition">
                                     <Plus size={14} /> {t('addItem')}
                                 </button>
                             </h3>
                             <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1 custom-scrollbar">
                                 {items.map((item) => (
-                                    <div key={item.id} className="flex gap-2 items-start bg-gray-50 dark:bg-[#0f172a] p-2 rounded border border-gray-200 dark:border-gray-700 group hover:border-[#FFC107] transition transition-colors">
+                                    <div key={item.id} className="flex gap-2 items-start bg-muted/60 dark:bg-[#0B1411] p-2.5 rounded-xl border border-border dark:border-[#233B31] group hover:border-gold/50 transition transition-colors">
                                         <input
                                             type="text"
                                             value={item.description}
                                             onChange={(e) => updateItem(item.id, 'description', e.target.value)}
-                                            className="flex-grow min-w-0 bg-transparent border-b border-gray-300 dark:border-gray-600 focus:border-[#FFC107] outline-none text-sm py-1 text-gray-900 dark:text-white transition-colors"
+                                            className="flex-grow min-w-0 bg-transparent border-b border-border dark:border-[#233B31] focus:border-gold outline-none text-sm py-1 text-foreground transition-colors"
                                             placeholder={t('desc')}
                                         />
                                         <input
                                             type="number"
                                             value={item.price}
                                             onChange={(e) => updateItem(item.id, 'price', Number(e.target.value))}
-                                            className="w-24 bg-transparent border-b border-gray-300 dark:border-gray-600 focus:border-[#FFC107] outline-none text-sm py-1 text-end text-gray-900 dark:text-white transition-colors"
+                                            className="w-24 bg-transparent border-b border-border dark:border-[#233B31] focus:border-gold outline-none text-sm py-1 text-end text-foreground transition-colors"
                                             placeholder={t('total')}
                                         />
                                         <button onClick={() => removeItem(item.id)} className="text-red-400 hover:text-red-500 p-1 opacity-0 group-hover:opacity-100 transition">
@@ -535,28 +535,28 @@ export default function InvoiceGenerator() {
                         </div>
 
                         {/* Totals Manager (Left Sidebar) */}
-                        <div className="bg-gray-50 dark:bg-[#0f172a] p-4 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
-                            <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-4">
+                        <div className="bg-muted/60 dark:bg-[#0B1411] p-4 rounded-xl border border-border dark:border-[#233B31] transition-colors">
+                            <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-4">
                                 Rechnungsbetrag
                             </h3>
                             <div className="space-y-3">
-                                <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                                <div className="flex justify-between text-sm text-muted-foreground">
                                     <span>{t('subtotal')}</span>
                                     <span>{calcSub().toFixed(2)} €</span>
                                 </div>
-                                <label className="flex items-center justify-between cursor-pointer text-sm text-gray-600 dark:text-gray-400">
+                                <label className="flex items-center justify-between cursor-pointer text-sm text-muted-foreground">
                                     <div className="flex items-center gap-2">
                                         <input
                                             type="checkbox"
                                             checked={hasTax}
                                             onChange={(e) => setHasTax(e.target.checked)}
-                                            className="w-4 h-4 text-[#FFC107] bg-white border-gray-300 rounded focus:ring-[#FFC107] dark:focus:ring-[#FFC107] dark:bg-gray-700 dark:border-gray-600"
+                                            className="w-4 h-4 accent-[#D7A33D] rounded focus:ring-gold"
                                         />
                                         <span>19% MwSt. berechnen</span>
                                     </div>
                                     <span>{calcTax().toFixed(2)} €</span>
                                 </label>
-                                <div className="border-t border-border pt-2 flex justify-between items-center font-extrabold text-lg text-foreground dark:text-gold">
+                                <div className="border-t border-border dark:border-[#233B31] pt-2 flex justify-between items-center font-extrabold text-lg text-foreground dark:text-gold">
                                     <span>{t('grandTotal')}</span>
                                     <span>{calcTotal().toFixed(2)} €</span>
                                 </div>
@@ -573,24 +573,24 @@ export default function InvoiceGenerator() {
                         <button 
                             onClick={handleDownloadPDF}
                             disabled={isGeneratingPDF}
-                            className="bg-blue-600 p-4 rounded-full shadow-xl flex items-center justify-center text-white transform hover:scale-110 transition-transform disabled:opacity-60"
+                            className="bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] p-4 rounded-full shadow-2xl flex items-center justify-center text-[#08110D] font-bold transform hover:scale-110 active:scale-95 transition-all disabled:opacity-60"
                             title="PDF herunterladen"
                         >
-                            {isGeneratingPDF ? <Loader2 size={24} className="animate-spin" /> : <Download size={24} />}
+                            {isGeneratingPDF ? <Loader2 size={24} className="animate-spin text-[#08110D]" /> : <Download size={24} />}
                         </button>
                         <button 
                             onClick={handlePrint} 
-                            className="bg-[#FFC107] p-4 rounded-full shadow-xl flex items-center justify-center text-black transform hover:scale-110 transition-transform"
+                            className="bg-card dark:bg-[#13221C] border-2 border-gold/50 p-4 rounded-full shadow-xl flex items-center justify-center text-foreground transform hover:scale-110 active:scale-95 transition-all"
                             title="Drucken"
                         >
-                            <Printer size={24} />
+                            <Printer size={24} className="text-gold" />
                         </button>
                         <button 
                             onClick={handleSave} 
-                            className="bg-green-600 p-4 rounded-full shadow-xl flex items-center justify-center text-white transform hover:scale-110 transition-transform"
+                            className="bg-card dark:bg-[#13221C] border-2 border-gold/50 p-4 rounded-full shadow-xl flex items-center justify-center text-foreground transform hover:scale-110 active:scale-95 transition-all"
                             title="Speichern"
                         >
-                            <Save size={24} />
+                            <Save size={24} className="text-gold" />
                         </button>
                     </div>
 
@@ -630,12 +630,12 @@ export default function InvoiceGenerator() {
                         {/* ---------------- WATERMARK ---------------- */}
                         <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden">
                             <img
-                                src={BRAND.logos.fullLight}
+                                src={BRAND.logos.watermark || BRAND.logos.fullLight}
                                 alt="Watermark"
                                 style={{
-                                    width: '64%',
-                                    opacity: 0.055,
-                                    transform: 'translateY(8%)',
+                                    width: '70%',
+                                    opacity: 0.065,
+                                    transform: 'translateY(6%)',
                                 }}
                             />
                         </div>
@@ -647,25 +647,26 @@ export default function InvoiceGenerator() {
                             <div className="flex-grow">
                                 {/* Header: Logo & Company */}
                                 <div className="relative flex justify-between items-start border-b-4 border-[#D7A33D] pb-6 mb-8 print:pb-2 print:mb-4">
-                                    {/* Left: Company Details */}
-                                    <div className="flex flex-col justify-start mt-2 z-10">
-                                        <p className="text-xs text-gray-600 leading-tight">
-                                            <strong className="text-sm text-[#0B2742]">{BRAND.name}</strong><br />
-                                            {BRAND.tagline}<br />
-                                            {BRAND.address.street}<br />
-                                            {BRAND.address.city}
+                                    {/* Left: Brand Logo & Company Information */}
+                                    <div className="flex flex-col items-start gap-2 max-w-[55%] z-10">
+                                        <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-16 w-auto object-contain drop-shadow-sm" />
+                                        <p className="text-[11px] text-gray-600 leading-snug mt-1">
+                                            <span className="font-semibold text-gray-700">{BRAND.tagline}</span><br />
+                                            {BRAND.address.street}, {BRAND.address.postalCode} {BRAND.address.city}
                                         </p>
                                     </div>
-                                    {/* Center: Logo (Absolute to prevent affecting side widths) */}
-                                    <div className="absolute left-1/2 -translate-x-1/2 top-0 flex justify-center items-start">
-                                        <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-20 w-auto object-contain drop-shadow-sm" />
-                                    </div>
-                                    {/* Right: Invoice Info */}
-                                    <div className="text-end z-10">
-                                        <h1 className="text-3xl font-extrabold text-[#0B2742] uppercase tracking-widest mb-2 whitespace-nowrap">{t('invoiceTitle')}</h1>
-                                        <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">{t('invoiceNr')}</span> <span className="text-black text-lg">{invoiceNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span></p>
-                                        {companyTaxId && <p className="text-sm font-bold text-[#0B2742] whitespace-nowrap">Steuer-Nr.: <span className="text-black">{companyTaxId}</span></p>}
-                                        <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">{t('date')}:</span> <span className="text-black">{new Date(invoiceDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span></p>
+                                    {/* Right: Invoice Meta Details */}
+                                    <div className="text-end shrink-0 z-10">
+                                        <h1 className="text-3xl font-black text-[#1E1914] uppercase tracking-wider mb-2 whitespace-nowrap">{t('invoiceTitle')}</h1>
+                                        <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
+                                            <span className="text-gray-500">{t('invoiceNr')}:</span>{' '}
+                                            <span className="text-black text-lg font-black">{invoiceNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span>
+                                        </p>
+                                        {companyTaxId && <p className="text-sm font-bold text-gray-600 whitespace-nowrap">Steuer-Nr.: <span className="text-black font-semibold">{companyTaxId}</span></p>}
+                                        <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
+                                            <span className="text-gray-500">{t('date')}:</span>{' '}
+                                            <span className="text-black font-semibold">{new Date(invoiceDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span>
+                                        </p>
                                     </div>
                                 </div>
 

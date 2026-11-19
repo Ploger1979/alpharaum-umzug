@@ -115,7 +115,7 @@ export default function AppInstallBanner() {
             aria-label="App-Installation"
             className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[92vw] sm:w-[470px] max-w-lg z-40 animate-fade-in-up print:hidden"
         >
-            <div className="relative overflow-hidden rounded-3xl bg-white/85 dark:bg-[#25201A]/90 backdrop-blur-2xl border border-white/60 dark:border-[#D7A33D]/35 shadow-[0_20px_60px_rgba(0,0,0,0.18)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.7)] p-4 sm:p-5 text-foreground transition-all duration-300">
+            <div className="relative overflow-hidden rounded-3xl bg-white/85 dark:bg-[#13221C]/95 backdrop-blur-2xl border border-white/60 dark:border-gold/35 shadow-[0_20px_60px_rgba(0,0,0,0.18)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.7)] p-4 sm:p-5 text-foreground transition-all duration-300">
                 {/* Decorative Top Accent Bar */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D7A33D] via-[#F5D77F] to-[#D7A33D]" />
 
@@ -198,7 +198,7 @@ export default function AppInstallBanner() {
                     </button>
                     <button
                         onClick={handleInstallClick}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-[#25201A] bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 active:scale-[0.98] shadow-md shadow-[#D7A33D]/25 transition-all duration-200"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-[#08110D] bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 active:scale-[0.98] shadow-md shadow-[#D7A33D]/25 transition-all duration-200"
                     >
                         <Download className="w-3.5 h-3.5" />
                         App jetzt installieren

@@ -370,7 +370,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
             <div className="print:hidden space-y-12">
                 
                 {/* Intro Card */}
-                <div className="bg-white/85 dark:bg-[#25201A]/85 backdrop-blur-2xl p-8 md:p-10 rounded-[2.5rem] border border-white/60 dark:border-[#D7A33D]/25 shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] space-y-6 text-foreground transition-colors duration-300">
+                <div className="bg-white/85 dark:bg-[#13221C]/85 backdrop-blur-2xl p-8 md:p-10 rounded-[2.5rem] border border-white/60 dark:border-[#D7A33D]/25 shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] space-y-6 text-foreground transition-colors duration-300">
                     <div className="flex items-center gap-4 pb-6 border-b border-border">
                         <div className="p-3 bg-gold/15 border border-gold/30 rounded-2xl text-gold">
                             <ShieldCheck className="w-8 h-8" />
@@ -398,7 +398,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                 </div>
 
                 {/* Form Card */}
-                <div className="bg-white/85 dark:bg-[#25201A]/85 backdrop-blur-2xl p-8 md:p-12 rounded-[2.5rem] border border-white/60 dark:border-[#D7A33D]/25 shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] relative overflow-hidden text-foreground transition-colors duration-300">
+                <div className="bg-white/85 dark:bg-[#13221C]/85 backdrop-blur-2xl p-8 md:p-12 rounded-[2.5rem] border border-white/60 dark:border-[#D7A33D]/25 shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] relative overflow-hidden text-foreground transition-colors duration-300">
                     <div className="absolute -right-20 -top-20 w-60 h-60 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
 
                     <div className="mb-8 pb-6 border-b border-border">
@@ -629,7 +629,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#25201A] font-black rounded-2xl shadow-lg shadow-[#D7A33D]/25 transition-all disabled:opacity-50"
+                                    className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-2xl shadow-lg shadow-[#D7A33D]/25 transition-all disabled:opacity-50"
                                 >
                                     {isSubmitting ? (
                                         <span>Widerruf wird gesendet...</span>
@@ -646,7 +646,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                     type="button"
                                     disabled={isGeneratingPDF}
                                     onClick={handleDirectPDFDownload}
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-card dark:bg-[#1E1914] hover:bg-muted text-foreground font-bold rounded-2xl shadow-md transition-all border border-gold/40 disabled:opacity-50"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground font-bold rounded-2xl shadow-md transition-all border border-gold/40 disabled:opacity-50"
                                 >
                                     <Download className="w-5 h-5 text-gold" />
                                     <span>{isGeneratingPDF ? 'PDF wird erstellt...' : 'PDF Download'}</span>
@@ -656,7 +656,7 @@ Der Kunde hat bestätigt, den Vertrag hiermit fristgerecht und rechtsverbindlich
                                 <button
                                     type="button"
                                     onClick={handlePrintPaper}
-                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-card dark:bg-[#1E1914] hover:bg-muted text-foreground font-bold rounded-2xl border border-border shadow-md transition-all"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground font-bold rounded-2xl border border-border shadow-md transition-all"
                                 >
                                     <Printer className="w-5 h-5 text-gold" />
                                     <span>Drucken</span>

@@ -227,7 +227,7 @@ export default function Chatbot() {
                     whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.92 }}
                     onClick={() => setIsOpen(!isOpen)}
-                    className="relative w-16 h-16 rounded-full bg-white/95 dark:bg-[#25201A]/95 backdrop-blur-2xl text-foreground shadow-[0_12px_35px_rgba(215,163,61,0.35)] hover:shadow-[0_16px_45px_rgba(215,163,61,0.55)] flex items-center justify-center border-2 border-[#D7A33D] transition-all duration-300 group"
+                    className="relative w-16 h-16 rounded-full bg-white/95 dark:bg-[#13221C]/95 backdrop-blur-2xl text-foreground shadow-[0_12px_35px_rgba(215,163,61,0.35)] hover:shadow-[0_16px_45px_rgba(215,163,61,0.55)] flex items-center justify-center border-2 border-[#D7A33D] transition-all duration-300 group"
                     aria-label={t('title')}
                 >
                     {isOpen ? (
@@ -241,7 +241,7 @@ export default function Chatbot() {
                     {!isOpen && (
                         <span className="absolute -top-1 -right-1 flex h-4 w-4">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D7A33D] opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-4 w-4 bg-[#D7A33D] border-2 border-white dark:border-[#25201A]"></span>
+                            <span className="relative inline-flex rounded-full h-4 w-4 bg-[#D7A33D] border-2 border-white dark:border-[#13221C]"></span>
                         </span>
                     )}
                 </motion.button>
@@ -258,7 +258,7 @@ export default function Chatbot() {
                             exit={{ scale: 0, opacity: 0 }}
                             whileHover={{ scale: 1.08 }}
                             whileTap={{ scale: 0.92 }}
-                            className="relative w-[58px] h-[58px] bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.35)] flex items-center justify-center border-2 border-white dark:border-[#25201A] transition-all duration-300"
+                            className="relative w-[58px] h-[58px] bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.35)] flex items-center justify-center border-2 border-white dark:border-[#13221C] transition-all duration-300"
                             aria-label="WhatsApp"
                         >
                             <svg viewBox="0 0 24 24" fill="currentColor" className="w-[32px] h-[32px]">
@@ -278,16 +278,16 @@ export default function Chatbot() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 80, scale: 0.9 }}
                         transition={{ type: 'spring', damping: 25, stiffness: 280 }}
-                        className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[420px] h-[600px] max-h-[80vh] bg-card/95 dark:bg-[#1E1914]/95 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_25px_65px_rgba(0,0,0,0.3)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.7)] overflow-hidden border border-border dark:border-[#D7A33D]/30 flex flex-col"
+                        className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[420px] h-[600px] max-h-[80vh] bg-card/95 dark:bg-[#0B1411]/95 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_25px_65px_rgba(0,0,0,0.3)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.7)] overflow-hidden border border-border dark:border-[#D7A33D]/30 flex flex-col"
                     >
                         {/* Header */}
-                        <div className="bg-card dark:bg-[#25201A] p-5 text-foreground flex items-center justify-between shadow-sm border-b border-border dark:border-[#D7A33D]/20">
+                        <div className="bg-card dark:bg-[#13221C] p-5 text-foreground flex items-center justify-between shadow-sm border-b border-border dark:border-[#D7A33D]/20">
                             <div className="flex items-center gap-3.5">
                                 <div className="relative">
                                     <div className="w-12 h-12 bg-gradient-to-br from-[#F5D77F] via-[#D7A33D] to-[#B88728] rounded-2xl flex items-center justify-center shadow-md">
-                                        <Bot size={26} className="text-[#1E1914]" />
+                                        <Bot size={26} className="text-[#08110D]" />
                                     </div>
-                                    <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-card dark:border-[#25201A] rounded-full"></span>
+                                    <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-card dark:border-[#13221C] rounded-full"></span>
                                 </div>
                                 <div>
                                     <h2 className="text-base font-extrabold text-foreground flex-1 truncate">{t('title')}</h2>
@@ -316,7 +316,7 @@ export default function Chatbot() {
                         </div>
 
                         {/* Messages Area */}
-                        <div className="flex-grow overflow-y-auto p-5 space-y-5 bg-background/60 dark:bg-[#181410]/60">
+                        <div className="flex-grow overflow-y-auto p-5 space-y-5 bg-background/60 dark:bg-[#0B1411]/60">
                             {messages.map((msg) => (
                                 <motion.div
                                     key={msg.id}
@@ -327,14 +327,14 @@ export default function Chatbot() {
                                     <div className={`flex gap-2.5 max-w-[85%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                                         <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-auto shadow-sm ${
                                             msg.sender === 'user'
-                                                ? 'bg-gold text-[#1E1914]'
-                                                : 'bg-card dark:bg-[#25201A] text-gold border border-border dark:border-[#D7A33D]/30'
+                                                ? 'bg-gold text-[#08110D]'
+                                                : 'bg-card dark:bg-[#13221C] text-gold border border-border dark:border-[#D7A33D]/30'
                                         }`}>
                                             {msg.sender === 'user' ? <User size={15} /> : <Bot size={15} />}
                                         </div>
                                         <div className={`p-4 rounded-2xl text-[14px] leading-relaxed shadow-sm ${
                                             msg.sender === 'user'
-                                                ? 'bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] text-[#1E1914] font-bold rounded-tr-none'
+                                                ? 'bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] text-[#08110D] font-bold rounded-tr-none'
                                                 : 'bg-card text-foreground border border-border dark:border-[#D7A33D]/20 rounded-tl-none'
                                         }`}>
                                             {msg.text}
@@ -344,7 +344,7 @@ export default function Chatbot() {
                             ))}
                             {isTyping && (
                                 <div className="flex justify-start">
-                                    <div className="flex gap-1.5 bg-card dark:bg-[#25201A] p-3.5 rounded-2xl shadow-sm border border-border dark:border-[#D7A33D]/20">
+                                    <div className="flex gap-1.5 bg-card dark:bg-[#13221C] p-3.5 rounded-2xl shadow-sm border border-border dark:border-[#D7A33D]/20">
                                         <span className="w-2 h-2 bg-gold rounded-full animate-bounce"></span>
                                         <span className="w-2 h-2 bg-gold rounded-full animate-bounce [animation-delay:0.2s]"></span>
                                         <span className="w-2 h-2 bg-gold rounded-full animate-bounce [animation-delay:0.4s]"></span>
@@ -368,7 +368,7 @@ export default function Chatbot() {
                         )}
 
                         {/* Input Area */}
-                        <div className="p-4 bg-card dark:bg-[#25201A] border-t border-border dark:border-[#D7A33D]/20">
+                        <div className="p-4 bg-card dark:bg-[#13221C] border-t border-border dark:border-[#D7A33D]/20">
                             <form onSubmit={handleSend} className="flex gap-2.5">
                                 <input
                                     type="text"
@@ -381,7 +381,7 @@ export default function Chatbot() {
                                     type="submit"
                                     disabled={!inputValue.trim() || isTyping}
                                     aria-label="Nachricht senden"
-                                    className="bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 disabled:opacity-50 text-[#1E1914] font-black p-3.5 rounded-2xl shadow-md transition-all active:scale-95"
+                                    className="bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 disabled:opacity-50 text-[#08110D] font-black p-3.5 rounded-2xl shadow-md transition-all active:scale-95"
                                 >
                                     <Send size={18} />
                                 </button>

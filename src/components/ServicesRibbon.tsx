@@ -9,7 +9,7 @@ export default function ServicesRibbon() {
             aria-label="Alpharaum Leistungsüberblick"
             className="relative z-20 -mt-6 md:-mt-8 mb-4 container mx-auto px-4"
         >
-            <div className="max-w-4xl mx-auto bg-card/95 dark:bg-[#0D241B]/95 backdrop-blur-md rounded-2xl shadow-xl border border-[#D7A33D]/35 dark:border-[#34D399]/30 p-6 md:p-8 transition-all duration-300">
+            <div className="max-w-4xl mx-auto bg-card/95 dark:bg-[#13221C]/95 backdrop-blur-md rounded-2xl shadow-xl border border-[#D7A33D]/35 dark:border-[#233B31] p-6 md:p-8 transition-all duration-300">
                 {/* Header Slogan with decorative horizontal accent lines */}
                 <div className="flex items-center justify-center gap-3 md:gap-6 mb-6">
                     <span className="hidden sm:inline-block h-[2px] w-12 md:w-20 bg-gradient-to-r from-transparent via-[#D7A33D] to-[#D7A33D]" />
@@ -26,17 +26,17 @@ export default function ServicesRibbon() {
                         href="/de/services#umzuege"
                         className="group flex items-center justify-center gap-3 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-[#0F3D32]/10 dark:bg-[#10B981]/15 text-[#0F3D32] dark:text-[#34D399] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-[#0F3D32]/10 dark:bg-gold/15 text-[#0F3D32] dark:text-gold flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                             <Truck className="w-5 h-5" />
                         </div>
-                        <span className="font-bold text-base md:text-lg text-[#0A241C] dark:text-[#F1F5F9] group-hover:text-[#D7A33D] transition-colors">
+                        <span className="font-bold text-base md:text-lg text-[#0A241C] dark:text-[#F5F8F6] group-hover:text-gold transition-colors">
                             Umzüge
                         </span>
                     </Link>
 
                     {/* Divider 1 */}
                     <div className="hidden sm:flex justify-center items-center pointer-events-none">
-                        <span className="h-8 w-[1.5px] bg-[#D7A33D]/40 dark:bg-[#34D399]/30" />
+                        <span className="h-8 w-[1.5px] bg-[#D7A33D]/40 dark:bg-[#233B31]" />
                     </div>
 
                     {/* Service 2: Entrümpelungen */}
@@ -44,17 +44,17 @@ export default function ServicesRibbon() {
                         href="/de/services#entruempelung"
                         className="group flex items-center justify-center gap-3 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-[#0F3D32]/10 dark:bg-[#10B981]/15 text-[#0F3D32] dark:text-[#34D399] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-[#0F3D32]/10 dark:bg-gold/15 text-[#0F3D32] dark:text-gold flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                             <Package className="w-5 h-5" />
                         </div>
-                        <span className="font-bold text-base md:text-lg text-[#0A241C] dark:text-[#F1F5F9] group-hover:text-[#D7A33D] transition-colors">
+                        <span className="font-bold text-base md:text-lg text-[#0A241C] dark:text-[#F5F8F6] group-hover:text-gold transition-colors">
                             Entrümpelungen
                         </span>
                     </Link>
 
                     {/* Divider 2 */}
                     <div className="hidden sm:flex justify-center items-center pointer-events-none">
-                        <span className="h-8 w-[1.5px] bg-[#D7A33D]/40 dark:bg-[#34D399]/30" />
+                        <span className="h-8 w-[1.5px] bg-[#D7A33D]/40 dark:bg-[#233B31]" />
                     </div>
 
                     {/* Service 3: Haushaltsauflösungen */}
@@ -62,10 +62,10 @@ export default function ServicesRibbon() {
                         href="/de/services#haushaltsaufloesung"
                         className="group flex items-center justify-center gap-3 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200"
                     >
-                        <div className="w-10 h-10 rounded-xl bg-[#0F3D32]/10 dark:bg-[#10B981]/15 text-[#0F3D32] dark:text-[#34D399] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-xl bg-[#0F3D32]/10 dark:bg-gold/15 text-[#0F3D32] dark:text-gold flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                             <Home className="w-5 h-5" />
                         </div>
-                        <span className="font-bold text-base md:text-lg text-[#0A241C] dark:text-[#F1F5F9] group-hover:text-[#D7A33D] transition-colors">
+                        <span className="font-bold text-base md:text-lg text-[#0A241C] dark:text-[#F5F8F6] group-hover:text-gold transition-colors">
                             Haushaltsauflösungen
                         </span>
                     </Link>

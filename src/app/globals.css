@@ -3,8 +3,8 @@
 
 /*
  * Alpharaum Theme Palette:
- * Light: Background #FAF8F5 (Soft Warm Off-White / Light Beige) | Card #FFFFFF | Text #0A241C | Gold #D4AF37
- * Dark:  Background #25201A (Strong Dark Earth / Warm Charcoal-Taupe) | Card #302A22 | Text #F8F5EE | Gold #E5B842
+ * Light: Background #FAF8F5 (Soft Warm Linen / Light Cream) | Card #FFFFFF | Text #0A241C | Gold #D4AF37
+ * Dark:  Background #0B1411 (Deep Obsidian Slate Emerald) | Card #13221C | Text #F5F8F6 | Gold #E5B842
  */
 :root {
   --background: #FAF8F5;
@@ -25,21 +25,21 @@
 }
 
 .dark {
-  --background: #25201A;
-  --card: #302A22;
-  --card-foreground: #F8F5EE;
-  --foreground: #F8F5EE;
-  --muted: #3B332A;
-  --muted-foreground: #D6CCA8;
-  --border: #4A4035;
-  --input: #4A4035;
-  --navy-surface: #2D261E;
+  --background: #0B1411;
+  --card: #13221C;
+  --card-foreground: #F5F8F6;
+  --foreground: #F5F8F6;
+  --muted: #1A2E26;
+  --muted-foreground: #A1B8AD;
+  --border: #233B31;
+  --input: #233B31;
+  --navy-surface: #0F1A16;
   --gold: #E5B842;
   --gold-hover: #F5D77F;
-  --gold-foreground: #25201A;
+  --gold-foreground: #08110D;
   --emerald: #34D399;
   --emerald-hover: #5EEAD4;
-  --emerald-foreground: #25201A;
+  --emerald-foreground: #08110D;
 }
 
 @theme inline {

@@ -92,33 +92,48 @@ export default function AdminInvoicesPage() {
                     <Receipt size={32} className="text-gold" />
                     {t('invoicesList') || 'Rechnungen'}
                 </h1>
-                <div className="flex flex-wrap gap-4 items-center">
-                    <Link href={`/${locale}/invoice`} className="px-4 py-2 bg-[#0B2742] hover:bg-[#14375A] text-white border border-gold/40 font-bold rounded transition flex items-center gap-2 shadow-lg">
-                        <FileText size={18} className="text-gold" />
-                        Neue leere Rechnung
+                <div className="flex flex-wrap gap-3 items-center">
+                    <Link 
+                        href={`/${locale}/invoice`} 
+                        className="px-4 py-2.5 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+                    >
+                        <FileText size={18} className="text-[#08110D]" />
+                        <span>Neue leere Rechnung</span>
                     </Link>
-                    <Link href={`/${locale}/admin/requests`} className="px-4 py-2 bg-gold hover:bg-gold-hover text-gold-foreground font-bold rounded transition flex items-center gap-2 shadow-lg">
-                        <FileText size={18} />
-                        {t('activeRequests') || 'Anfragenliste'}
+                    <Link 
+                        href={`/${locale}/admin/requests`} 
+                        className="px-4 py-2.5 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+                    >
+                        <FileText size={18} className="text-gold" />
+                        <span>{t('activeRequests') || 'Anfragenliste'}</span>
                     </Link>
                     {/* ONLY VISIBLE TO SUPER ADMIN */}
                     {isSuperAdmin && (
-                        <Link href={`/${locale}/admin/users`} className="px-4 py-2 border border-border text-foreground rounded hover:bg-navy-surface transition flex items-center gap-2">
+                        <Link 
+                            href={`/${locale}/admin/users`} 
+                            className="px-4 py-2.5 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-border hover:border-gold/40 font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+                        >
                             <Shield size={18} className="text-gold" />
-                            {t('admins')}
+                            <span>{t('admins')}</span>
                         </Link>
                     )}
-                    <button onClick={async () => {
-                        const { logout } = await import('@/app/actions/auth');
-                        await logout();
-                        window.location.href = `/${locale}/login`;
-                    }} className="px-4 py-2 border border-red-500 text-red-500 rounded hover:bg-red-500 hover:text-white transition flex items-center gap-2">
+                    <button 
+                        onClick={async () => {
+                            const { logout } = await import('@/app/actions/auth');
+                            await logout();
+                            window.location.href = `/${locale}/login`;
+                        }} 
+                        className="px-4 py-2.5 bg-red-500/10 hover:bg-red-500 text-red-600 dark:text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+                    >
                         <LogOut size={18} />
-                        {t('logout') || 'Abmelden'}
+                        <span>{t('logout') || 'Abmelden'}</span>
                     </button>
-                    <Link href={`/${locale}`} className="px-4 py-2 border border-border dark:border-gold text-foreground dark:text-gold rounded hover:bg-gold hover:text-gold-foreground transition flex items-center gap-2">
-                        <ArrowLeft size={18} className="rtl:rotate-180" />
-                        {t('back')}
+                    <Link 
+                        href={`/${locale}`} 
+                        className="px-4 py-2.5 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-border hover:border-gold/40 font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+                    >
+                        <ArrowLeft size={18} className="text-gold rtl:rotate-180" />
+                        <span>{t('back')}</span>
                     </Link>
                 </div>
             </div>
@@ -170,18 +185,19 @@ export default function AdminInvoicesPage() {
                                     <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
                                         <Link
                                             href={`/${locale}/invoice?request_id=${inv.requestId || ''}`}
-                                            className="flex-1 md:flex-none px-4 py-2 bg-blue-100 text-blue-700 font-bold rounded border border-blue-300 hover:bg-blue-200 transition flex justify-center items-center gap-2"
+                                            className="flex-1 md:flex-none px-4 py-2 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex justify-center items-center gap-2"
                                         >
-                                            Rechnung ansehen / bearbeiten
+                                            <FileText size={16} className="text-gold" />
+                                            <span>Rechnung ansehen / bearbeiten</span>
                                         </Link>
                                         {isSuperAdmin && (
                                             <button
                                                 onClick={() => setInvoiceToDelete(inv.requestId)}
-                                                className="px-4 py-2 bg-red-100 text-red-700 font-bold rounded border border-red-300 hover:bg-red-200 transition flex justify-center items-center gap-2"
+                                                className="px-3.5 py-2 bg-red-500/10 hover:bg-red-500 text-red-600 dark:text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 font-bold rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex justify-center items-center gap-1.5"
                                                 title="Rechnung löschen"
                                             >
-                                                <Trash2 size={18} />
-                                                Löschen
+                                                <Trash2 size={16} />
+                                                <span>Löschen</span>
                                             </button>
                                         )}
                                     </div>

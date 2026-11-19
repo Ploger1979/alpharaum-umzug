@@ -45,6 +45,7 @@ export const BRAND = {
         circleLight: '/brand/alpharaum-badge-circle.png',
         circleDark: '/brand/alpharaum-badge-circle-dark.png',
         circleSvg: '/brand/alpharaum-badge-circle.svg',
+        watermark: '/brand/alpharaum-watermark.png',
     },
     colors: {
         light: {
@@ -56,11 +57,11 @@ export const BRAND = {
             emerald: '#0F3D32',
         },
         dark: {
-            background: '#25201A',
-            card: '#302A22',
-            text: '#F8F5EE',
+            background: '#0B1411',
+            card: '#13221C',
+            text: '#F5F8F6',
             gold: '#E5B842',
-            goldButtonText: '#25201A',
+            goldButtonText: '#08110D',
             emerald: '#34D399',
         },
     },

@@ -351,45 +351,47 @@ export default function OfferGenerator() {
                     {/* Back to Dashboard Button for Admins */}
                     <Link
                         href={`/${locale}/admin/requests`}
-                        className="px-4 py-2 bg-card text-foreground hover:bg-navy-surface rounded-lg flex items-center gap-2 transition font-medium shadow-sm border border-border"
-                        title="Back to Dashboard"
+                        className="px-4 py-2 bg-card text-foreground hover:bg-muted rounded-xl flex items-center gap-2 transition-all duration-300 font-bold shadow-sm border border-border hover:border-gold/40 transform hover:-translate-y-0.5 active:translate-y-0"
+                        title="Zurück zum Dashboard"
                     >
-                        <ArrowLeft size={18} />
+                        <ArrowLeft size={18} className="text-gold" />
                         <span>Zurück</span>
                     </Link>
                     
                     {/* Action Buttons */}
                     <button
                         onClick={handleWhatsAppShare}
-                        className="px-4 py-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition"
+                        className="px-4 py-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-xl shadow-md hover:shadow-lg flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
                         title="Teilen via WhatsApp"
                     >
                         <MessageCircle size={18} />
+                        <span className="hidden sm:inline">WhatsApp</span>
                     </button>
                     <button
                         onClick={handleEmailShare}
                         disabled={isSendingEmail}
-                        className={`px-4 py-2 text-white font-bold rounded-lg shadow-sm flex items-center gap-2 transition ${isSendingEmail ? 'bg-gray-400 cursor-not-allowed' : 'bg-[#0B2742] hover:bg-[#14375A] border border-[#D7A33D]/40'}`}
+                        className={`px-4 py-2 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 ${isSendingEmail ? 'opacity-60 cursor-not-allowed' : ''}`}
                         title="Teilen via E-Mail"
                     >
-                        <Mail size={18} className="text-[#D7A33D]" />
-                        {isSendingEmail && <span className="text-sm">...</span>}
+                        <Mail size={18} className="text-gold" />
+                        <span className="hidden sm:inline">E-Mail</span>
+                        {isSendingEmail && <span className="text-xs">...</span>}
                     </button>
                     
                     <button
                         onClick={handleSave}
-                        className="px-6 py-2 bg-[#0B2742] hover:bg-[#14375A] text-white font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105 ml-2"
+                        className="px-5 py-2 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
                     >
-                        <Save size={18} className="text-[#D7A33D]" />
+                        <Save size={18} className="text-gold" />
                         <span className="hidden sm:inline">Speichern</span>
                     </button>
                     <button
                         onClick={handlePrint}
-                        className="px-6 py-2 bg-[#D7A33D] hover:bg-[#C28D28] text-[#0B2742] font-bold rounded-lg shadow-lg flex items-center gap-2 transition transform hover:scale-105"
+                        className="px-5 py-2 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
                     >
-                        <Printer size={18} />
+                        <Printer size={18} className="text-[#08110D]" />
                         <span className="hidden sm:inline">Drucken / PDF</span>
-                        <span className="sm:hidden">Drucken</span>
+                        <span className="sm:hidden">PDF</span>
                     </button>
                 </div>
             </div>
@@ -402,38 +404,38 @@ export default function OfferGenerator() {
 
                 <div className="space-y-6">
                     {/* Basic Info */}
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Basisdaten</h3>
+                    <div className="space-y-3 p-4 bg-muted/60 dark:bg-[#0B1411] rounded-xl border border-border dark:border-[#233B31] transition-colors">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Basisdaten</h3>
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <label className="text-xs text-gray-500 mb-1 block">Angebotsdatum</label>
-                                <input type="date" value={offerDate} onChange={e => setOfferDate(e.target.value)} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                                <label className="text-xs text-muted-foreground mb-1 block">Angebotsdatum</label>
+                                <input type="date" value={offerDate} onChange={e => setOfferDate(e.target.value)} className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                             </div>
                             <div>
-                                <label className="text-xs text-gray-500 mb-1 block">Gültig bis</label>
-                                <input type="date" value={validUntil} onChange={e => setValidUntil(e.target.value)} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                                <label className="text-xs text-muted-foreground mb-1 block">Gültig bis</label>
+                                <input type="date" value={validUntil} onChange={e => setValidUntil(e.target.value)} className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                             </div>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <label className="text-xs text-gray-500 mb-1 block">Besichtigungsart</label>
-                                <select value={viewingType} onChange={e => setViewingType(e.target.value)} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none">
+                                <label className="text-xs text-muted-foreground mb-1 block">Besichtigungsart</label>
+                                <select value={viewingType} onChange={e => setViewingType(e.target.value)} className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold transition-colors">
                                     <option value="besichtigung_vor_ort">Besichtigung vor Ort</option>
                                     <option value="online_besichtigung">Online-Besichtigung</option>
                                     <option value="telefonische_beratung">Telefonische Beratung</option>
                                 </select>
                             </div>
                             <div>
-                                <label className="text-xs text-gray-500 mb-1 block">Geplanter Umzugstermin</label>
-                                <input type="date" value={moveDate} onChange={e => setMoveDate(e.target.value)} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                                <label className="text-xs text-muted-foreground mb-1 block">Geplanter Umzugstermin</label>
+                                <input type="date" value={moveDate} onChange={e => setMoveDate(e.target.value)} className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                             </div>
                         </div>
                     </div>
 
                     {/* Customer Info */}
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Kunde (Rechnungsadresse)</h3>
-                        <input type="text" value={customerName} onChange={e => setCustomerName(e.target.value)} placeholder="Name des Kunden" className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                    <div className="space-y-3 p-4 bg-muted/60 dark:bg-[#0B1411] rounded-xl border border-border dark:border-[#233B31] transition-colors">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Kunde (Rechnungsadresse)</h3>
+                        <input type="text" value={customerName} onChange={e => setCustomerName(e.target.value)} placeholder="Name des Kunden" className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                         <AddressAutocomplete 
                             placeholder="Straße und Hausnummer" 
                             value={customerAddress} 
@@ -447,12 +449,12 @@ export default function OfferGenerator() {
                                 }
                             }} 
                             rows={1} 
-                            className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" 
+                            className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" 
                         />
-                        <input type="text" value={customerCity} onChange={e => setCustomerCity(e.target.value)} placeholder="PLZ und Ort" className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                        <input type="text" value={customerCity} onChange={e => setCustomerCity(e.target.value)} placeholder="PLZ und Ort" className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                         <div className="grid grid-cols-2 gap-3">
-                            <input type="text" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} placeholder="Telefon" className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
-                            <input type="email" value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} placeholder="E-Mail" className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                            <input type="text" value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} placeholder="Telefon" className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
+                            <input type="email" value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} placeholder="E-Mail" className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                         </div>
                     </div>
 
@@ -562,8 +564,8 @@ export default function OfferGenerator() {
                         </div>
 
                         <div>
-                            <label className="text-xs text-gray-500 mb-1 block">MwSt-Modus</label>
-                            <select value={taxMode} onChange={e => setTaxMode(e.target.value)} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none">
+                            <label className="text-xs text-muted-foreground mb-1 block">MwSt-Modus</label>
+                            <select value={taxMode} onChange={e => setTaxMode(e.target.value)} className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold transition-colors">
                                 <option value="inkl_mwst">inkl. MwSt.</option>
                                 <option value="zzgl_mwst">zzgl. MwSt.</option>
                             </select>
@@ -571,10 +573,10 @@ export default function OfferGenerator() {
                     </div>
 
                     {/* Legal */}
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-[#0f172a] rounded-lg border border-gray-200 dark:border-gray-700">
-                        <h3 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">Hinweise & Bedingungen</h3>
-                        <textarea value={legalNote} onChange={e => setLegalNote(e.target.value)} rows={2} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
-                        <textarea value={changeCondition} onChange={e => setChangeCondition(e.target.value)} rows={2} className="w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded p-2 text-sm text-gray-900 dark:text-white focus:outline-none" />
+                    <div className="space-y-3 p-4 bg-muted/60 dark:bg-[#0B1411] rounded-xl border border-border dark:border-[#233B31] transition-colors">
+                        <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide">Hinweise & Bedingungen</h3>
+                        <textarea value={legalNote} onChange={e => setLegalNote(e.target.value)} rows={2} className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold transition-colors" />
+                        <textarea value={changeCondition} onChange={e => setChangeCondition(e.target.value)} rows={2} className="w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-xl p-2.5 text-sm text-foreground focus:outline-none focus:border-gold transition-colors" />
                     </div>
 
                     </div>
@@ -587,7 +589,7 @@ export default function OfferGenerator() {
                     <div className="lg:hidden fixed bottom-6 right-6 z-50 print:hidden flex flex-col gap-3">
                         <button 
                             onClick={handleWhatsAppShare} 
-                            className="bg-green-500 p-4 rounded-full shadow-xl flex items-center justify-center text-white transform hover:scale-110 transition-transform"
+                            className="bg-[#25D366] p-4 rounded-full shadow-2xl flex items-center justify-center text-white transform hover:scale-110 active:scale-95 transition-all"
                             title="Teilen via WhatsApp"
                         >
                             <MessageCircle size={24} />
@@ -595,22 +597,24 @@ export default function OfferGenerator() {
                         <button 
                             onClick={handleEmailShare} 
                             disabled={isSendingEmail}
-                            className={`${isSendingEmail ? 'bg-gray-400' : 'bg-blue-600'} p-4 rounded-full shadow-xl flex items-center justify-center text-white transform hover:scale-110 transition-transform`}
+                            className="bg-card dark:bg-[#13221C] border-2 border-gold/50 p-4 rounded-full shadow-xl flex items-center justify-center text-foreground transform hover:scale-110 active:scale-95 transition-all disabled:opacity-60"
                             title="Teilen via E-Mail"
                         >
-                            <Mail size={24} />
+                            <Mail size={24} className="text-gold" />
                         </button>
                         <button 
                             onClick={handlePrint} 
-                            className="bg-[#D7A33D] p-4 rounded-full shadow-xl flex items-center justify-center text-[#0B2742] transform hover:scale-110 transition-transform"
+                            className="bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] p-4 rounded-full shadow-2xl flex items-center justify-center text-[#08110D] font-bold transform hover:scale-110 active:scale-95 transition-all"
+                            title="Drucken / PDF"
                         >
                             <Printer size={24} />
                         </button>
                         <button 
                             onClick={handleSave} 
-                            className="bg-[#0B2742] p-4 rounded-full shadow-xl flex items-center justify-center text-[#D7A33D] border border-[#D7A33D]/40 transform hover:scale-110 transition-transform"
+                            className="bg-card dark:bg-[#13221C] border-2 border-gold/50 p-4 rounded-full shadow-xl flex items-center justify-center text-foreground transform hover:scale-110 active:scale-95 transition-all"
+                            title="Speichern"
                         >
-                            <Save size={24} />
+                            <Save size={24} className="text-gold" />
                         </button>
                     </div>
 
@@ -651,12 +655,12 @@ export default function OfferGenerator() {
                     {/* WATERMARK */}
                     <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden print:overflow-visible">
                         <img
-                            src={BRAND.logos.fullLight}
+                            src={BRAND.logos.watermark || BRAND.logos.fullLight}
                             alt="Watermark"
                             style={{
-                                width: '64%',
-                                opacity: 0.055,
-                                transform: 'translateY(8%)',
+                                width: '70%',
+                                opacity: 0.065,
+                                transform: 'translateY(6%)',
                             }}
                         />
                     </div>
@@ -665,23 +669,30 @@ export default function OfferGenerator() {
                     <div className="relative z-10 flex flex-col h-full print:block">
                         {/* Header: Logo & Company */}
                         <div className="relative flex justify-between items-start border-b-4 border-[#D7A33D] pb-6 mb-8 print:pb-2 print:mb-4">
-                            <div className="flex flex-col justify-start mt-2 z-10">
-                                <p className="text-xs text-gray-600 leading-tight">
-                                    <strong className="text-sm text-[#0B2742]">{BRAND.name}</strong><br />
-                                    {BRAND.tagline}<br />
-                                    {BRAND.address.street}<br />
-                                    {BRAND.address.city}
+                            {/* Left: Brand Logo & Company Information */}
+                            <div className="flex flex-col items-start gap-2 max-w-[55%] z-10">
+                                <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-16 w-auto object-contain drop-shadow-sm" />
+                                <p className="text-[11px] text-gray-600 leading-snug mt-1">
+                                    <span className="font-semibold text-gray-700">{BRAND.tagline}</span><br />
+                                    {BRAND.address.street}, {BRAND.address.postalCode} {BRAND.address.city}
                                 </p>
                             </div>
-                            <div className="absolute left-1/2 -translate-x-1/2 top-0 flex justify-center items-start">
-                                <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-20 w-auto object-contain drop-shadow-sm" />
-                            </div>
-                            <div className="text-end z-10">
-                                <h1 className="text-xl font-extrabold text-[#0B2742] uppercase tracking-wider mb-2 whitespace-nowrap">UMZUGSANGEBOT</h1>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">Angebots-Nr.:</span> <span className="text-black text-lg">{offerNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span></p>
-                                <p className="text-sm font-bold text-[#0B2742] whitespace-nowrap">Steuer-Nr.: <span className="text-black">{COMPANY_TAX_ID}</span></p>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">Datum:</span> <span className="text-black">{new Date(offerDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span></p>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap"><span className="text-[#0B2742]">Gültig bis:</span> <span className="text-black">{new Date(validUntil).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span></p>
+                            {/* Right: Offer Meta Details */}
+                            <div className="text-end shrink-0 z-10">
+                                <h1 className="text-2xl font-black text-[#1E1914] uppercase tracking-wider mb-2 whitespace-nowrap">UMZUGSANGEBOT</h1>
+                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
+                                    <span className="text-gray-500">Angebots-Nr.:</span>{' '}
+                                    <span className="text-black text-lg font-black">{offerNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span>
+                                </p>
+                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">Steuer-Nr.: <span className="text-black font-semibold">{COMPANY_TAX_ID}</span></p>
+                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
+                                    <span className="text-gray-500">Datum:</span>{' '}
+                                    <span className="text-black font-semibold">{new Date(offerDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span>
+                                </p>
+                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
+                                    <span className="text-gray-500">Gültig bis:</span>{' '}
+                                    <span className="text-black font-semibold">{new Date(validUntil).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span>
+                                </p>
                             </div>
                         </div>
 
@@ -704,9 +715,9 @@ export default function OfferGenerator() {
                         </div>
 
                         {/* Umzugsdaten / Route (Von -> Nach) */}
-                        <div className="border-s-4 border-[#D7A33D] p-4 print:p-2.5 mb-6 print:mb-3 rounded-e-lg bg-[#F6F8FB]">
-                            <div className="flex justify-between items-center mb-2 print:mb-1 border-b border-[#0B2742]/15 pb-1.5">
-                                <h3 className="text-xs font-bold text-[#0B2742] uppercase flex items-center gap-2">
+                        <div className="border-s-4 border-[#D7A33D] p-4 print:p-2.5 mb-6 print:mb-3 rounded-e-lg bg-stone-50">
+                            <div className="flex justify-between items-center mb-2 print:mb-1 border-b border-gray-200 pb-1.5">
+                                <h3 className="text-xs font-bold text-[#1E1914] uppercase flex items-center gap-2">
                                     <Truck size={14} className="text-[#D7A33D]" /> Umzugsdaten / Route
                                 </h3>
                                 <div className="flex items-center gap-4 text-xs font-semibold text-gray-700">
@@ -725,7 +736,7 @@ export default function OfferGenerator() {
                                 </div>
                             </div>
                             <div className="grid grid-cols-2 gap-x-6 gap-y-2 print:gap-y-1 text-sm print:text-[13px] text-gray-800 pt-0.5">
-                                <div className="flex flex-col border-b sm:border-b-0 border-[#0B2742]/15 pb-1 sm:pb-0">
+                                <div className="flex flex-col border-b sm:border-b-0 border-gray-200 pb-1 sm:pb-0">
                                     <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Beladeadresse (Auszug):</span>
                                     <span className="font-medium whitespace-pre-line text-gray-900">{fromAddress || 'Keine Angabe'}</span>
                                     <span className="text-xs text-gray-600 mt-0.5 font-semibold">
@@ -743,7 +754,7 @@ export default function OfferGenerator() {
                         </div>
 
                         <div className="mb-6 print:mb-3 text-center">
-                            <h2 className="text-2xl font-bold text-[#0B2742] uppercase tracking-wide">Ihr persönliches Umzugsangebot</h2>
+                            <h2 className="text-2xl font-bold text-[#1E1914] uppercase tracking-wide">Ihr persönliches Umzugsangebot</h2>
                             <p className="text-[#D7A33D] font-bold">{getSubtitle()}</p>
                         </div>
 
@@ -754,7 +765,7 @@ export default function OfferGenerator() {
                         {/* Two Column Layout for Services and Inventory */}
                         <div className="grid grid-cols-2 gap-8 print:gap-4 mb-8 print:mb-4">
                             <div>
-                                <h4 className="font-bold text-[#0B2742] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inkludierte Leistungen</h4>
+                                <h4 className="font-bold text-[#1E1914] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inkludierte Leistungen</h4>
                                 <ul className="text-sm text-gray-700 space-y-2">
                                     {includedServices.filter(s => s.included).map((service, idx) => (
                                         <li key={idx} className="flex items-start gap-2">
@@ -765,7 +776,7 @@ export default function OfferGenerator() {
                                 </ul>
                             </div>
                             <div>
-                                <h4 className="font-bold text-[#0B2742] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inventarliste (Auszug)</h4>
+                                <h4 className="font-bold text-[#1E1914] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inventarliste (Auszug)</h4>
                                 <ul className="text-sm text-gray-700 space-y-1 list-disc list-inside">
                                     {inventoryList.map((item, idx) => (
                                         <li key={idx}>{item}</li>
@@ -776,13 +787,13 @@ export default function OfferGenerator() {
 
                         {/* Pricing Box */}
                         <div className="flex justify-end mb-8 print:mb-2 avoid-break-inside">
-                            <div className="border-2 border-[#D7A33D] rounded-lg p-3 bg-[#F6F8FB] w-full max-w-[280px] shadow-sm">
-                                <h5 className="font-bold text-lg text-[#0B2742] mb-2">Ihr Festpreis</h5>
+                            <div className="border-2 border-[#D7A33D] rounded-lg p-3 bg-stone-50 w-full max-w-[280px] shadow-sm">
+                                <h5 className="font-bold text-lg text-[#1E1914] mb-2">Ihr Festpreis</h5>
                                 <div className="pt-2 border-t border-[#D7A33D]/30">
                                     <div className="flex justify-between items-baseline">
                                         <span className="text-xs text-gray-600 font-bold uppercase tracking-widest">Gesamt</span>
                                         <div className="text-end">
-                                            <span className="text-2xl font-black text-[#0B2742]">{fixedPrice.toFixed(2)} €</span>
+                                            <span className="text-2xl font-black text-[#1E1914]">{fixedPrice.toFixed(2)} €</span>
                                             <p className="text-[10px] text-gray-500 mt-0.5 font-medium">{taxMode === 'inkl_mwst' ? 'inkl. 19% MwSt.' : 'zzgl. 19% MwSt.'}</p>
                                         </div>
                                     </div>
@@ -805,10 +816,10 @@ export default function OfferGenerator() {
                             <div className="mt-6 pt-6 print:mt-1 print:pt-1 border-t border-gray-200">
                                 <div className="flex justify-between items-center bg-transparent p-4 print:p-2 print:py-1.5 rounded-lg border border-gray-200 text-xs print:text-[12px] text-gray-500">
                                     <div>
-                                        <h4 className="font-extrabold text-[#0B2742] uppercase mb-2 text-sm">Bankverbindung</h4>
+                                        <h4 className="font-extrabold text-[#1E1914] uppercase mb-2 text-sm">Bankverbindung</h4>
                                         <p className="font-bold text-gray-900 text-sm">{BRAND.bank.accountHolder}</p>
                                         <p className="font-bold text-gray-900 text-sm mb-2">{BRAND.bank.bankName}</p>
-                                        <div className="font-mono bg-white border border-[#D7A33D]/50 py-2 px-3 rounded text-[#0B2742] font-extrabold inline-block whitespace-nowrap text-xs tracking-wider shadow-sm">
+                                        <div className="font-mono bg-white border border-[#D7A33D]/50 py-2 px-3 rounded text-[#1E1914] font-extrabold inline-block whitespace-nowrap text-xs tracking-wider shadow-sm">
                                             IBAN: {BRAND.bank.iban}
                                         </div>
                                     </div>

@@ -17,7 +17,7 @@ export default function AgbPage() {
                     priority
                 />
                 {/* Theme-Adaptive Overlay */}
-                <div className="absolute inset-0 bg-[#FAF8F5]/92 dark:bg-[#1E1914]/92 backdrop-blur-md transition-colors duration-300"></div>
+                <div className="absolute inset-0 bg-[#FAF8F5]/92 dark:bg-[#0B1411]/92 backdrop-blur-md transition-colors duration-300"></div>
             </div>
 
             {/* Scrollable Content Area */}
@@ -34,7 +34,7 @@ export default function AgbPage() {
                 </p>
 
                 {/* Glassmorphism Content Box */}
-                <div className="bg-white/85 dark:bg-[#25201A]/85 backdrop-blur-2xl p-8 md:p-12 rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] border border-white/60 dark:border-[#D7A33D]/25 space-y-10 text-foreground transition-colors duration-300">
+                <div className="bg-white/85 dark:bg-[#13221C]/85 backdrop-blur-2xl p-8 md:p-12 rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.6)] border border-white/60 dark:border-[#D7A33D]/25 space-y-10 text-foreground transition-colors duration-300">
 
                     <section className="group">
                         <h2 className="text-xl font-extrabold mb-4 text-foreground uppercase tracking-wider group-hover:text-gold transition-colors">§ 1 Geltungsbereich</h2>

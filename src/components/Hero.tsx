@@ -47,42 +47,42 @@ export default function Hero() {
                             {/* Service 1: Umzüge */}
                             <Link
                                 href="/de/services#umzuege"
-                                className="group flex items-center gap-3 bg-[#FBF9F5] dark:bg-[#231D14] p-3 px-3.5 rounded-xl border border-[#EDE8DF] dark:border-[#3D3122] shadow-sm hover:shadow-lg hover:border-[#D7A33D] dark:hover:border-[#F5D77F] transition-all duration-300 hover:-translate-y-1"
+                                className="group flex items-center gap-3 bg-card dark:bg-[#13221C] p-3 px-3.5 rounded-xl border border-border dark:border-[#233B31] shadow-sm hover:shadow-lg hover:border-gold dark:hover:border-gold transition-all duration-300 hover:-translate-y-1"
                             >
-                                <div className="w-10 h-10 rounded-lg bg-[#0F3D32]/10 dark:bg-[#D7A33D]/15 text-[#0F3D32] dark:text-[#F5D77F] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#D7A33D]/25 group-hover:text-[#997321] dark:group-hover:text-[#F5D77F] transition-all duration-300">
+                                <div className="w-10 h-10 rounded-lg bg-[#0F3D32]/10 dark:bg-gold/15 text-[#0F3D32] dark:text-gold flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-gold/25 group-hover:text-gold dark:group-hover:text-gold transition-all duration-300">
                                     <Truck className="w-5 h-5" />
                                 </div>
                                 <div className="text-left">
-                                    <div className="text-[10px] uppercase font-extrabold text-[#997321] dark:text-[#D7A33D] tracking-wider leading-none mb-1">Service</div>
-                                    <div className="text-sm font-bold text-[#0A241C] dark:text-[#F8F5EE] group-hover:text-[#0F3D32] dark:group-hover:text-[#F5D77F] transition-colors">Umzüge</div>
+                                    <div className="text-[10px] uppercase font-extrabold text-[#997321] dark:text-gold tracking-wider leading-none mb-1">Service</div>
+                                    <div className="text-sm font-bold text-foreground dark:text-[#F5F8F6] group-hover:text-emerald dark:group-hover:text-gold transition-colors">Umzüge</div>
                                 </div>
                             </Link>
 
                             {/* Service 2: Entrümpelungen */}
                             <Link
                                 href="/de/services#entruempelung"
-                                className="group flex items-center gap-3 bg-[#FBF9F5] dark:bg-[#231D14] p-3 px-3.5 rounded-xl border border-[#EDE8DF] dark:border-[#3D3122] shadow-sm hover:shadow-lg hover:border-[#D7A33D] dark:hover:border-[#F5D77F] transition-all duration-300 hover:-translate-y-1"
+                                className="group flex items-center gap-3 bg-card dark:bg-[#13221C] p-3 px-3.5 rounded-xl border border-border dark:border-[#233B31] shadow-sm hover:shadow-lg hover:border-gold dark:hover:border-gold transition-all duration-300 hover:-translate-y-1"
                             >
-                                <div className="w-10 h-10 rounded-lg bg-[#0F3D32]/10 dark:bg-[#D7A33D]/15 text-[#0F3D32] dark:text-[#F5D77F] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#D7A33D]/25 group-hover:text-[#997321] dark:group-hover:text-[#F5D77F] transition-all duration-300">
+                                <div className="w-10 h-10 rounded-lg bg-[#0F3D32]/10 dark:bg-gold/15 text-[#0F3D32] dark:text-gold flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-gold/25 group-hover:text-gold dark:group-hover:text-gold transition-all duration-300">
                                     <Package className="w-5 h-5" />
                                 </div>
                                 <div className="text-left">
-                                    <div className="text-[10px] uppercase font-extrabold text-[#997321] dark:text-[#D7A33D] tracking-wider leading-none mb-1">Service</div>
-                                    <div className="text-sm font-bold text-[#0A241C] dark:text-[#F8F5EE] group-hover:text-[#0F3D32] dark:group-hover:text-[#F5D77F] transition-colors">Entrümpelungen</div>
+                                    <div className="text-[10px] uppercase font-extrabold text-[#997321] dark:text-gold tracking-wider leading-none mb-1">Service</div>
+                                    <div className="text-sm font-bold text-foreground dark:text-[#F5F8F6] group-hover:text-emerald dark:group-hover:text-gold transition-colors">Entrümpelungen</div>
                                 </div>
                             </Link>
 
                             {/* Service 3: Haushaltsauflösung */}
                             <Link
                                 href="/de/services#haushaltsaufloesung"
-                                className="group flex items-center gap-3 bg-[#FBF9F5] dark:bg-[#231D14] p-3 px-3.5 rounded-xl border border-[#EDE8DF] dark:border-[#3D3122] shadow-sm hover:shadow-lg hover:border-[#D7A33D] dark:hover:border-[#F5D77F] transition-all duration-300 hover:-translate-y-1"
+                                className="group flex items-center gap-3 bg-card dark:bg-[#13221C] p-3 px-3.5 rounded-xl border border-border dark:border-[#233B31] shadow-sm hover:shadow-lg hover:border-gold dark:hover:border-gold transition-all duration-300 hover:-translate-y-1"
                             >
-                                <div className="w-10 h-10 rounded-lg bg-[#0F3D32]/10 dark:bg-[#D7A33D]/15 text-[#0F3D32] dark:text-[#F5D77F] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-[#D7A33D]/25 group-hover:text-[#997321] dark:group-hover:text-[#F5D77F] transition-all duration-300">
+                                <div className="w-10 h-10 rounded-lg bg-[#0F3D32]/10 dark:bg-gold/15 text-[#0F3D32] dark:text-gold flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-gold/25 group-hover:text-gold dark:group-hover:text-gold transition-all duration-300">
                                     <Home className="w-5 h-5" />
                                 </div>
                                 <div className="text-left">
-                                    <div className="text-[10px] uppercase font-extrabold text-[#997321] dark:text-[#D7A33D] tracking-wider leading-none mb-1">Service</div>
-                                    <div className="text-sm font-bold text-[#0A241C] dark:text-[#F8F5EE] group-hover:text-[#0F3D32] dark:group-hover:text-[#F5D77F] transition-colors">Haushaltsauflösung</div>
+                                    <div className="text-[10px] uppercase font-extrabold text-[#997321] dark:text-gold tracking-wider leading-none mb-1">Service</div>
+                                    <div className="text-sm font-bold text-foreground dark:text-[#F5F8F6] group-hover:text-emerald dark:group-hover:text-gold transition-colors">Haushaltsauflösung</div>
                                 </div>
                             </Link>
                         </div>
@@ -100,17 +100,17 @@ export default function Hero() {
                             </div>
 
                             {/* Trust Badges */}
-                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs font-semibold text-[#4A6359] dark:text-[#D4C9B8] pt-1">
+                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs font-semibold text-[#4A6359] dark:text-[#A1B8AD] pt-1">
                                 <span className="flex items-center gap-1.5">
-                                    <CheckCircle2 className="w-4 h-4 text-[#997321] dark:text-[#E5B842]" />
+                                    <CheckCircle2 className="w-4 h-4 text-[#997321] dark:text-gold" />
                                     100% Festpreis-Garantie
                                 </span>
                                 <span className="flex items-center gap-1.5">
-                                    <ShieldCheck className="w-4 h-4 text-[#0F3D32] dark:text-[#2DD4BF]" />
+                                    <ShieldCheck className="w-4 h-4 text-[#0F3D32] dark:text-[#34D399]" />
                                     Voll versichert &amp; lizenziert
                                 </span>
                                 <span className="flex items-center gap-1.5">
-                                    <Truck className="w-4 h-4 text-[#997321] dark:text-[#E5B842]" />
+                                    <Truck className="w-4 h-4 text-[#997321] dark:text-gold" />
                                     Bundesweit im Einsatz
                                 </span>
                             </div>

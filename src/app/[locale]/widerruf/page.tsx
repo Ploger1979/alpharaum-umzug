@@ -18,7 +18,7 @@ export default function WiderrufPage() {
                     priority
                 />
                 {/* Theme-Adaptive Overlay */}
-                <div className="absolute inset-0 bg-[#FAF8F5]/92 dark:bg-[#1E1914]/92 backdrop-blur-md transition-colors duration-300"></div>
+                <div className="absolute inset-0 bg-[#FAF8F5]/92 dark:bg-[#0B1411]/92 backdrop-blur-md transition-colors duration-300"></div>
             </div>
 
             {/* Scrollable Content Area */}
