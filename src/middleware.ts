@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySessionToken, getSessionSecret } from '@/lib/jwt-helper';
+import { isPreviewModeServer } from '@/lib/preview-mode';
 
 const intlMiddleware = createMiddleware({
     // Support only German
@@ -11,7 +12,12 @@ const intlMiddleware = createMiddleware({
     localePrefix: 'as-needed'
 });
 
-// Removed duplicated getSessionSecret, now imported from jwt-helper
+function applyPreviewHeaders(res: NextResponse): NextResponse {
+    if (isPreviewModeServer()) {
+        res.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    }
+    return res;
+}
 
 export default async function middleware(req: NextRequest) {
     const response = intlMiddleware(req);
@@ -36,11 +42,11 @@ export default async function middleware(req: NextRequest) {
         if (!isAuthenticated) {
             const locale = req.cookies.get('NEXT_LOCALE')?.value || 'de';
             const url = new URL(`/${locale}/login`, req.url);
-            return NextResponse.redirect(url);
+            return applyPreviewHeaders(NextResponse.redirect(url));
         }
     }
 
-    return response;
+    return applyPreviewHeaders(response);
 }
 
 export const config = {

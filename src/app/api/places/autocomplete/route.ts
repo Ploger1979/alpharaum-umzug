@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isPreviewModeServer } from '@/lib/preview-mode';
 
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
@@ -6,6 +7,25 @@ export async function GET(request: Request) {
 
     if (!input) {
         return NextResponse.json({ success: false, error: 'Input is required' }, { status: 400 });
+    }
+
+    if (isPreviewModeServer()) {
+        const demoCities = [
+            'Mainz-Kastel, 55252 Wiesbaden, Deutschland',
+            'Wiesbaden, Deutschland',
+            'Mainz, Deutschland',
+            'Frankfurt am Main, Deutschland',
+        ];
+        const filtered = demoCities.filter((c) => c.toLowerCase().includes(input.toLowerCase()));
+        const list = filtered.length > 0 ? filtered : demoCities;
+        return NextResponse.json({
+            success: true,
+            preview: true,
+            predictions: list.map((description, idx) => ({
+                place_id: `preview-place-${idx}`,
+                description,
+            })),
+        });
     }
 
     const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY;

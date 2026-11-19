@@ -293,7 +293,11 @@ export default function OfferGenerator() {
             });
             const data = await res.json();
             if (data.success) {
-                setToastMessage('E-Mail erfolgreich gesendet!');
+                setToastMessage(
+                    data.preview
+                        ? data.message || 'Vorschau-Modus (Demo): E-Mail-Versand nur simuliert.'
+                        : 'E-Mail erfolgreich gesendet!'
+                );
             } else {
                 setToastMessage('Fehler: ' + data.error);
             }

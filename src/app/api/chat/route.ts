@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { rateLimit } from "@/lib/rate-limit";
+import { isPreviewModeServer, PREVIEW_DEMO_MESSAGES } from "@/lib/preview-mode";
 
 export async function POST(req: Request) {
   try {
@@ -23,6 +24,13 @@ export async function POST(req: Request) {
         if (!msg.content || typeof msg.content !== 'string' || msg.content.length > 1000) {
             return NextResponse.json({ error: "Nachricht ist ungültig oder zu lang (max 1000 Zeichen)" }, { status: 400 });
         }
+    }
+
+    if (isPreviewModeServer()) {
+      return NextResponse.json({
+        text: PREVIEW_DEMO_MESSAGES.chatSimulatedPrefix,
+        preview: true,
+      });
     }
 
     const API_KEY = process.env.GEMINI_API_KEY;

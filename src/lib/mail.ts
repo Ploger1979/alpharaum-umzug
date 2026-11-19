@@ -1,19 +1,20 @@
 import nodemailer from 'nodemailer';
 import { BRAND } from '@/lib/brand';
+import { getRuntimeSiteUrl, shouldMockExternalServices } from '@/lib/preview-mode';
 
 const SMTP_HOST = process.env.SMTP_HOST;
 const SMTP_PORT = process.env.SMTP_PORT || 587;
 const SMTP_USER = process.env.SMTP_USER;
 const SMTP_PASS = process.env.SMTP_PASS;
-const SITE_URL = process.env.SITE_URL || 'http://localhost:3000';
 
 export async function sendPasswordResetEmail(email: string, token: string) {
-    const resetLink = `${SITE_URL}/de/reset-password?token=${token}`; // Default to German or dynamic
+    const siteUrl = getRuntimeSiteUrl();
+    const resetLink = `${siteUrl}/de/reset-password?token=${token}`; // Default to German or dynamic
 
-    // 1. If no SMTP credentials or mock is enabled, log to console (Development/Test Mode)
-    if (!SMTP_HOST || !SMTP_USER || process.env.MOCK_EXTERNAL_SERVICES === 'true') {
+    // 1. If preview mode, mock enabled, or no SMTP credentials, log to console (never send real mail)
+    if (!SMTP_HOST || !SMTP_USER || shouldMockExternalServices()) {
         console.log('================================================');
-        console.log('📧 MOCK EMAIL SERVICE (No SMTP Configured) 📧');
+        console.log('📧 MOCK / PREVIEW EMAIL SERVICE (No Real Email Sent) 📧');
         console.log(`To: ${email}`);
         console.log(`Subject: Password Reset Request`);
         console.log(`Link: ${resetLink}`);

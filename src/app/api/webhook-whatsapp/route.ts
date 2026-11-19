@@ -3,6 +3,7 @@ import { sendWhatsAppNotification, sendWhatsAppMessageToCustomer } from "@/lib/w
 import { calculateMovePrice } from "@/lib/pricing";
 import connectDB from "@/lib/mongodb";
 import WhatsAppSession from "@/models/WhatsAppSession";
+import { isPreviewModeServer } from "@/lib/preview-mode";
 
 // ============================================================================
 // 1. WEBHOOK VERIFICATION (GET)
@@ -34,6 +35,11 @@ export async function GET(req: Request) {
 // ============================================================================
 export async function POST(req: Request) {
     try {
+        if (isPreviewModeServer()) {
+            console.log("[PREVIEW] WhatsApp webhook ignored (no AI/WhatsApp/DB writes).");
+            return new NextResponse("PREVIEW_WEBHOOK_IGNORED", { status: 200 });
+        }
+
         const body = await req.json();
 
         // Check if this is an event from WhatsApp API

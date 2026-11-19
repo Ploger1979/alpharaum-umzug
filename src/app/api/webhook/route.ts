@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendWhatsAppNotification } from "@/lib/whatsapp";
+import { isPreviewModeServer } from "@/lib/preview-mode";
 
 // ============================================================================
 // 1. WEBHOOK VERIFICATION (GET)
@@ -30,6 +31,11 @@ export async function GET(req: Request) {
 // ============================================================================
 export async function POST(req: Request) {
     try {
+        if (isPreviewModeServer()) {
+            console.log("[PREVIEW] Messenger webhook ignored (no AI/Messenger/WhatsApp calls).");
+            return new NextResponse("PREVIEW_WEBHOOK_IGNORED", { status: 200 });
+        }
+
         const body = await req.json();
 
         // Check if this is an event from a Page subscription

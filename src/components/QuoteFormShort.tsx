@@ -8,6 +8,7 @@ export default function QuoteFormShort() {
     const t = useTranslations('QuoteForm');
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
+    const [previewNotice, setPreviewNotice] = useState<string | null>(null);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -29,7 +30,14 @@ export default function QuoteFormShort() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
             });
+            const resData = await res.json().catch(() => ({}));
             if (res.ok) {
+                if (resData.preview) {
+                    setPreviewNotice(
+                        resData.message ||
+                        'Vorschau-Modus (Demo): Test-Anfrage wurde simuliert – kein echter Versand.'
+                    );
+                }
                 setSuccess(true);
             } else {
                 alert('Fehler beim Senden. Bitte versuchen Sie es erneut.');
@@ -45,8 +53,10 @@ export default function QuoteFormShort() {
     if (success) {
         return (
             <div className="bg-card p-6 rounded-xl shadow-2xl text-center py-12 border-t-4 border-gold border border-border">
-                <h3 className="text-2xl font-bold text-gold mb-2">{t('successTitle')}</h3>
-                <p className="text-muted-foreground">{t('successMsg')}</p>
+                <h3 className="text-2xl font-bold text-gold mb-2">
+                    {previewNotice ? 'Demo-Test erfolgreich' : t('successTitle')}
+                </h3>
+                <p className="text-muted-foreground">{previewNotice || t('successMsg')}</p>
             </div>
         );
     }

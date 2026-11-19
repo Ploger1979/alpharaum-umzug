@@ -3,9 +3,17 @@ import { getAdminSession } from '@/app/actions/auth';
 import dbConnect from '@/lib/mongodb';
 import Invoice from '@/models/Invoice';
 import { getNextInvoiceNumber } from '@/lib/invoice-number';
+import { isPreviewModeServer, PREVIEW_DEMO_MESSAGES } from '@/lib/preview-mode';
 
 export async function POST(req: Request) {
     try {
+        if (isPreviewModeServer()) {
+            return NextResponse.json(
+                { success: false, preview: true, error: PREVIEW_DEMO_MESSAGES.invoiceWriteBlocked },
+                { status: 403 }
+            );
+        }
+
         const session = await getAdminSession();
         if (!session || (session.role !== 'admin' && session.role !== 'superadmin')) {
             return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 403 });

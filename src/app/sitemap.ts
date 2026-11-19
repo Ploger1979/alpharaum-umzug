@@ -1,7 +1,10 @@
 import { MetadataRoute } from 'next'
+import { getRuntimeSiteUrl } from '@/lib/preview-mode'
+
+export const dynamic = 'force-dynamic'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://alpharaum-umzug.de'
+    const baseUrl = getRuntimeSiteUrl()
     const locales = ['de']
     const routes = [
         '',

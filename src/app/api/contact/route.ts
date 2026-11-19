@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { rateLimit } from '@/lib/rate-limit';
 import nodemailer from 'nodemailer';
 import { sendWhatsAppNotification } from '@/lib/whatsapp';
+import { shouldMockExternalServices, PREVIEW_DEMO_MESSAGES } from '@/lib/preview-mode';
 export async function POST(req: NextRequest) {
     try {
         const rateLimitResult = rateLimit(req, 5, 60000); // 5 requests per minute
@@ -43,6 +44,19 @@ export async function POST(req: NextRequest) {
             return NextResponse.json(
                 { error: 'Bitte alle Pflichtfelder ausfüllen.' },
                 { status: 400 }
+            );
+        }
+
+        // Server-side Preview / Mock Guard: never send real SMTP or WhatsApp messages
+        if (shouldMockExternalServices()) {
+            console.log(`[PREVIEW/MOCK Contact] Simulated message from ${safeFirstName} ${safeLastName}`);
+            return NextResponse.json(
+                {
+                    success: true,
+                    preview: true,
+                    message: PREVIEW_DEMO_MESSAGES.contactSimulated,
+                },
+                { status: 200 }
             );
         }
 

@@ -3,6 +3,7 @@ import { getAdminSession } from '@/app/actions/auth';
 import nodemailer from 'nodemailer';
 import dbConnect from '@/lib/mongodb';
 import Offer from '@/models/Offer';
+import { getRuntimeSiteUrl, shouldMockExternalServices, PREVIEW_DEMO_MESSAGES } from '@/lib/preview-mode';
 
 export async function POST(req: NextRequest) {
     try {
@@ -25,7 +26,16 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ success: false, error: 'Angebot nicht gefunden.' }, { status: 404 });
         }
 
-        // Hostinger SMTP Transporter using info@zusammen-umzuege.de (or SMTP_USER)
+        if (shouldMockExternalServices()) {
+            console.log(`[PREVIEW/MOCK Offer Email] Simulated send for offer ${offer.offerNr} to ${email}`);
+            return NextResponse.json({
+                success: true,
+                preview: true,
+                message: PREVIEW_DEMO_MESSAGES.offerEmailSimulated,
+            });
+        }
+
+        // Hostinger SMTP Transporter using info@alpharaum-umzug.de (or SMTP_USER)
         const transporter = nodemailer.createTransport({
             host: 'smtp.hostinger.com',
             port: 587,
@@ -36,9 +46,7 @@ export async function POST(req: NextRequest) {
             }
         });
 
-        // Force the live domain so that emails sent during local testing 
-        // still contain the professional live URLs for the customer.
-        const LIVE_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://alpharaum-umzug.de';
+        const LIVE_DOMAIN = getRuntimeSiteUrl();
 
         const publicLink = `${LIVE_DOMAIN}/de/angebot/${offer._id}`;
         const logoUrl = `${LIVE_DOMAIN}/brand/alpharaum-logo-light.png`;

@@ -1,6 +1,8 @@
+import { shouldMockExternalServices } from '@/lib/preview-mode';
+
 export async function sendWhatsAppNotification(message: string) {
-    if (process.env.MOCK_EXTERNAL_SERVICES === 'true') {
-        console.log('[MOCK] WhatsApp Notification Skipped. Content:\n', message);
+    if (shouldMockExternalServices()) {
+        console.log('[MOCK/PREVIEW] WhatsApp Notification Skipped. Content:\n', message);
         return true;
     }
 
@@ -68,8 +70,8 @@ export async function sendWhatsAppNotification(message: string) {
 }
 
 export async function sendWhatsAppMessageToCustomer(toPhone: string, message: string) {
-    if (process.env.MOCK_EXTERNAL_SERVICES === 'true') {
-        console.log(`[MOCK] WhatsApp Message to Customer (${toPhone}) Skipped. Content:\n`, message);
+    if (shouldMockExternalServices()) {
+        console.log(`[MOCK/PREVIEW] WhatsApp Message to Customer (${toPhone}) Skipped. Content:\n`, message);
         return true;
     }
 

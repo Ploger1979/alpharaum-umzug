@@ -23,12 +23,14 @@ const geistMono = Geist_Mono({
 
 import { getTranslations } from 'next-intl/server';
 import { BRAND } from '@/lib/brand';
+import { getRuntimeSiteUrl, isPreviewModeServer, isPreviewModeUI } from '@/lib/preview-mode';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
-  const siteUrl = BRAND.websiteUrl.replace(/\/$/, '');
+  const isPreview = isPreviewModeServer();
+  const siteUrl = getRuntimeSiteUrl();
   const ogImageUrl = `${siteUrl}${BRAND.logos.og}`;
   const iconUrl = `${siteUrl}${BRAND.logos.icon}`;
   const fullLogoUrl = `${siteUrl}${BRAND.logos.fullLight}`;
@@ -38,7 +40,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     alternates: {
       canonical: siteUrl,
     },
-    title: t('title'),
+    ...(isPreview
+      ? {
+          robots: {
+            index: false,
+            follow: false,
+            nocache: true,
+            googleBot: {
+              index: false,
+              follow: false,
+              noimageindex: true,
+            },
+          },
+        }
+      : {}),
+    title: isPreview ? `[Vorschau] ${t('title')}` : t('title'),
     description: t('description'),
     keywords: t('keywords'),
     openGraph: {
@@ -63,9 +79,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: t('description'),
       images: [ogImageUrl],
     },
-    verification: {
-      google: '2IhAGtUCnfAXY5Wg_9tDrCqUw7TbpeUSHnD8Pd4lr0M',
-    },
+    ...(isPreview
+      ? {}
+      : {
+          verification: {
+            google: '2IhAGtUCnfAXY5Wg_9tDrCqUw7TbpeUSHnD8Pd4lr0M',
+          },
+        }),
     icons: {
       icon: [
         { url: BRAND.logos.icon, sizes: '512x512', type: 'image/png' },
@@ -155,7 +175,8 @@ export default async function RootLayout({
   // Providing all messages to the client
   const messages = await getMessages();
 
-  const siteUrl = BRAND.websiteUrl.replace(/\/$/, '');
+  const siteUrl = getRuntimeSiteUrl();
+  const showPreviewBanner = isPreviewModeServer() || isPreviewModeUI();
 
   return (
     <html lang="de" dir="ltr" suppressHydrationWarning>
@@ -216,6 +237,14 @@ export default async function RootLayout({
             disableTransitionOnChange
           >
             <div className="flex flex-col min-h-screen">
+              {showPreviewBanner && (
+                <div
+                  role="status"
+                  className="print:hidden bg-[#0F3D32] text-[#F5D77F] border-b border-[#D4AF37]/40 px-4 py-1.5 text-center text-xs font-semibold tracking-wide"
+                >
+                  Vorschau-Modus (Testumgebung) – E-Mail-, WhatsApp- &amp; KI-Anfragen werden nur simuliert.
+                </div>
+              )}
               <Header />
               <main className="flex-grow">
                 {children}

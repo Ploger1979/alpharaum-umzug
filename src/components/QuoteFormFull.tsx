@@ -32,6 +32,7 @@ export default function QuoteFormFull() {
     const t = useTranslations('QuoteFormFull');
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
+    const [previewNotice, setPreviewNotice] = useState<string | null>(null);
     const [inventoryText, setInventoryText] = useState('');
     const [whatsappUrl, setWhatsappUrl] = useState('');
 
@@ -125,11 +126,14 @@ export default function QuoteFormFull() {
         const waUrl = `https://api.whatsapp.com/send?phone=${BRAND.whatsappNumber}&text=${encodeURIComponent(waMessage)}`;
         setWhatsappUrl(waUrl);
 
-        // Auto-open WhatsApp immediately in user gesture context so popup blocker allows it
-        try {
-            window.open(waUrl, '_blank');
-        } catch (e) {
-            console.error('Auto open WhatsApp failed:', e);
+        // Auto-open WhatsApp immediately in user gesture context (skipped in preview mode)
+        const isPreviewUI = process.env.NEXT_PUBLIC_PREVIEW_MODE === 'true';
+        if (!isPreviewUI) {
+            try {
+                window.open(waUrl, '_blank');
+            } catch (e) {
+                console.error('Auto open WhatsApp failed:', e);
+            }
         }
 
         try {
@@ -138,8 +142,18 @@ export default function QuoteFormFull() {
                 body: JSON.stringify(payload),
                 headers: { 'Content-Type': 'application/json' }
             });
-            if (res.ok) setSuccess(true);
-            else alert('Fehler bei der Übermittlung. Bitte prüfen Sie Ihre Eingaben.');
+            const resData = await res.json().catch(() => ({}));
+            if (res.ok) {
+                if (resData.preview) {
+                    setPreviewNotice(
+                        resData.message ||
+                        'Vorschau-Modus (Demo): Ihre Anfrage wurde nur in der Testumgebung simuliert – kein echter Versand.'
+                    );
+                }
+                setSuccess(true);
+            } else {
+                alert('Fehler bei der Übermittlung. Bitte prüfen Sie Ihre Eingaben.');
+            }
         } catch (error) {
             console.error(error);
             alert('Ein Fehler ist aufgetreten.');
@@ -150,17 +164,20 @@ export default function QuoteFormFull() {
 
     if (success) {
         return (
-            <div className="bg-white dark:bg-gray-800 p-8 md:p-12 rounded-2xl shadow-xl text-center transition-colors duration-300 max-w-2xl mx-auto border border-gray-100 dark:border-gray-700">
+            <div className="bg-card p-8 md:p-12 rounded-2xl shadow-xl text-center transition-colors duration-300 max-w-2xl mx-auto border border-border">
                 <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
                     <span className="text-4xl font-bold">✓</span>
                 </div>
-                <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">Vielen Dank!</h2>
-                <p className="text-base text-gray-600 dark:text-gray-300 max-w-lg mx-auto mb-8 leading-relaxed">
-                    Ihre Anfrage wurde erfolgreich gespeichert und gleichzeitig an unser WhatsApp-Team weitergeleitet.
+                <h2 className="text-3xl font-extrabold text-foreground mb-3">
+                    {previewNotice ? 'Demo-Test erfolgreich!' : 'Vielen Dank!'}
+                </h2>
+                <p className="text-base text-muted-foreground max-w-lg mx-auto mb-8 leading-relaxed">
+                    {previewNotice ||
+                        'Ihre Anfrage wurde erfolgreich gespeichert und gleichzeitig an unser WhatsApp-Team weitergeleitet.'}
                 </p>
 
-                {/* Direct WhatsApp Call to Action / Fallback */}
-                {whatsappUrl && (
+                {/* Direct WhatsApp Call to Action / Fallback (hidden in preview demo) */}
+                {whatsappUrl && !previewNotice && (
                     <div className="p-6 bg-green-50/80 dark:bg-green-900/20 border-2 border-green-500/40 rounded-2xl shadow-sm text-center">
                         <div className="inline-flex items-center gap-2 text-green-700 dark:text-green-400 font-bold text-xs uppercase tracking-wider mb-2 bg-green-100 dark:bg-green-900/40 px-3 py-1 rounded-full">
                             <span className="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>

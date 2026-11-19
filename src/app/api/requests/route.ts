@@ -5,6 +5,7 @@ import dbConnect from '@/lib/mongodb';
 import Request from '@/models/Request';
 import { z } from 'zod';
 import { sendWhatsAppNotification } from '@/lib/whatsapp';
+import { isPreviewModeServer, PREVIEW_DEMO_MESSAGES } from '@/lib/preview-mode';
 const requestSchema = z.object({
     customer: z.object({
         firstName: z.string().min(1, "Vorname ist erforderlich").max(100),
@@ -72,7 +73,16 @@ export async function POST(req: NextRequest) {
         const whatsappMsg = `📦 *Neue Umzugsanfrage!* 📦\n\n👤 *Kunde:* ${result.data.customer.firstName} ${result.data.customer.lastName}\n📞 *Telefon:* ${result.data.customer.phone}\n🏠 *Von:* ${result.data.addresses?.from || 'N/A'}\n🏢 *Nach:* ${result.data.addresses?.to || 'N/A'}${invSnippet}\n\nBitte im Admin-Dashboard prüfen!`;
         await sendWhatsAppNotification(whatsappMsg);
 
-        return NextResponse.json({ success: true, id: newRequest._id }, { status: 201 });
+        return NextResponse.json(
+            {
+                success: true,
+                id: newRequest._id,
+                ...(isPreviewModeServer()
+                    ? { preview: true, message: PREVIEW_DEMO_MESSAGES.quoteSimulated }
+                    : {}),
+            },
+            { status: 201 }
+        );
     } catch (error) {
         console.error('API Error', error);
         return NextResponse.json({ error: 'Interner Serverfehler' }, { status: 500 });

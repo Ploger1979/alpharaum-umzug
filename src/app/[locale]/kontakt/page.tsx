@@ -18,6 +18,7 @@ export default function KontaktPage() {
     });
     const [formState, setFormState] = useState<FormState>('idle');
     const [errorMsg, setErrorMsg] = useState('');
+    const [previewNotice, setPreviewNotice] = useState<string | null>(null);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -27,6 +28,7 @@ export default function KontaktPage() {
         e.preventDefault();
         setFormState('loading');
         setErrorMsg('');
+        setPreviewNotice(null);
 
         try {
             const res = await fetch('/api/contact', {
@@ -41,6 +43,12 @@ export default function KontaktPage() {
                 throw new Error(data.error || 'Fehler beim Senden.');
             }
 
+            if (data.preview) {
+                setPreviewNotice(
+                    data.message ||
+                    'Vorschau-Modus (Demo): Keine echte E-Mail oder WhatsApp-Nachricht wurde versendet.'
+                );
+            }
             setFormState('success');
             setFormData({ firstName: '', lastName: '', phone: '', message: '' });
         } catch (err: unknown) {
@@ -122,9 +130,11 @@ export default function KontaktPage() {
                                 <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center animate-bounce-once">
                                     <CheckCircle className="text-green-500" size={36} />
                                 </div>
-                                <h3 className="text-xl font-bold text-foreground">Nachricht gesendet!</h3>
+                                <h3 className="text-xl font-bold text-foreground">
+                                    {previewNotice ? 'Demo-Test erfolgreich (kein echter Versand)' : 'Nachricht gesendet!'}
+                                </h3>
                                 <p className="text-muted-foreground">
-                                    Vielen Dank! Wir werden uns so schnell wie möglich bei Ihnen melden.
+                                    {previewNotice || 'Vielen Dank! Wir werden uns so schnell wie möglich bei Ihnen melden.'}
                                 </p>
                                 <button
                                     onClick={() => setFormState('idle')}

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { rateLimit } from '@/lib/rate-limit';
 import { sendWhatsAppNotification } from '@/lib/whatsapp';
+import { shouldMockExternalServices, PREVIEW_DEMO_MESSAGES } from '@/lib/preview-mode';
 
 export async function POST(req: Request) {
   try {
@@ -37,6 +38,16 @@ export async function POST(req: Request) {
     const safeFrom = escapeHtml(from);
     const safeTo = escapeHtml(to);
     const safeMsg = escapeHtml(message);
+
+    if (shouldMockExternalServices()) {
+      console.log(`[PREVIEW/MOCK Send-Lead] Simulated lead for ${safeName}`);
+      return NextResponse.json({
+        success: true,
+        preview: true,
+        id: 'preview-demo-lead',
+        message: PREVIEW_DEMO_MESSAGES.quoteSimulated,
+      });
+    }
 
     const RESEND_API_KEY = process.env.RESEND_API_KEY;
     const GOOGLE_MAPS_API_KEY = process.env.GOOGLE_MAPS_API_KEY;
