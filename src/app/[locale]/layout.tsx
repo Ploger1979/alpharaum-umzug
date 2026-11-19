@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 
 import { getTranslations } from 'next-intl/server';
 import { BRAND } from '@/lib/brand';
-import { getRuntimeSiteUrl, isPreviewModeServer, isPreviewModeUI } from '@/lib/preview-mode';
+import { getRuntimeSiteUrl, isPreviewModeServer } from '@/lib/preview-mode';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -176,7 +176,6 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   const siteUrl = getRuntimeSiteUrl();
-  const showPreviewBanner = isPreviewModeServer() || isPreviewModeUI();
 
   return (
     <html lang="de" dir="ltr" suppressHydrationWarning>
@@ -237,14 +236,6 @@ export default async function RootLayout({
             disableTransitionOnChange
           >
             <div className="flex flex-col min-h-screen">
-              {showPreviewBanner && (
-                <div
-                  role="status"
-                  className="print:hidden bg-[#0F3D32] text-[#F5D77F] border-b border-[#D4AF37]/40 px-4 py-1.5 text-center text-xs font-semibold tracking-wide"
-                >
-                  Vorschau-Modus (Testumgebung) – E-Mail-, WhatsApp- &amp; KI-Anfragen werden nur simuliert.
-                </div>
-              )}
               <Header />
               <main className="flex-grow">
                 {children}
