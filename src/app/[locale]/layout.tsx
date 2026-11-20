@@ -54,7 +54,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
           },
         }
       : {}),
-    title: isPreview ? `[Vorschau] ${t('title')}` : t('title'),
+    title: {
+      default: t('title'),
+      template: `%s | ${BRAND.name} Umzug`,
+    },
     description: t('description'),
     keywords: t('keywords'),
     openGraph: {
@@ -65,12 +68,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       images: [
         {
           url: ogImageUrl,
+          secureUrl: ogImageUrl,
           width: 1200,
           height: 630,
+          type: 'image/jpeg',
           alt: `${BRAND.name} Umzug – ${BRAND.tagline}`,
         },
       ],
-      locale: locale,
+      locale: 'de_DE',
       type: 'website',
     },
     twitter: {
@@ -185,27 +190,98 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": ["MovingCompany", "LocalBusiness"],
-              "name": `${BRAND.name} Umzug`,
-              "alternateName": BRAND.name,
-              "slogan": BRAND.tagline,
-              "image": [`${siteUrl}${BRAND.logos.fullLight}`],
-              "url": siteUrl,
-              "telephone": "+491782722300",
-              "email": BRAND.email,
-              "priceRange": "€€",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": BRAND.address.street,
-                "addressLocality": BRAND.address.city,
-                "postalCode": BRAND.address.postalCode,
-                "addressCountry": BRAND.address.country
-              },
-              "areaServed": [
-                { "@type": "City", "name": "Mainz" },
-                { "@type": "City", "name": "Wiesbaden" },
-                { "@type": "City", "name": "Frankfurt am Main" },
-                { "@type": "Country", "name": "Deutschland" }
+              "@graph": [
+                {
+                  "@type": ["MovingCompany", "LocalBusiness"],
+                  "@id": `${siteUrl}/#organization`,
+                  "name": `${BRAND.name} Umzug`,
+                  "alternateName": [BRAND.name, "alpharaum-umzug.de"],
+                  "slogan": BRAND.tagline,
+                  "description": "Privat- & Firmenumzüge, fachgerechte Möbelmontage sowie besenreine Entrümpelungen und Haushaltsauflösungen in Mainz, Wiesbaden, Frankfurt & bundesweit zum garantierten Festpreis.",
+                  "image": [`${siteUrl}${BRAND.logos.og}`, `${siteUrl}${BRAND.logos.fullLight}`],
+                  "logo": `${siteUrl}${BRAND.logos.icon}`,
+                  "url": siteUrl,
+                  "telephone": "+491782722300",
+                  "email": BRAND.email,
+                  "priceRange": "€€",
+                  "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": BRAND.address.street,
+                    "addressLocality": BRAND.address.city,
+                    "postalCode": BRAND.address.postalCode,
+                    "addressCountry": BRAND.address.country
+                  },
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 50.0076,
+                    "longitude": 8.2831
+                  },
+                  "sameAs": [
+                    BRAND.social.facebook,
+                    BRAND.social.instagram,
+                    BRAND.social.tiktok
+                  ],
+                  "areaServed": [
+                    { "@type": "City", "name": "Mainz" },
+                    { "@type": "City", "name": "Wiesbaden" },
+                    { "@type": "City", "name": "Frankfurt am Main" },
+                    { "@type": "AdministrativeArea", "name": "Rhein-Main-Gebiet" },
+                    { "@type": "Country", "name": "Deutschland" }
+                  ],
+                  "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                    "opens": "08:00",
+                    "closes": "20:00"
+                  },
+                  "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": "Umzugs- & Entrümpelungsleistungen",
+                    "itemListElement": [
+                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Privatumzug zum Festpreis" } },
+                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Firmen- & Büroumzug" } },
+                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Entrümpelung & Haushaltsauflösung" } },
+                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Möbelmontage & Packservice" } }
+                    ]
+                  }
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${siteUrl}/#website`,
+                  "url": siteUrl,
+                  "name": `${BRAND.name} Umzug`,
+                  "inLanguage": "de-DE",
+                  "publisher": { "@id": `${siteUrl}/#organization` }
+                },
+                {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Bietet Alpharaum Umzug eine Festpreis-Garantie?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Ja, wir erstellen transparente, unverbindliche Festpreis-Angebote ohne versteckte Kosten – für Mainz, Wiesbaden, Frankfurt und bundesweite Umzüge."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Übernimmt Alpharaum auch Möbelmontage und Umzugskartons?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Selbstverständlich. Unser geschultes Team übernimmt fachgerechte De- und Montage sowie auf Wunsch Packservice und Umzugskartons."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Ist mein Umzugsgut während des Transports versichert?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Ja, Alpharaum Umzug arbeitet voll versichert und lizenziert für maximalen Schutz Ihrer Möbel und Wertsachen."
+                      }
+                    }
+                  ]
+                }
               ]
             })
           }}

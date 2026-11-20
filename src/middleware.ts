@@ -14,7 +14,7 @@ const intlMiddleware = createMiddleware({
 
 function applyPreviewHeaders(res: NextResponse): NextResponse {
     if (isPreviewModeServer()) {
-        res.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+        res.headers.set('X-Robots-Tag', 'noindex, nofollow');
     }
     return res;
 }

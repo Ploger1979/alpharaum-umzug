@@ -8,13 +8,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const locales = ['de']
     const routes = [
         '',
+        '/ueber-uns',
         '/services',
+        '/angebot',
         '/kontakt',
         '/impressum',
         '/datenschutz',
         '/agb',
         '/widerruf',
-        '/angebot',
     ]
 
     const sitemapList: MetadataRoute.Sitemap = []

@@ -41,7 +41,7 @@ export const BRAND = {
         emblemLight: '/brand/alpharaum-emblem-light.png',
         emblemDark: '/brand/alpharaum-emblem-dark.png',
         icon: '/brand/alpharaum-icon.png',
-        og: '/brand/alpharaum-og.png',
+        og: '/brand/alpharaum-og.jpg',
         circleLight: '/brand/alpharaum-badge-circle.png',
         circleDark: '/brand/alpharaum-badge-circle-dark.png',
         circleSvg: '/brand/alpharaum-badge-circle.svg',
