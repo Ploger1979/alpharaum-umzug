@@ -14,11 +14,11 @@ export default function Hero() {
             <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#D7A33D]/10 dark:bg-[#D7A33D]/5 rounded-full blur-3xl pointer-events-none -z-10" />
             <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#0F3D32]/5 dark:bg-[#E5B842]/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
-            <div className="container mx-auto px-4 sm:px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
+            <div className="container max-w-[1440px] mx-auto px-4 sm:px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
 
                     {/* LEFT COLUMN: Premium High-Contrast Typography & CTAs (No image overlap) */}
-                    <div className="lg:col-span-6 xl:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-left">
+                    <div className="lg:col-span-6 xl:col-span-6 space-y-6 sm:space-y-7 text-center lg:text-left">
 
                         {/* Top Slogan with side accent lines */}
                         <div className="flex items-center justify-center lg:justify-start gap-3 md:gap-4 pt-1">
@@ -118,33 +118,30 @@ export default function Hero() {
 
                     </div>
 
-                    {/* RIGHT COLUMN: Continuous Elegant Bouncing Motion Frame (No Zoom, No Overlays, 100% Clean) */}
-                    <div className="lg:col-span-6 xl:col-span-5">
+                    {/* RIGHT COLUMN: Enlarged Full-Frame Fleet Photo (Zero Zoom, Zero Cropping, 100% Clean) */}
+                    <div className="lg:col-span-6 xl:col-span-6">
                         <motion.div
                             animate={{
-                                y: [0, -18, 0, -8, 0]
+                                y: [0, -14, 0, -6, 0]
                             }}
                             transition={{
-                                duration: 4.2,
+                                duration: 4.5,
                                 repeat: Infinity,
                                 repeatType: "loop",
                                 ease: [0.25, 0.1, 0.25, 1.0]
                             }}
                             className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-border bg-card transition-colors duration-300"
                         >
-
-                            {/* Full Uncropped High-Resolution Fleet Image with Cache Buster (Zero Zoom, Pure Clean Display) */}
-                            <div className="relative w-full aspect-[16/9] sm:aspect-[16/9.2] bg-muted">
-                                <Image
-                                    src="/brand/alpharaum-fleet-v2.jpg"
-                                    alt={`${BRAND.name} Eigener Mercedes-Benz Fuhrpark`}
-                                    fill
-                                    className="object-contain sm:object-cover object-center"
-                                    priority
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                />
-                            </div>
-
+                            {/* Exact 1376x768 natural aspect ratio: 100% of both trucks visible with zero zoom or crop */}
+                            <Image
+                                src="/brand/alpharaum-fleet-hero-v3.jpg"
+                                alt={`${BRAND.name} Umzug – Eigener Fuhrpark für Umzüge, Möbelmontage & Entrümpelungen`}
+                                width={1376}
+                                height={768}
+                                className="w-full h-auto block"
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 52vw"
+                            />
                         </motion.div>
                     </div>
 
