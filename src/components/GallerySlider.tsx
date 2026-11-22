@@ -16,7 +16,6 @@ const images = [
     '/Bilder-Unsere-Leistungen/5413718067029679943.jpg',
     '/Bilder-Unsere-Leistungen/5413718067029679944.jpg',
     '/Bilder-Unsere-Leistungen/55f8bf17-8830-4ed8-911f-f6b70da1b629.jpg',
-    '/Bilder-Unsere-Leistungen/movers-armchair-v2.png',
     '/Bilder-Unsere-Leistungen/d68a6842-bb99-4080-b22c-74fafa83405c.jpg',
     '/Bilder-Unsere-Leistungen/eabe8b36-bc18-4ff8-928b-fd61ff9ee78e.jpg',
     '/Bilder-Unsere-Leistungen/f02f12eb-505d-452a-b649-949ffd6cdc1d.jpg',
