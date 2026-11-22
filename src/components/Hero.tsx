@@ -134,12 +134,13 @@ export default function Hero() {
                         >
                             {/* Exact 1376x768 natural aspect ratio: 100% of both trucks visible with zero zoom or crop */}
                             <Image
-                                src="/brand/alpharaum-fleet-hero-v3.jpg"
+                                src="/brand/alpharaum-fleet-hero-v4.jpg"
                                 alt={`${BRAND.name} Umzug – Eigener Fuhrpark für Umzüge, Möbelmontage & Entrümpelungen`}
                                 width={1376}
                                 height={768}
                                 className="w-full h-auto block"
                                 priority
+                                unoptimized
                                 sizes="(max-width: 1024px) 100vw, 52vw"
                             />
                         </motion.div>
