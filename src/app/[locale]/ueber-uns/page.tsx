@@ -15,7 +15,7 @@ export default function UeberUnsPage() {
             {/* 1. Hero Section */}
             <section className="relative pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
                 <div className="absolute inset-0 z-0">
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary-50/70 to-background dark:from-[#0B1522] dark:to-[#0B1522] opacity-90"></div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary-50/70 to-background dark:from-[#0B1411] dark:to-[#0B1411] opacity-90"></div>
                     {/* Decorative blurred circles for modern look */}
                     <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200/30 dark:bg-primary-900/20 rounded-full blur-3xl"></div>
                     <div className="absolute bottom-10 right-10 w-96 h-96 bg-gold/15 dark:bg-gold/10 rounded-full blur-3xl"></div>
@@ -126,18 +126,18 @@ export default function UeberUnsPage() {
             </section>
 
             {/* 5. Warum Kunden uns wählen */}
-            <section className="py-20 bg-[#0B2742] text-white relative overflow-hidden">
+            <section className="py-20 bg-gradient-to-br from-[#0F3D32] via-[#0D332A] to-[#08221B] dark:from-[#101E19] dark:via-[#0E1B16] dark:to-[#0B1411] text-[#F5F8F6] border-y border-[#D4AF37]/25 dark:border-[#233B31] relative overflow-hidden">
                 {/* Decorative background elements */}
-                <div className="absolute inset-0 opacity-10">
-                    <svg className="absolute left-0 top-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <div className="absolute inset-0 opacity-10 pointer-events-none">
+                    <svg className="absolute left-0 top-0 h-full w-full text-[#E5B842]" viewBox="0 0 100 100" preserveAspectRatio="none">
                         <polygon fill="currentColor" points="0,100 100,0 100,100" />
                     </svg>
                 </div>
                 
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Warum Kunden uns wählen</h2>
-                        <div className="w-20 h-1 bg-[#D7A33D] mx-auto rounded-full"></div>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[#F5F8F6]">Warum Kunden uns wählen</h2>
+                        <div className="w-20 h-1 bg-[#E5B842] mx-auto rounded-full"></div>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -149,9 +149,9 @@ export default function UeberUnsPage() {
                             'Persönliche Betreuung durch den Inhaber',
                             'Hohe Sicherheitsstandards und Ladungssicherung'
                         ].map((benefit, idx) => (
-                            <div key={idx} className="flex items-center gap-4 bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
-                                <CheckCircle2 className="w-6 h-6 text-[#D7A33D] flex-shrink-0" />
-                                <p className="font-medium">{benefit}</p>
+                            <div key={idx} className="flex items-center gap-4 bg-white/10 dark:bg-[#13221C]/90 backdrop-blur-sm p-6 rounded-xl border border-[#D4AF37]/25 dark:border-[#233B31] hover:bg-white/15 dark:hover:bg-[#1A2E26] hover:border-[#E5B842]/60 transition-all duration-300">
+                                <CheckCircle2 className="w-6 h-6 text-[#E5B842] flex-shrink-0" />
+                                <p className="font-medium text-[#F5F8F6]">{benefit}</p>
                             </div>
                         ))}
                     </div>

@@ -111,12 +111,12 @@ export default function SplitAddressAutocomplete({
                 />
                 
                 {isOpen && suggestions.length > 0 && (
-                    <ul className="absolute z-50 w-full bg-white dark:bg-[#1e293b] border border-gray-200 dark:border-gray-600 rounded-md shadow-2xl mt-1 max-h-60 overflow-y-auto">
+                    <ul className="absolute z-50 w-full bg-card dark:bg-[#13221C] border border-border dark:border-[#233B31] rounded-md shadow-2xl mt-1 max-h-60 overflow-y-auto">
                         {suggestions.map((s) => (
                             <li
                                 key={s.place_id}
                                 onClick={() => handleSelectSuggestion(s)}
-                                className="p-3 hover:bg-gray-100 dark:hover:bg-[#0f172a] cursor-pointer text-sm text-gray-800 dark:text-gray-200 flex items-start gap-2 border-b border-gray-100 dark:border-gray-700 last:border-0 transition-colors"
+                                className="p-3 hover:bg-muted dark:hover:bg-[#1A2E26] cursor-pointer text-sm text-foreground flex items-start gap-2 border-b border-border dark:border-[#233B31] last:border-0 transition-colors"
                             >
                                 <MapPin size={16} className="text-gold mt-0.5 flex-shrink-0" />
                                 <span>{s.description.replace(/, Deutschland$/, '').replace(/, Germany$/, '')}</span>
