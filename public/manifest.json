@@ -6,7 +6,7 @@
   "start_url": "/?utm_source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0B1522",
+  "background_color": "#0B1411",
   "theme_color": "#D7A33D",
   "orientation": "portrait",
   "categories": ["business", "services"],
