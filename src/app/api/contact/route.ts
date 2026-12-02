@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
 
         await transporter.sendMail({
             from: `"Alpharaum" <${process.env.SMTP_USER}>`,
-            to: process.env.CONTACT_EMAIL || 'info@alpharaum-umzug.de',
+            to: process.env.CONTACT_EMAIL || 'kontakt@alpharaum-umzug.de',
             subject: `📬 Neue Anfrage von ${safeFirstName} ${safeLastName}`,
             html: htmlContent,
             text: `Neue Kontaktanfrage\n\nName: ${safeFirstName} ${safeLastName}\nTelefon: ${safePhone || 'Nicht angegeben'}\n\nNachricht:\n${safeMessage}`,

@@ -1,81 +1,112 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
-import { BrandLogo } from './BrandLogo';
+import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { SocialLinks } from './SocialLinks';
 import { BRAND } from '@/lib/brand';
 
 export default function Footer() {
-    const t = useTranslations('Footer');
-    const tHeader = useTranslations('Header');
-
-    const getLocalizedPath = (path: string) => `/de${path}`;
-
     return (
-        <footer className="print:hidden bg-card/95 backdrop-blur-md border-t border-border pt-16 pb-28 md:pb-8 transition-all duration-300">
-            <div className="container mx-auto px-4 grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <footer className="print:hidden bg-[#062118] dark:bg-[#06110D] text-[#F5F8F6] border-t border-[#D4AF37]/20 pt-16 pb-28 sm:pb-12 transition-all duration-300">
+            <div className="container max-w-[1440px] mx-auto px-4 sm:px-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
+                    {/* Col 1: Brand & Social */}
+                    <div className="space-y-5">
+                        <Link href="/de" className="inline-block group" aria-label={BRAND.name}>
+                            <Image
+                                src={BRAND.logos.compactDark}
+                                alt={`${BRAND.name} – ${BRAND.tagline}`}
+                                width={185}
+                                height={56}
+                                className="h-12 sm:h-14 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
+                            />
+                        </Link>
+                        <p className="text-[#A1B8AD] text-sm leading-relaxed">
+                            Wir schaffen Raum für Neues – mit Festpreis, eigenem Team und Terminen, die eingehalten werden. Zuhause in Mainz-Kastel, im Einsatz im gesamten Rhein-Main-Gebiet und bundesweit.
+                        </p>
+                        <SocialLinks variant="footer" onDarkSurface />
+                    </div>
 
-                {/* Brand */}
-                <div>
-                    <Link href="/de" className="inline-block mb-5 group" aria-label={BRAND.name}>
-                        <BrandLogo
-                            variant="full"
-                            alt={`${BRAND.name} – ${BRAND.tagline}`}
-                            className="h-14 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
-                        />
-                    </Link>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                        {t('about')}
-                    </p>
-                    <SocialLinks variant="footer" />
+                    {/* Col 2: Leistungen */}
+                    <div>
+                        <h4 className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E5B842] mb-5">
+                            Leistungen
+                        </h4>
+                        <ul className="space-y-2.5 text-sm text-[#C7D7CF]">
+                            <li><Link href="/de/services#umzuege" className="hover:text-[#F5D77F] transition-colors">Privatumzug</Link></li>
+                            <li><Link href="/de/services#firmenumzug" className="hover:text-[#F5D77F] transition-colors">Firmenumzug</Link></li>
+                            <li><Link href="/de/services#entruempelung" className="hover:text-[#F5D77F] transition-colors">Entrümpelung</Link></li>
+                            <li><Link href="/de/services#haushaltsaufloesung" className="hover:text-[#F5D77F] transition-colors">Haushaltsauflösung</Link></li>
+                            <li><Link href="/de/services#moebeltransport" className="hover:text-[#F5D77F] transition-colors">Möbeltransport</Link></li>
+                            <li><Link href="/de/services#packservice" className="hover:text-[#F5D77F] transition-colors">Packservice</Link></li>
+                        </ul>
+                    </div>
+
+                    {/* Col 3: Unternehmen */}
+                    <div>
+                        <h4 className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E5B842] mb-5">
+                            Unternehmen
+                        </h4>
+                        <ul className="space-y-2.5 text-sm text-[#C7D7CF]">
+                            <li><Link href="/de/ueber-uns" className="hover:text-[#F5D77F] transition-colors">Über uns</Link></li>
+                            <li><Link href="/de#ablauf" className="hover:text-[#F5D77F] transition-colors">Ablauf</Link></li>
+                            <li><Link href="/de#bewertungen" className="hover:text-[#F5D77F] transition-colors">Bewertungen</Link></li>
+                            <li><Link href="/de#einsatzgebiet" className="hover:text-[#F5D77F] transition-colors">Einsatzgebiet</Link></li>
+                            <li><Link href="/de#faq" className="hover:text-[#F5D77F] transition-colors">Häufige Fragen</Link></li>
+                            <li><Link href="/de/angebot" className="hover:text-[#F5D77F] transition-colors">Angebot anfordern</Link></li>
+                        </ul>
+                    </div>
+
+                    {/* Col 4: Kontakt */}
+                    <div>
+                        <h4 className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E5B842] mb-5">
+                            Kontakt
+                        </h4>
+                        <ul className="space-y-3.5 text-sm text-[#C7D7CF]">
+                            <li className="flex items-start gap-2.5">
+                                <MapPin className="w-4 h-4 text-[#E5B842] shrink-0 mt-0.5" />
+                                <span>
+                                    {BRAND.address.street}
+                                    <br />
+                                    {BRAND.address.postalCode} {BRAND.address.city}
+                                </span>
+                            </li>
+                            <li className="flex items-center gap-2.5">
+                                <Phone className="w-4 h-4 text-[#E5B842] shrink-0" />
+                                <a href={BRAND.phoneHref} className="hover:text-[#F5D77F] transition-colors font-semibold text-white">
+                                    0178 2722300
+                                </a>
+                            </li>
+                            <li className="flex items-center gap-2.5">
+                                <Mail className="w-4 h-4 text-[#E5B842] shrink-0" />
+                                <a href={`mailto:${BRAND.email}`} className="hover:text-[#F5D77F] transition-colors break-all">
+                                    {BRAND.email}
+                                </a>
+                            </li>
+                            <li className="flex items-start gap-2.5">
+                                <Clock className="w-4 h-4 text-[#E5B842] shrink-0 mt-0.5" />
+                                <span>
+                                    Mo–Sa 08:00–20:00 Uhr
+                                    <br />
+                                    <span className="text-xs text-[#A1B8AD]">Notdienst nach Absprache</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
-                {/* Schnellzugriff (Quick Links) */}
-                <div>
-                    <h4 className="text-foreground font-bold text-lg mb-6">{t('quickLinks')}</h4>
-                    <ul className="space-y-3 text-sm text-muted-foreground">
-                        <li><Link href={getLocalizedPath('/')} className="hover:text-gold transition-colors">{tHeader('home')}</Link></li>
-                        <li><Link href={getLocalizedPath('/ueber-uns')} className="hover:text-gold transition-colors">{tHeader('about_us')}</Link></li>
-                        <li><Link href={getLocalizedPath('/services')} className="hover:text-gold transition-colors">{tHeader('services')}</Link></li>
-                        <li><Link href={getLocalizedPath('/kontakt')} className="hover:text-gold transition-colors">{tHeader('contact')}</Link></li>
-                    </ul>
+                {/* Bottom Legal & Copyright Bar */}
+                <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8FA79B]">
+                    <p>© 2025 – {new Date().getFullYear()} {BRAND.name} Umzug · Alle Rechte vorbehalten.</p>
+                    <div className="flex flex-wrap items-center justify-center gap-5">
+                        <Link href="/de/impressum" className="hover:text-[#F5D77F] transition-colors">Impressum</Link>
+                        <Link href="/de/datenschutz" className="hover:text-[#F5D77F] transition-colors">Datenschutz</Link>
+                        <Link href="/de/agb" className="hover:text-[#F5D77F] transition-colors">AGB</Link>
+                        <Link href="/de/widerruf" className="hover:text-[#F5D77F] transition-colors">Widerruf</Link>
+                    </div>
                 </div>
-
-                {/* Legal Links */}
-                <div>
-                    <h4 className="text-foreground font-bold text-lg mb-6">{t('legal')}</h4>
-                    <ul className="space-y-3 text-sm text-muted-foreground">
-                        <li><Link href={getLocalizedPath('/impressum')} className="hover:text-gold transition-colors">{t('imprint')}</Link></li>
-                        <li><Link href={getLocalizedPath('/datenschutz')} className="hover:text-gold transition-colors">{t('privacy')}</Link></li>
-                        <li><Link href={getLocalizedPath('/agb')} className="hover:text-gold transition-colors">{t('terms')}</Link></li>
-                        <li><Link href={getLocalizedPath('/widerruf')} className="hover:text-gold transition-colors">{t('revocation')}</Link></li>
-                    </ul>
-                </div>
-
-                {/* Contact */}
-                <div>
-                    <h4 className="text-foreground font-bold text-lg mb-6">{t('contact')}</h4>
-                    <ul className="space-y-3 text-sm">
-                        <li className="flex gap-2 text-muted-foreground">
-                            <span className="text-foreground font-medium">{t('address')}:</span>
-                            <span>{BRAND.address.street}<br />{BRAND.address.postalCode} {BRAND.address.city}</span>
-                        </li>
-                        <li className="flex gap-2 text-muted-foreground">
-                            <span className="text-foreground font-medium">{t('phone')}:</span>
-                            <a href={BRAND.phoneHref} className="hover:text-gold transition-colors">{BRAND.phoneDisplay}</a>
-                        </li>
-                        <li className="flex gap-2 text-muted-foreground">
-                            <span className="text-foreground font-medium">{t('email')}:</span>
-                            <a href={`mailto:${BRAND.email}`} className="hover:text-gold transition-colors">{BRAND.email}</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div className="container mx-auto px-4 pt-8 border-t border-border text-center text-sm text-muted-foreground pb-8">
-                <p>&copy; 2025 - {new Date().getFullYear()} {BRAND.name}. {t('rights')}</p>
             </div>
         </footer>
     );

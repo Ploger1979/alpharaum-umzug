@@ -1,13 +1,17 @@
 import Hero from '@/components/Hero';
 import ServiceCards from '@/components/ServiceCards';
-import FeaturesAndFAQ from '@/components/FeaturesAndFAQ';
+import HomeStandardAndWhy from '@/components/HomeStandardAndWhy';
+import HomeProcessReviewsMapFAQ from '@/components/HomeProcessReviewsMapFAQ';
+import HomeQuickQuoteSection from '@/components/HomeQuickQuoteSection';
 
 export default function Home() {
   return (
     <>
       <Hero />
       <ServiceCards />
-      <FeaturesAndFAQ />
+      <HomeStandardAndWhy />
+      <HomeProcessReviewsMapFAQ />
+      <HomeQuickQuoteSection />
     </>
   );
 }

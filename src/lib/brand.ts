@@ -18,7 +18,7 @@ export const BRAND = {
     /**
      * Domain and email kept on existing infrastructure until new Alpharaum domain/mailboxes are provisioned.
      */
-    email: 'info@alpharaum-umzug.de',
+    email: 'kontakt@alpharaum-umzug.de',
     websiteDomain: 'alpharaum-umzug.de',
     websiteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://alpharaum-umzug.de',
     taxId: '040 805 34168',

@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
                 <div class="footer">
                     Alpharaum | Mustapha Benlaaouni<br>
                     Zehnthofstraße 55, 55252 Mainz-Kastel<br>
-                    Tel: +49 178 2722300 | E-Mail: info@alpharaum-umzug.de
+                    Tel: +49 178 2722300 | E-Mail: kontakt@alpharaum-umzug.de
                 </div>
             </div>
         </body>
@@ -108,11 +108,11 @@ export async function POST(req: NextRequest) {
         `;
 
         await transporter.sendMail({
-            from: `"Alpharaum" <${process.env.SMTP_USER || 'info@alpharaum-umzug.de'}>`,
+            from: `"Alpharaum" <${process.env.SMTP_USER || 'kontakt@alpharaum-umzug.de'}>`,
             to: email,
             subject: `Ihr Umzugsangebot von Alpharaum (Nr. ${offer.offerNr})`,
             html: htmlContent,
-            replyTo: process.env.SMTP_USER || 'info@alpharaum-umzug.de'
+            replyTo: process.env.SMTP_USER || 'kontakt@alpharaum-umzug.de'
         });
 
         return NextResponse.json({ success: true });

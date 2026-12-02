@@ -360,6 +360,7 @@
         "askPhone": "Vielen Dank, {name}! Und unter welcher Telefonnummer können wir Sie am besten erreichen?",
         "success": "Perfekt! Ich habe Ihre Daten an unser Team weitergeleitet. Sie können uns auch direkt per WhatsApp kontaktieren, um den Prozess zu beschleunigen.",
         "whatsappLead": "Hallo Alpharaum, ich habe Interesse an einem Umzug. Mein Name: {name}, Tel: {phone}. Bitte um Rückruf.",
+        "whatsappFallback": "Direkt über WhatsApp schreiben",
         "leadCapture": "Könnten Sie mir bitte Ihren Namen und Ihre Telefonnummer hinterlassen? Einer unserer Experten wird sich umgehend bei Ihnen melden."
     }
 }

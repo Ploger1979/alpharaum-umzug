@@ -6,6 +6,7 @@ import { BRAND } from '@/lib/brand';
 
 interface SocialLinksProps {
     variant?: 'header' | 'mobile-menu' | 'footer';
+    onDarkSurface?: boolean;
     className?: string;
 }
 
@@ -66,10 +67,10 @@ const SOCIAL_ITEMS = [
     },
 ] as const;
 
-export function SocialLinks({ variant = 'footer', className }: SocialLinksProps) {
+export function SocialLinks({ variant = 'footer', onDarkSurface = false, className }: SocialLinksProps) {
     const sizeClasses =
         variant === 'header'
-            ? 'w-9 h-9 rounded-full'
+            ? 'w-7 h-7 rounded-full'
             : 'w-11 h-11 rounded-xl'; // 44x44px touch target for mobile-menu & footer
 
     const gapClasses =
@@ -95,10 +96,14 @@ export function SocialLinks({ variant = 'footer', className }: SocialLinksProps)
                     title={item.name}
                     className={clsx(
                         'inline-flex items-center justify-center border transition-all duration-200',
-                        'bg-[#EFE6D5] text-[#8A6314] border-[#D4AF37]/45 shadow-xs',
-                        'dark:bg-[#1A2E26] dark:text-[#F5D77F] dark:border-[#233B31]',
-                        'hover:bg-[#0F3D32]/12 hover:text-[#0F3D32] hover:border-[#0F3D32]/35 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#0F3D32]/15',
-                        'dark:hover:bg-[#6EE7B7]/20 dark:hover:text-[#A7F3D0] dark:hover:border-[#6EE7B7]/55 dark:hover:shadow-[#34D399]/20',
+                        onDarkSurface
+                            ? 'bg-white/8 text-[#F5D77F] border-white/15 hover:bg-[#6EE7B7]/20 hover:text-[#A7F3D0] hover:border-[#6EE7B7]/55 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#34D399]/20'
+                            : [
+                                'bg-[#EFE6D5] text-[#8A6314] border-[#D4AF37]/45 shadow-xs',
+                                'dark:bg-[#1A2E26] dark:text-[#F5D77F] dark:border-[#233B31]',
+                                'hover:bg-[#0F3D32]/12 hover:text-[#0F3D32] hover:border-[#0F3D32]/35 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#0F3D32]/15',
+                                'dark:hover:bg-[#6EE7B7]/20 dark:hover:text-[#A7F3D0] dark:hover:border-[#6EE7B7]/55 dark:hover:shadow-[#34D399]/20',
+                            ],
                         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] dark:focus-visible:ring-[#F5D77F] focus-visible:ring-offset-2 focus-visible:ring-offset-card',
                         'active:scale-95',
                         sizeClasses
