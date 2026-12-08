@@ -213,46 +213,46 @@ export default function HomeStandardAndWhy() {
                                         className="object-cover object-top"
                                         sizes="(max-width: 1024px) 100vw, 50vw"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#07261C]/75 via-transparent to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#07261C]/45 via-transparent to-transparent" />
                                 </div>
 
-                                {/* Dynamic Floating Appointment Card */}
-                                <div className="relative sm:absolute sm:bottom-4 sm:inset-x-4 bg-white dark:bg-[#13221C] text-foreground rounded-b-[2rem] sm:rounded-2xl p-4 sm:p-5 shadow-2xl border-t sm:border border-border dark:border-[#233B31]">
-                                    <div className="flex items-center justify-between mb-3">
-                                        <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
+                                {/* Dynamic Floating Appointment Card (Frosted Glass) */}
+                                <div className="relative sm:absolute sm:bottom-3.5 sm:inset-x-4 bg-white/75 backdrop-blur-md text-foreground rounded-b-[2rem] sm:rounded-2xl p-3.5 sm:p-4 shadow-2xl border-t sm:border border-white/65">
+                                    <div className="flex items-center justify-between mb-2">
+                                        <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0A241C]/75">
                                             <span className="w-2 h-2 rounded-full bg-[#10B981]" />
                                             Freie Besichtigungstermine
                                         </span>
-                                        <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#0F3D32]/10 dark:bg-emerald/20 text-[#0F3D32] dark:text-[#34D399]">
+                                        <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#0F3D32]/15 text-[#0F3D32]">
                                             KW {kw}
                                         </span>
                                     </div>
 
-                                    <div className="divide-y divide-border/70">
+                                    <div className="divide-y divide-[#0A241C]/10">
                                         {slots.map((slot) => (
                                             <Link
                                                 key={slot.label + slot.city}
                                                 href="/de/angebot"
-                                                className="py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm hover:bg-muted/60 dark:hover:bg-[#1A2E26] px-2 -mx-2 rounded-lg transition-colors"
+                                                className="py-2 flex items-center justify-between gap-2 text-xs sm:text-sm hover:bg-white/60 px-2 -mx-2 rounded-lg transition-colors"
                                             >
                                                 <div className="flex items-center gap-2.5 min-w-0">
-                                                    <Calendar className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                                                    <span className="font-extrabold text-foreground whitespace-nowrap">
+                                                    <Calendar className="w-3.5 h-3.5 text-[#0F3D32]/70 shrink-0" />
+                                                    <span className="font-extrabold text-[#0A241C] whitespace-nowrap">
                                                         {slot.label}
                                                     </span>
-                                                    <span className="text-muted-foreground truncate hidden xs:inline">
+                                                    <span className="text-[#0A241C]/75 truncate hidden xs:inline">
                                                         {slot.time}
                                                     </span>
                                                 </div>
                                                 <div className="flex items-center gap-2 shrink-0">
-                                                    <span className="text-xs text-muted-foreground font-medium">
+                                                    <span className="text-xs text-[#0A241C]/80 font-semibold">
                                                         {slot.city}
                                                     </span>
                                                     <span
                                                         className={
                                                             slot.urgent
-                                                                ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-gold/20 text-[#92400E] dark:text-[#F5D77F]'
-                                                                : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-muted dark:bg-[#1A2E26] text-foreground/80'
+                                                                ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7]/95 text-[#92400E]'
+                                                                : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-[#0A241C]/85'
                                                         }
                                                     >
                                                         {slot.status}
