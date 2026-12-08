@@ -22,6 +22,18 @@ export default function InvoiceGenerator() {
     const [invoiceDate, setInvoiceDate] = useState(new Date().toISOString().split('T')[0]);
     const [invoiceNr, setInvoiceNr] = useState('RE-' + new Date().getFullYear() + '-001');
 
+    const getDueDateFormatted = (dateStr: string): string => {
+        const parsed = new Date(`${dateStr}T00:00:00`);
+        if (Number.isNaN(parsed.getTime())) return '';
+        parsed.setDate(parsed.getDate() + 7);
+        return parsed.toLocaleDateString('de-DE', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+        });
+    };
+    const dueDateFormatted = getDueDateFormatted(invoiceDate);
+
     const searchParams = useSearchParams();
     const requestId = searchParams.get('request_id');
 
@@ -750,7 +762,7 @@ export default function InvoiceGenerator() {
                             {/* BOTTOM SECTION */}
                             <div className="avoid-break-inside mt-6 print:mt-2">
                                 {/* Totals */}
-                                <div className="flex justify-end mb-8 print:mb-2">
+                                <div className="flex justify-end mb-5 print:mb-2">
                                     <div className="bg-transparent p-4 print:p-2 rounded-lg border border-gray-200" style={{ minWidth: '260px', width: '45%' }}>
                                         <div className="flex justify-between text-sm text-gray-600 mb-2">
                                             <span>{t('subtotal')}</span>
@@ -774,8 +786,32 @@ export default function InvoiceGenerator() {
                                     </div>
                                 </div>
 
+                                {/* Zahlungshinweis (DIN 5008 / § 286 BGB) */}
+                                <div className="mb-5 print:mb-2 border-l-[3px] border-[#0F3D32] bg-[#FAF8F5] px-4 py-2.5 print:py-1.5 rounded-r-md text-xs print:text-[11px] leading-relaxed text-[#334155]">
+                                    <strong className="text-[#0A241C] font-bold">Zahlungshinweis:</strong>{' '}
+                                    Bitte überweisen Sie den Gesamtbetrag von{' '}
+                                    <strong className="text-[#0A241C] font-bold whitespace-nowrap">
+                                        {calcTotal().toFixed(2).replace('.', ',')} €
+                                    </strong>{' '}
+                                    innerhalb von 7 Tagen
+                                    {dueDateFormatted ? (
+                                        <>
+                                            {' '}(bis zum{' '}
+                                            <strong className="text-[#0A241C] font-bold whitespace-nowrap">
+                                                {dueDateFormatted}
+                                            </strong>
+                                            )
+                                        </>
+                                    ) : null}{' '}
+                                    ohne Abzug unter Angabe der Rechnungsnummer{' '}
+                                    <strong className="text-[#0A241C] font-bold whitespace-nowrap">
+                                        {invoiceNr}
+                                    </strong>{' '}
+                                    auf untenstehendes Konto.
+                                </div>
+
                                 {/* Footer Info */}
-                                <div className="mt-6 pt-6 print:mt-1 print:pt-2 border-t border-gray-200">
+                                <div className="mt-4 pt-5 print:mt-1 print:pt-2 border-t border-gray-200">
                                     <div className="flex justify-between items-center bg-transparent p-4 print:p-2 print:py-1.5 rounded-lg border border-gray-200 text-xs print:text-[12px] text-gray-500">
                                         <div>
                                             <h4 className="font-extrabold text-[#0B2742] uppercase mb-2 text-sm">Bankverbindung</h4>

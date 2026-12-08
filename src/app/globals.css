@@ -2,11 +2,11 @@
 @variant dark (&:where(.dark, .dark *));
 
 /*
- * Alpharaum Theme Palette:
- * Light: Background #FAF8F5 (Soft Warm Linen / Light Cream) | Card #FFFFFF | Text #0A241C | Gold #D4AF37
- * Dark:  Background #0B1411 (Deep Obsidian Slate Emerald) | Card #13221C | Text #F5F8F6 | Gold #E5B842
+ * Alpharaum Theme Palette (Locked Light Mode):
+ * Background #FAF8F5 (Soft Warm Linen / Light Cream) | Card #FFFFFF | Text #0A241C | Gold #D4AF37 | Emerald #0F3D32
  */
 :root {
+  color-scheme: light;
   --background: #FAF8F5;
   --card: #FFFFFF;
   --card-foreground: #0A241C;
@@ -22,24 +22,6 @@
   --emerald: #0F3D32;
   --emerald-hover: #165345;
   --emerald-foreground: #FFFFFF;
-}
-
-.dark {
-  --background: #0B1411;
-  --card: #13221C;
-  --card-foreground: #F5F8F6;
-  --foreground: #F5F8F6;
-  --muted: #1A2E26;
-  --muted-foreground: #A1B8AD;
-  --border: #233B31;
-  --input: #233B31;
-  --navy-surface: #0F1A16;
-  --gold: #E5B842;
-  --gold-hover: #F5D77F;
-  --gold-foreground: #08110D;
-  --emerald: #34D399;
-  --emerald-hover: #5EEAD4;
-  --emerald-foreground: #08110D;
 }
 
 @theme inline {

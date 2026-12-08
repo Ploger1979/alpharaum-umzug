@@ -1,13 +1,13 @@
 {
   "name": "Alpharaum",
   "short_name": "Alpharaum",
-  "description": "Wir schaffen Raum für Neues — Umzüge, Entrümpelungen & Haushaltsauflösungen",
-  "id": "/?v=4",
+  "description": "Wir schaffen Raum für Neues — Umzüge, Möbelmontage & Entrümpelungen",
+  "id": "/?v=5",
   "start_url": "/?utm_source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0B1411",
-  "theme_color": "#D7A33D",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
   "orientation": "portrait",
   "categories": ["business", "services"],
   "icons": [

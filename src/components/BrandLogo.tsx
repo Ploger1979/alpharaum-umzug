@@ -11,46 +11,25 @@ interface BrandLogoProps {
 }
 
 /**
- * Renders the theme-aware Alpharaum logo using CSS `.dark` rules so there is
- * zero flash or hydration mismatch on initial page load.
+ * Renders the crisp light-mode Alpharaum brand logo.
  */
 export function BrandLogo({
     variant = 'compact',
-    forceLight = false,
     className,
     alt = `${BRAND.name} Logo`,
 }: BrandLogoProps) {
-    const srcMap: Record<BrandLogoVariant, { light: string; dark: string }> = {
-        compact: { light: BRAND.logos.compactLight, dark: BRAND.logos.compactDark },
-        full: { light: BRAND.logos.fullLight, dark: BRAND.logos.fullDark },
-        emblem: { light: BRAND.logos.emblemLight, dark: BRAND.logos.emblemDark },
+    const srcMap: Record<BrandLogoVariant, string> = {
+        compact: BRAND.logos.compactLight,
+        full: BRAND.logos.fullLight,
+        emblem: BRAND.logos.emblemLight,
     };
 
-    const { light, dark } = srcMap[variant];
-
-    if (forceLight) {
-        return (
-            <img
-                src={light}
-                alt={alt}
-                className={clsx('object-contain select-none', className)}
-            />
-        );
-    }
-
     return (
-        <>
-            <img
-                src={light}
-                alt={alt}
-                className={clsx('object-contain select-none dark:hidden', className)}
-            />
-            <img
-                src={dark}
-                alt={alt}
-                className={clsx('object-contain select-none hidden dark:block', className)}
-            />
-        </>
+        <img
+            src={srcMap[variant]}
+            alt={alt}
+            className={clsx('object-contain select-none', className)}
+        />
     );
 }
 

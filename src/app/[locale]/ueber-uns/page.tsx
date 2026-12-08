@@ -6,49 +6,70 @@ import { BRAND } from '@/lib/brand';
 
 export const metadata: Metadata = {
     title: `Über uns | ${BRAND.name}`,
-    description: `Lernen Sie ${BRAND.name} und den Gründer kennen. Persönlicher Service, professionelle Umzüge und zuverlässige Unterstützung für private und gewerbliche Kunden.`,
+    description: `Lernen Sie das Team von ${BRAND.name} aus Mainz-Kastel kennen – Privat- & Firmenumzüge, Möbelmontage, Packservice und besenreine Entrümpelungen zum schriftlichen Festpreis.`,
 };
 
 export default function UeberUnsPage() {
     return (
         <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
             {/* 1. Hero Section */}
-            <section className="relative pt-24 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+            <section className="relative pt-20 pb-10 lg:pt-24 lg:pb-12 overflow-hidden">
                 <div className="absolute inset-0 z-0">
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary-50/70 to-background dark:from-[#0B1411] dark:to-[#0B1411] opacity-90"></div>
-                    {/* Decorative blurred circles for modern look */}
-                    <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200/30 dark:bg-primary-900/20 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-10 right-10 w-96 h-96 bg-gold/15 dark:bg-gold/10 rounded-full blur-3xl"></div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary-50/70 to-background opacity-90"></div>
+                    <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200/30 rounded-full blur-3xl"></div>
+                    <div className="absolute bottom-10 right-10 w-96 h-96 bg-gold/15 rounded-full blur-3xl"></div>
                 </div>
 
-                <div className="container mx-auto px-4 relative z-10 text-center">
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 animate-fade-in-up text-foreground">
+                <div className="container max-w-[1280px] mx-auto px-4 relative z-10 text-center">
+                    <span className="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-emerald mb-3">
+                        Mainz-Kastel · Rhein-Main &amp; bundesweit
+                    </span>
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 text-foreground">
                         Über <span className="text-gold">{BRAND.name}</span>
                     </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in-up animation-delay-100">
-                        Professionelle Umzüge, Transporte und Entrümpelungen mit persönlichem Service und höchster Sorgfalt.
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                        Professionelle Umzüge, Möbelmontage, Packservice und besenreine Entrümpelungen – mit eigenem Team, persönlicher Betreuung und höchster Sorgfalt.
                     </p>
                 </div>
             </section>
 
-            {/* 2. Wer wir sind */}
-            <section className="py-20 bg-card border-y border-border">
-                <div className="container mx-auto px-4">
+            {/* 2. Team Showcase Photo + Wer wir sind */}
+            <section className="py-12 lg:py-20 bg-card border-y border-border">
+                <div className="container max-w-[1200px] mx-auto px-4">
+                    {/* Wide Authentic Team Photo */}
+                    <div className="mb-12 lg:mb-16">
+                        <div className="relative rounded-[2rem] overflow-hidden shadow-xl border border-border bg-muted">
+                            <Image
+                                src="/brand/team-alpharaum-about.jpg"
+                                alt="Das Alpharaum Umzug Team vor unserem Umzugs-LKW in Mainz-Kastel"
+                                width={1376}
+                                height={768}
+                                className="w-full h-auto block"
+                                priority
+                                unoptimized
+                                sizes="(max-width: 1200px) 100vw, 1200px"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Improved Wer wir sind Copy */}
                     <div className="max-w-4xl mx-auto text-center">
-                        <h2 className="text-3xl font-bold mb-6 text-foreground">Wer wir sind</h2>
+                        <h2 className="text-3xl md:text-4xl font-extrabold mb-5 text-foreground tracking-tight">
+                            Wer wir sind
+                        </h2>
                         <div className="w-20 h-1 bg-gold mx-auto mb-8 rounded-full"></div>
-                        <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
-                            <p>
-                                Für uns bedeutet ein Umzug weit mehr als nur den Transport von Möbeln.
+                        <div className="space-y-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
+                            <p className="text-foreground font-semibold text-lg sm:text-xl">
+                                Für uns ist ein Umzug weit mehr als nur der Transport von Möbeln – er ist der Start in einen neuen Lebensabschnitt.
                             </p>
                             <p>
-                                Ein erfolgreicher Umzug basiert auf Vertrauen, sorgfältiger Planung und einer zuverlässigen Durchführung. Genau dafür steht <strong className="text-foreground">{BRAND.name}</strong>.
+                                Hinter <strong className="text-foreground">{BRAND.name}</strong> steht ein eingespieltes, festes Team aus Mainz-Kastel, das jeden Auftrag mit strukturierter Planung, offener Kommunikation und einem verbindlichen Festpreis umsetzt.
                             </p>
                             <p>
-                                Unser Ziel ist es, Privat- und Geschäftskunden einen professionellen, transparenten und stressfreien Umzugsservice anzubieten. Von der ersten Anfrage bis zur erfolgreichen Durchführung begleiten wir unsere Kunden persönlich und sorgen für einen reibungslosen Ablauf.
+                                Ob Privat- oder Firmenumzug, fachgerechte Möbelmontage, Packservice oder besenreine Entrümpelung: Von der ersten Anfrage über die kostenlose Besichtigung bis zur Schlüsselübergabe haben Sie bei uns einen festen persönlichen Ansprechpartner.
                             </p>
                             <p>
-                                Dabei legen wir besonderen Wert auf Zuverlässigkeit, klare Kommunikation, Termintreue und einen respektvollen Umgang mit dem Eigentum unserer Kunden.
+                                Zuverlässigkeit, absolute Termintreue und ein respektvoller, sorgfältiger Umgang mit Ihrem Eigentum sind dabei die Grundlage unserer täglichen Arbeit.
                             </p>
                         </div>
                     </div>
@@ -67,13 +88,13 @@ export default function UeberUnsPage() {
                         {[
                             { title: 'Zuverlässigkeit', icon: ShieldCheck, desc: 'Wir halten unsere Zusagen und Termine strikt ein.' },
                             { title: 'Sorgfalt', icon: HeartHandshake, desc: 'Ihr Eigentum behandeln wir mit höchster Vorsicht und Respekt.' },
-                            { title: 'Transparenz', icon: CheckCircle2, desc: 'Klare Kommunikation und faire, ehrliche Preisgestaltung.' },
-                            { title: 'Pünktlichkeit', icon: Clock, desc: 'Zeitgenaue Ausführung für Ihre Planungssicherheit.' },
-                            { title: 'Erfahrung', icon: TrendingUp, desc: 'Strukturierte Abläufe durch fundiertes logistisches Wissen.' },
-                            { title: 'Persönlicher Service', icon: Users, desc: 'Individuelle Betreuung von der Planung bis zum Ziel.' }
+                            { title: 'Transparenz', icon: CheckCircle2, desc: 'Klare Kommunikation und faire, verbindliche Festpreise.' },
+                            { title: 'Pünktlichkeit', icon: Clock, desc: 'Zeitgenaue Ausführung für Ihre volle Planungssicherheit.' },
+                            { title: 'Erfahrung', icon: TrendingUp, desc: 'Strukturierte Abläufe durch ein eingespieltes Umzugsteam.' },
+                            { title: 'Persönlicher Service', icon: Users, desc: 'Individuelle Betreuung von der ersten Anfrage bis zur Übergabe.' }
                         ].map((value, idx) => (
                             <div key={idx} className="bg-card p-8 rounded-2xl shadow-sm border border-border hover:shadow-md transition-shadow">
-                                <div className="w-14 h-14 bg-navy-surface rounded-xl flex items-center justify-center mb-6 text-foreground dark:text-gold">
+                                <div className="w-14 h-14 bg-navy-surface rounded-xl flex items-center justify-center mb-6 text-emerald">
                                     <value.icon className="w-7 h-7" />
                                 </div>
                                 <h3 className="text-xl font-bold mb-3 text-foreground">{value.title}</h3>
@@ -84,49 +105,8 @@ export default function UeberUnsPage() {
                 </div>
             </section>
 
-            {/* 4. Gründer & Inhaber */}
-            <section className="py-20 bg-card border-y border-border">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-5xl mx-auto bg-background rounded-3xl p-8 md:p-12 shadow-sm border border-border">
-                        <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
-                            <div className="relative w-56 md:w-72 aspect-[4/5] flex-shrink-0">
-                                <div className="absolute inset-0 bg-gold/20 rounded-2xl blur-xl opacity-60 transform translate-x-3 translate-y-3"></div>
-                                <div className="relative w-full h-full bg-card rounded-2xl shadow-xl z-10 border-4 border-card overflow-hidden">
-                                    <Image 
-                                        src="/founder.png" 
-                                        alt="Mustapha Benlaaouni" 
-                                        fill 
-                                        className="object-cover object-top hover:scale-105 transition-transform duration-500 bg-card"
-                                        sizes="(max-width: 768px) 224px, 288px"
-                                        priority
-                                    />
-                                </div>
-                            </div>
-                            <div className="flex-1 text-center md:text-left">
-                                <h2 className="text-3xl font-bold mb-2 text-foreground">Mustapha Benlaaouni</h2>
-                                <p className="text-gold font-semibold text-lg mb-6">Gründer und Inhaber</p>
-                                <div className="space-y-4 text-muted-foreground leading-relaxed">
-                                    <p>
-                                        Hinter <strong className="text-foreground">{BRAND.name}</strong> steht Mustapha Benlaaouni.
-                                    </p>
-                                    <p>
-                                        Durch seine langjährige praktische Erfahrung im Bereich Umzüge, Transporte und Kundenbetreuung kennt er die Anforderungen eines erfolgreichen Umzugs aus erster Hand.
-                                    </p>
-                                    <p>
-                                        Mit der Gründung von {BRAND.name} verfolgt er das Ziel, Kunden einen zuverlässigen, transparenten und professionellen Service anzubieten – mit persönlicher Betreuung vom ersten Kontakt bis zum erfolgreichen Abschluss.
-                                    </p>
-                                    <p>
-                                        Sein Anspruch ist es, jeden Auftrag sorgfältig zu planen, individuelle Lösungen zu finden und höchste Kundenzufriedenheit zu gewährleisten.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* 5. Warum Kunden uns wählen */}
-            <section className="py-20 bg-gradient-to-br from-[#0F3D32] via-[#0D332A] to-[#08221B] dark:from-[#101E19] dark:via-[#0E1B16] dark:to-[#0B1411] text-[#F5F8F6] border-y border-[#D4AF37]/25 dark:border-[#233B31] relative overflow-hidden">
+            {/* 4. Warum Kunden uns wählen */}
+            <section className="py-20 bg-gradient-to-br from-[#0F3D32] via-[#0D332A] to-[#08221B] text-[#F5F8F6] border-y border-[#D4AF37]/25 relative overflow-hidden">
                 {/* Decorative background elements */}
                 <div className="absolute inset-0 opacity-10 pointer-events-none">
                     <svg className="absolute left-0 top-0 h-full w-full text-[#E5B842]" viewBox="0 0 100 100" preserveAspectRatio="none">

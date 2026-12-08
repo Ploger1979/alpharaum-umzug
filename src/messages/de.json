@@ -178,7 +178,7 @@
         "list": [
             "Fachgerechter Möbeltransport & sichere Logistik",
             "Professionelle De- und Montage Ihrer Möbel (auch Küchen)",
-            "Komplette Wohnungsauflösung & Firmenauflösung",
+            "Keller-, Dachboden- & Objektentrümpelung (besenrein)",
             "Fachmännische Entsorgung von Altmöbeln & Sperrmüll",
             "Seniorenumzüge mit besonderer Sorgfalt",
             "Effiziente Büroumzüge & Objektumzüge",
@@ -211,7 +211,7 @@
     "Metadata": {
         "title": "Alpharaum Umzug | Umzüge & Entrümpelungen zum Festpreis",
         "description": "Wir schaffen Raum für Neues – Privat- & Firmenumzüge, Möbelmontage & besenreine Entrümpelungen in Mainz, Wiesbaden, Frankfurt & bundesweit. 100% Festpreis-Garantie & voll versichert.",
-        "keywords": "Alpharaum Umzug, alpharaum-umzug.de, Umzugsunternehmen Mainz, Umzugsunternehmen Wiesbaden, Umzugsfirma Frankfurt, Umzug Rhein-Main, Umzugsunternehmen Deutschland, Privatumzug, Firmenumzug, Entrümpelung Mainz Wiesbaden, Haushaltsauflösung, Möbelmontage, Möbeltransport, Festpreis Umzug"
+        "keywords": "Alpharaum Umzug, alpharaum-umzug.de, Umzugsunternehmen Mainz, Umzugsunternehmen Wiesbaden, Umzugsfirma Frankfurt, Umzug Rhein-Main, Umzugsunternehmen Deutschland, Privatumzug, Firmenumzug, Entrümpelung Mainz Wiesbaden, Möbelmontage, Möbeltransport, Packservice, Hausmeisterservice Mainz Wiesbaden, Festpreis Umzug"
     },
     "Invoice": {
         "title": "Rechnungsgenerator",
@@ -348,7 +348,7 @@
     },
     "Chatbot": {
         "title": "Alpharaum Service-Team",
-        "welcome": "Hallo! 👋 Ich bin Ihr Alpharaum Service-Assistent. Wie kann ich Ihnen heute bei Ihrem Umzug helfen?",
+        "welcome": "Hallo! Ich bin Ihr Alpharaum Service-Assistent. Möchten Sie flexibel auf Stundenbasis ab 69 Euro pro Stunde oder lieber ein kostenloses Festpreis-Angebot?",
         "placeholder": "Schreiben Sie eine Nachricht...",
         "send": "Senden",
         "agent": "Service-Team",

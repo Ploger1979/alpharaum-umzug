@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Truck, Package, Home } from 'lucide-react';
+import { Truck, Package, Wrench } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 
 export default function ServicesRibbon() {
@@ -57,16 +57,16 @@ export default function ServicesRibbon() {
                         <span className="h-8 w-[1.5px] bg-[#D7A33D]/40 dark:bg-[#233B31]" />
                     </div>
 
-                    {/* Service 3: Haushaltsauflösungen */}
+                    {/* Service 3: Möbelmontage */}
                     <Link
-                        href="/de/services#haushaltsaufloesung"
+                        href="/de/services#moebeltransport"
                         className="group flex items-center justify-center gap-3 p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-200"
                     >
                         <div className="w-10 h-10 rounded-xl bg-[#0F3D32]/10 dark:bg-gold/15 text-[#0F3D32] dark:text-gold flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                            <Home className="w-5 h-5" />
+                            <Wrench className="w-5 h-5" />
                         </div>
                         <span className="font-bold text-base md:text-lg text-[#0A241C] dark:text-[#F5F8F6] group-hover:text-gold transition-colors">
-                            Haushaltsauflösungen
+                            Möbelmontage
                         </span>
                     </Link>
                 </div>

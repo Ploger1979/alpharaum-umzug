@@ -7,6 +7,8 @@ import PricingAndDetails from '@/components/PricingAndDetails';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { Check, Phone, Mail, Globe } from 'lucide-react';
+import { BRAND } from '@/lib/brand';
 
 export default function ServicesPage() {
     const t = useTranslations('ServicesPage');
@@ -17,48 +19,90 @@ export default function ServicesPage() {
             <main className="py-12 md:py-20">
                 <div className="container mx-auto px-4">
                     
-                    {/* Alpharaum Services Banner */}
+                    {/* Alpharaum Services Split Banner (Rebranded Sprinter Photo + Crisp Brand Info) */}
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="relative w-full max-w-5xl mx-auto mb-12 overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-card"
+                        className="relative w-full max-w-5xl mx-auto mb-12 overflow-hidden rounded-[2.5rem] shadow-2xl border-4 border-card bg-white grid grid-cols-1 lg:grid-cols-12"
                     >
-                        <Image 
-                            src="/brand/services-banner-v2.jpg" 
-                            alt="Alpharaum Umzugsservices Banner"
-                            width={1200}
-                            height={600}
-                            className="w-full h-auto object-contain"
-                            priority
-                        />
+                        {/* Left: Real Rebranded Alpharaum Sprinter & Crew Photo */}
+                        <div className="lg:col-span-7 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[400px] bg-muted">
+                            <Image
+                                src="/brand/services-sprinter-alpharaum.jpg"
+                                alt="Alpharaum Umzug Transporter und Team im Einsatz"
+                                fill
+                                unoptimized
+                                priority
+                                className="object-cover object-center"
+                                sizes="(max-width: 1024px) 100vw, 60vw"
+                            />
+                        </div>
+
+                        {/* Right: Crisp Brand Headline, Bullets & Contact Details */}
+                        <div className="lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-center bg-[#FAF8F5]">
+                            <h2 className="text-2xl sm:text-3xl lg:text-[32px] font-black text-[#0A241C] leading-[1.12] tracking-tight uppercase mb-6">
+                                WENIGER CHAOS.
+                                <br />
+                                MEHR RAUM
+                                <br />
+                                FÜR NEUES.
+                            </h2>
+
+                            <ul className="space-y-3 mb-7">
+                                {[
+                                    'Strukturierte Umzüge',
+                                    'Besenreine Entrümpelung',
+                                    'Transport & Möbelmontage',
+                                ].map((item) => (
+                                    <li key={item} className="flex items-center gap-3 text-base sm:text-lg font-extrabold text-[#0A241C]">
+                                        <Check className="w-5 h-5 text-[#C8962E] shrink-0" strokeWidth={3} />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            <div className="space-y-2.5 pt-5 border-t border-border text-sm sm:text-base font-extrabold text-[#0A241C]">
+                                <a
+                                    href={BRAND.phoneHref}
+                                    className="flex items-center gap-3 hover:text-emerald transition-colors"
+                                >
+                                    <Phone className="w-4 h-4 text-[#0F3D32] shrink-0" />
+                                    <span>0178 2722300</span>
+                                </a>
+                                <a
+                                    href={`mailto:${BRAND.email}`}
+                                    className="flex items-center gap-3 hover:text-emerald transition-colors"
+                                >
+                                    <Mail className="w-4 h-4 text-[#0F3D32] shrink-0" />
+                                    <span>{BRAND.email}</span>
+                                </a>
+                                <div className="flex items-center gap-3">
+                                    <Globe className="w-4 h-4 text-[#0F3D32] shrink-0" />
+                                    <span>www.{BRAND.websiteDomain}</span>
+                                </div>
+                            </div>
+                        </div>
                     </motion.div>
 
                     {/* Integrated Professional Heading - Clean and Single */}
-                    <div className="text-center max-w-4xl mx-auto mb-16">
+                    <div className="text-center max-w-4xl mx-auto mb-12">
                         <motion.h1 
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-4xl md:text-6xl font-black text-foreground mb-6 tracking-tight"
+                            className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight"
                         >
                             {t('heroTitle')}
                         </motion.h1>
-                        <motion.div 
+                        <motion.p 
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.3 }}
-                            className="flex flex-col items-center gap-4"
+                            className="text-lg md:text-xl text-muted-foreground font-medium leading-relaxed"
                         >
-                            <p className="text-xl md:text-2xl text-muted-foreground font-medium leading-relaxed">
-                                {t('heroSubtitle').split(' – ')[0]}
-                            </p>
-                            <span className="inline-flex items-center px-6 py-2 rounded-full bg-gold/15 dark:bg-gold/20 text-gold border border-gold/30 text-lg md:text-xl font-black tracking-widest uppercase shadow-sm">
-                                <span className="mr-2 opacity-50">✦</span>
-                                {t('heroSubtitle').split(' – ')[1]}
-                                <span className="ml-2 opacity-50">✦</span>
-                            </span>
-                        </motion.div>
+                            {t('heroSubtitle').split(' – ')[0]}
+                        </motion.p>
                     </div>
 
                     {/* Main Content Area - Direct and Focused on Services */}

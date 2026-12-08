@@ -6,7 +6,6 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 
-import { ThemeToggle } from './ThemeToggle';
 import { LoginStatus } from './LoginStatus';
 import { BrandLogo } from './BrandLogo';
 import { SocialLinks } from './SocialLinks';
@@ -35,14 +34,24 @@ export default function Header() {
     }, [isMenuOpen]);
 
     const navLinks = [
-        { name: 'Leistungen', href: '/de/services', matchPath: '/de/services' },
-        { name: 'Ablauf', href: '/de#ablauf', matchPath: '' },
-        { name: 'Bewertungen', href: '/de#bewertungen', matchPath: '' },
-        { name: 'Einsatzgebiet', href: '/de#einsatzgebiet', matchPath: '' },
-        { name: 'FAQ', href: '/de#faq', matchPath: '' },
-        { name: 'Über uns', href: '/de/ueber-uns', matchPath: '/de/ueber-uns' },
-        { name: 'Kontakt', href: '/de/kontakt', matchPath: '/de/kontakt' },
+        { name: 'Leistungen', href: '/de/services', matchPath: '/de/services', hashId: '' },
+        { name: 'Preise', href: '/#angebot-anfragen', matchPath: '', hashId: 'angebot-anfragen' },
+        { name: 'Bewertungen', href: '/#bewertungen', matchPath: '', hashId: 'bewertungen' },
+        { name: 'Einsatzgebiet', href: '/#einsatzgebiet', matchPath: '', hashId: 'einsatzgebiet' },
+        { name: 'FAQ', href: '/#faq', matchPath: '', hashId: 'faq' },
+        { name: 'Über uns', href: '/de/ueber-uns', matchPath: '/de/ueber-uns', hashId: '' },
+        { name: 'Kontakt', href: '/de/kontakt', matchPath: '/de/kontakt', hashId: '' },
     ];
+
+    const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, hashId: string) => {
+        if (!hashId) return;
+        const target = document.getElementById(hashId);
+        if (target) {
+            e.preventDefault();
+            setIsMenuOpen(false);
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    };
 
     const isActive = (matchPath: string) => Boolean(matchPath && pathname === matchPath);
 
@@ -104,6 +113,7 @@ export default function Header() {
                         <Link
                             key={link.name}
                             href={link.href}
+                            onClick={(e) => handleNavClick(e, link.hashId)}
                             className={clsx(
                                 'text-sm font-semibold transition-all duration-200 relative py-1 whitespace-nowrap',
                                 isActive(link.matchPath)
@@ -121,7 +131,6 @@ export default function Header() {
 
                 {/* Right Controls */}
                 <div className="hidden lg:flex items-center gap-3 shrink-0">
-                    <ThemeToggle />
                     <Link
                         href="/de/angebot"
                         className="group bg-gradient-to-r from-[#E5B842] via-[#D4AF37] to-[#C49624] hover:brightness-105 active:scale-[0.98] text-[#08110D] font-extrabold px-5 py-2.5 rounded-xl shadow-md shadow-[#D4AF37]/25 border border-[#F5D77F]/60 transition-all duration-200 flex items-center gap-2 text-sm whitespace-nowrap"
@@ -138,9 +147,8 @@ export default function Header() {
                         aria-label="Jetzt anrufen"
                         className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-navy-surface border border-border text-foreground hover:border-gold transition-colors"
                     >
-                        <Phone className="w-4 h-4 text-emerald dark:text-gold" />
+                        <Phone className="w-4 h-4 text-emerald" />
                     </a>
-                    <ThemeToggle />
                     <button
                         type="button"
                         aria-label={isMenuOpen ? 'Menü schließen' : 'Menü öffnen'}
@@ -178,7 +186,10 @@ export default function Header() {
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    onClick={() => setIsMenuOpen(false)}
+                                    onClick={(e) => {
+                                        handleNavClick(e, link.hashId);
+                                        setIsMenuOpen(false);
+                                    }}
                                     className={clsx(
                                         'p-3 text-base font-semibold rounded-xl transition-colors',
                                         isActive(link.matchPath)

@@ -3,10 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-    ArrowUpRight,
     Truck,
-    Wrench,
-    CreditCard,
     Clock,
     Star,
     Send,
@@ -21,29 +18,6 @@ import {
     ExternalLink,
 } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
-
-const FOUR_STEPS = [
-    {
-        num: '01',
-        title: 'Anfrage senden',
-        desc: 'Formular ausfüllen oder anrufen. Wir melden uns innerhalb eines Werktags und klären die wichtigsten Punkte.',
-    },
-    {
-        num: '02',
-        title: 'Besichtigung',
-        desc: 'Wir sehen uns die Wohnung an, prüfen Zugänge und Volumen – und Sie bekommen einen verbindlichen Festpreis.',
-    },
-    {
-        num: '03',
-        title: 'Umzugstag',
-        desc: 'Unser Team kommt pünktlich, schützt Böden und Rahmen, lädt, fährt und baut am Zielort wieder auf.',
-    },
-    {
-        num: '04',
-        title: 'Übergabe',
-        desc: 'Gemeinsame Kontrolle, letzte Handgriffe, besenreine Übergabe. Rechnung erst danach.',
-    },
-] as const;
 
 const TESTIMONIALS = [
     {
@@ -62,7 +36,7 @@ const TESTIMONIALS = [
     },
     {
         tag: 'ENTRÜMPELUNG',
-        quote: '„Wohnungsauflösung innerhalb von 48 Stunden besenrein erledigt. Faire Wertanrechnung, sehr respektvoller Umgang und absolut zuverlässig.“',
+        quote: '„Keller- und Objektentrümpelung innerhalb von 48 Stunden besenrein erledigt. Schnelle und fachgerechte Entsorgung, sehr sorgfältiger Umgang und absolut zuverlässig.“',
         initials: 'MH',
         author: 'Markus H.',
         location: 'Mainz-Altstadt · Rhein-Main',
@@ -97,12 +71,20 @@ const CITIES = [
 
 const FAQS = [
     {
+        q: 'Wie setzen sich Ihre Preise zusammen – Stundenbasis oder Festpreis?',
+        a: 'Sie haben die Wahl: Für Privatkunden bieten wir flexible Stundenpreise (LKW 3,5 t inkl. Fahrer 69 €/Std., jeder zusätzliche Träger 35 €/Std., 2,00 €/km ab Beladestelle – alle Preise inkl. MwSt.). Alternativ kalkulieren wir anhand von Fotos/Videos per WhatsApp oder einer kostenlosen Besichtigung einen verbindlichen Festpreis. Für Gewerbekunden erstellen wir individuelle Angebote.',
+    },
+    {
+        q: 'Wie und wann erfolgt die Bezahlung?',
+        a: 'Sie erhalten eine ordentliche Rechnung mit ausgewiesener MwSt. (19 %). Die Zahlung erfolgt bequem per Überweisung innerhalb von 7 Tagen ohne Abzug unter Angabe der Rechnungsnummer.',
+    },
+    {
         q: 'Bieten Sie auch Kartons an?',
         a: 'Ja, wir liefern hochwertiges Verpackungsmaterial – Umzugskartons in verschiedenen Größen, Bilderkisten, Kleiderboxen sowie Schutzfolie und Decken. Auf Wunsch bringen wir das Material schon vor dem Umzugstag vorbei.',
     },
     {
         q: 'Was kostet eine Besichtigung?',
-        a: 'Die Besichtigung vor Ort im Rhein-Main-Gebiet (oder bequem per Video/WhatsApp) ist für Sie zu 100 % kostenlos und unverbindlich. Danach erhalten Sie innerhalb von 24 Stunden Ihr schriftliches Festpreis-Angebot.',
+        a: 'Die Besichtigung vor Ort im Rhein-Main-Gebiet (oder bequem per Foto/Video über WhatsApp) ist für Sie zu 100 % kostenlos und unverbindlich. Danach erhalten Sie innerhalb von 24 Stunden Ihr schriftliches Festpreis-Angebot.',
     },
     {
         q: 'Können Sie Möbel demontieren?',
@@ -114,7 +96,7 @@ const FAQS = [
     },
     {
         q: 'Was passiert mit nicht mehr benötigten Möbeln?',
-        a: 'Wir entsorgen nicht mehr benötigte Möbel und Sperrmüll fachgerecht und umweltbewusst. Auf Wunsch stellen wir Ihnen einen Entsorgungsnachweis aus und prüfen bei verwertbaren Stücken eine faire Wertanrechnung.',
+        a: 'Wir übernehmen die fachgerechte und umweltbewusste Entsorgung von nicht mehr benötigten Möbeln und Sperrmüll – bei unserer Entrümpelung sowie Express-Entrümpelung direkt inklusive.',
     },
     {
         q: 'Wie schnell bekomme ich einen Termin?',
@@ -137,80 +119,6 @@ export default function HomeProcessReviewsMapFAQ() {
 
     return (
         <>
-            {/* SECTION D: SO LÄUFT ES AB (4-Step Connected Timeline) */}
-            <section id="ablauf" className="py-20 lg:py-24 bg-background scroll-mt-24">
-                <div className="container max-w-[1440px] mx-auto px-4 sm:px-6">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-                        <div>
-                            <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald dark:text-gold">
-                                So läuft es ab
-                            </span>
-                            <h2 className="text-3xl sm:text-4xl font-black text-foreground mt-2 tracking-tight">
-                                Vier Schritte bis zum letzten Karton.
-                            </h2>
-                        </div>
-                        <Link
-                            href="/de/angebot"
-                            className="inline-flex items-center gap-2 self-start sm:self-auto bg-card dark:bg-[#13221C] hover:border-gold text-foreground font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-border dark:border-[#233B31] shadow-xs transition-all"
-                        >
-                            <ArrowUpRight className="w-4 h-4 text-emerald dark:text-gold" />
-                            <span>Ersten Schritt starten</span>
-                        </Link>
-                    </div>
-
-                    <div className="relative">
-                        {/* Connecting horizontal line on lg+ */}
-                        <div
-                            className="hidden lg:block absolute top-1/2 left-8 right-8 h-[2px] bg-emerald/25 dark:bg-gold/25 -translate-y-1/2 pointer-events-none"
-                            aria-hidden="true"
-                        />
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
-                            {FOUR_STEPS.map((step) => (
-                                <div
-                                    key={step.num}
-                                    className="relative bg-card dark:bg-[#13221C] rounded-2xl p-6 border border-border dark:border-[#233B31] shadow-xs hover:shadow-lg hover:border-gold/50 transition-all duration-200"
-                                >
-                                    <span
-                                        className="absolute -top-1.5 left-6 w-3 h-3 rounded-full bg-[#0F3D32] dark:bg-[#E5B842] ring-4 ring-background"
-                                        aria-hidden="true"
-                                    />
-                                    <div className="text-3xl font-black text-[#0F3D32] dark:text-[#34D399] tracking-tight mb-3">
-                                        {step.num}
-                                    </div>
-                                    <h3 className="text-base font-extrabold text-foreground mb-2">
-                                        {step.title}
-                                    </h3>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        {step.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Fleet & Equipment Info Strip */}
-                    <div className="mt-8 bg-card dark:bg-[#13221C] rounded-2xl border border-border dark:border-[#233B31] px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-foreground/85">
-                        <span className="inline-flex items-center gap-2">
-                            <Truck className="w-4 h-4 text-emerald dark:text-gold" />
-                            3,5 t &amp; 7,5 t Fahrzeuge
-                        </span>
-                        <span className="inline-flex items-center gap-2">
-                            <Wrench className="w-4 h-4 text-emerald dark:text-gold" />
-                            Werkzeug immer an Bord
-                        </span>
-                        <span className="inline-flex items-center gap-2">
-                            <CreditCard className="w-4 h-4 text-emerald dark:text-gold" />
-                            Kartenzahlung möglich
-                        </span>
-                        <span className="inline-flex items-center gap-2">
-                            <Clock className="w-4 h-4 text-emerald dark:text-gold" />
-                            Auch samstags im Einsatz
-                        </span>
-                    </div>
-                </div>
-            </section>
-
             {/* SECTION E: KUNDENSTIMMEN (Reviews Carousel) */}
             <section
                 id="bewertungen"
@@ -369,8 +277,8 @@ export default function HomeProcessReviewsMapFAQ() {
 
                                 <ul className="space-y-3 my-7">
                                     {[
-                                        'Wertanrechnung für verwertbare Möbel',
-                                        'Entsorgungsnachweis auf Wunsch',
+                                        'Fachgerechte Entsorgung inklusive',
+                                        'Besenreine Übergabe garantiert',
                                         'Auch am Wochenende möglich',
                                     ].map((item) => (
                                         <li key={item} className="flex items-center gap-2.5 text-sm font-medium text-[#F5F8F6]">

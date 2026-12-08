@@ -7,6 +7,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
 
 const images = [
+    '/Bilder-Unsere-Leistungen/alpharaum-fuhrpark-hof.jpg',
+    '/Bilder-Unsere-Leistungen/alpharaum-treppenhaus-team.jpg',
+    '/Bilder-Unsere-Leistungen/alpharaum-transporter-weiss.jpg',
+    '/Bilder-Unsere-Leistungen/alpharaum-ausruestung-rampe.jpg',
     '/Bilder-Unsere-Leistungen/1633a422-6bfa-4844-b313-9727d6b3dac1.jpg',
     '/Bilder-Unsere-Leistungen/18733066-d70b-41e1-8d13-9787a2086085.jpg',
     '/Bilder-Unsere-Leistungen/1f1b8ac2-7851-4db6-99a0-7129a6f1a502.jpg',

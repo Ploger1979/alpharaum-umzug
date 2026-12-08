@@ -53,6 +53,8 @@ export default function Chatbot() {
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const recognitionRef = useRef<BrowserSpeechRecognition | null>(null);
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const ttsCacheRef = useRef<Map<string, string>>(new Map());
+    const inFlightTtsRef = useRef<Map<string, Promise<string | null>>>(new Map());
 
     const [leadInfo, setLeadInfo] = useState({ name: '', phone: '', from: '', to: '' });
     const [leadSent, setLeadSent] = useState(false);
@@ -65,6 +67,11 @@ export default function Chatbot() {
         };
         if (win.SpeechRecognition || win.webkitSpeechRecognition) {
             setSpeechSupported(true);
+        }
+
+        // Pre-warm browser TTS voices (Chrome/Edge load Neural/Natural voices asynchronously)
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.getVoices();
         }
 
         const handleMobileMenuToggle = (e: Event) => {
@@ -87,24 +94,83 @@ export default function Chatbot() {
         }
     }, []);
 
-    const speakGerman = useCallback(
-        async (text: string) => {
-            if (!text || typeof window === 'undefined') return;
-            stopAllAudio();
+    const sanitizeForSpeech = (raw: string): string => {
+        return raw
+            .replace(/\[LEAD_DATA:.*?\]/g, '')
+            .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+            .replace(/\*\*|__|`|#|\*/g, '')
+            .replace(/€\s*\/\s*Std\.?/gi, ' Euro pro Stunde')
+            .replace(/€\s*\/\s*km/gi, ' Euro pro Kilometer')
+            .replace(/inkl\.\s*MwSt\.?/gi, 'inklusive Mehrwertsteuer')
+            .replace(/3,5\s*t\b/gi, '3,5 Tonnen')
+            .replace(/\s+/g, ' ')
+            .trim();
+    };
 
-            // 1. Try ElevenLabs server-side voice (Mustapha's cloned voice when configured in production)
+    const fetchNeuralAudioUrl = useCallback(async (spokenText: string): Promise<string | null> => {
+        const cached = ttsCacheRef.current.get(spokenText);
+        if (cached) return cached;
+
+        const existingPromise = inFlightTtsRef.current.get(spokenText);
+        if (existingPromise) return existingPromise;
+
+        const promise = (async () => {
             try {
                 const ttsRes = await fetch('/api/voice-tts', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ text }),
+                    body: JSON.stringify({ text: spokenText }),
                 });
                 if (ttsRes.status === 200) {
                     const blob = await ttsRes.blob();
                     const url = URL.createObjectURL(blob);
+                    ttsCacheRef.current.set(spokenText, url);
+                    return url;
+                }
+            } catch {
+                // Fall back to browser speech synthesis
+            } finally {
+                inFlightTtsRef.current.delete(spokenText);
+            }
+            return null;
+        })();
+
+        inFlightTtsRef.current.set(spokenText, promise);
+        return promise;
+    }, []);
+
+    // Pre-warm the welcome greeting audio in the background so clicking "Live-Beratung" speaks instantaneously (0ms wait)
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const welcomeSpoken = sanitizeForSpeech(t('welcome'));
+        if (!welcomeSpoken) return;
+        const timer = window.setTimeout(() => {
+            void fetchNeuralAudioUrl(welcomeSpoken);
+        }, 1200);
+        return () => window.clearTimeout(timer);
+    }, [fetchNeuralAudioUrl, t]);
+
+    // Revoke cached blob URLs on unmount
+    useEffect(() => {
+        const cache = ttsCacheRef.current;
+        return () => {
+            cache.forEach((url) => URL.revokeObjectURL(url));
+            cache.clear();
+        };
+    }, []);
+
+    const speakGerman = useCallback(
+        async (text: string) => {
+            const spokenText = sanitizeForSpeech(text);
+            if (!spokenText || typeof window === 'undefined') return;
+            stopAllAudio();
+
+            // 1. Try server-side Neural TTS (Azure ConradNeural / ElevenLabs) with instant cache/prefetch
+            try {
+                const url = await fetchNeuralAudioUrl(spokenText);
+                if (url) {
                     const audio = new Audio(url);
                     audioRef.current = audio;
-                    audio.onended = () => URL.revokeObjectURL(url);
                     await audio.play();
                     return;
                 }
@@ -112,18 +178,37 @@ export default function Chatbot() {
                 // Fall back to browser speech synthesis
             }
 
-            // 2. Fallback: native browser German voice ($0 cost)
+            // 2. Fallback: select the best natural male German voice available ($0 cost)
             if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance(text);
+                const utterance = new SpeechSynthesisUtterance(spokenText);
                 utterance.lang = 'de-DE';
-                utterance.rate = 1.0;
+                utterance.rate = 0.98;
+                utterance.pitch = 0.95;
+
                 const voices = window.speechSynthesis.getVoices();
-                const deVoice = voices.find((v) => v.lang.toLowerCase().startsWith('de'));
-                if (deVoice) utterance.voice = deVoice;
+                const deVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('de'));
+                const pickBestMaleGermanVoice = (list: SpeechSynthesisVoice[]) => {
+                    const preferredPatterns = [
+                        /conrad.*natural|killian.*natural|florian.*natural/i,
+                        /conrad|killian|florian/i,
+                        /markus|martin|yannick/i,
+                        /stefan/i,
+                        /google deutsch/i,
+                        /natural|neural|online/i,
+                    ];
+                    for (const pattern of preferredPatterns) {
+                        const match = list.find((v) => pattern.test(v.name));
+                        if (match) return match;
+                    }
+                    return list.find((v) => v.lang.toLowerCase() === 'de-de') || list[0];
+                };
+
+                const bestVoice = pickBestMaleGermanVoice(deVoices);
+                if (bestVoice) utterance.voice = bestVoice;
                 window.speechSynthesis.speak(utterance);
             }
         },
-        [stopAllAudio]
+        [fetchNeuralAudioUrl, stopAllAudio]
     );
 
     const scrollToBottom = () => {
@@ -550,11 +635,41 @@ export default function Chatbot() {
                                 </div>
                             )}
 
+                            {/* Quick-Reply Smart Choice Chips (shown at start of chat to guide customers immediately) */}
+                            {messages.length <= 1 && !isTyping && (
+                                <div className="flex flex-col gap-2 pt-1">
+                                    {[
+                                        {
+                                            label: 'Stundenbasis (ab 69 €/Std.)',
+                                            prompt: 'Ich interessiere mich für das Stundenbasis-Angebot ab 69 Euro pro Stunde.',
+                                        },
+                                        {
+                                            label: 'Kostenloses Festpreis-Angebot',
+                                            prompt: 'Ich möchte gerne ein kostenloses Festpreis-Angebot für meinen Umzug.',
+                                        },
+                                        {
+                                            label: 'Entrümpelung / Hausmeisterservice',
+                                            prompt: 'Ich brauche Infos zu Entrümpelung oder Hausmeisterservice.',
+                                        },
+                                    ].map((chip) => (
+                                        <button
+                                            key={chip.label}
+                                            type="button"
+                                            onClick={() => sendUserText(chip.prompt, voiceEnabled)}
+                                            className="w-full text-left text-xs font-bold text-emerald bg-card hover:bg-[#0F3D32] hover:text-white px-3.5 py-2.5 rounded-xl border border-[#0F3D32]/25 shadow-2xs transition-all flex items-center justify-between"
+                                        >
+                                            <span>{chip.label}</span>
+                                            <span className="opacity-70">→</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+
                             <div className="pt-1 flex justify-center">
                                 <button
                                     type="button"
                                     onClick={() => handleWhatsAppDirect(false)}
-                                    className="inline-flex items-center gap-2 text-xs font-bold text-[#128C7E] dark:text-[#25D366] bg-[#25D366]/10 hover:bg-[#25D366]/20 px-4 py-2 rounded-full transition-colors border border-[#25D366]/25"
+                                    className="inline-flex items-center gap-2 text-xs font-bold text-[#128C7E] bg-[#25D366]/10 hover:bg-[#25D366]/20 px-4 py-2 rounded-full transition-colors border border-[#25D366]/25"
                                 >
                                     <MessageSquare size={13} />
                                     <span>{t('whatsappFallback')}</span>

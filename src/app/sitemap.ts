@@ -15,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/impressum',
         '/datenschutz',
         '/agb',
-        '/widerruf',
     ]
 
     const sitemapList: MetadataRoute.Sitemap = []

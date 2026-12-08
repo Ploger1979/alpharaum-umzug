@@ -154,10 +154,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F6F8FB' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B1522' },
-  ],
+  themeColor: '#FAF8F5',
+  colorScheme: 'light' as const,
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -183,7 +181,7 @@ export default async function RootLayout({
   const siteUrl = getRuntimeSiteUrl();
 
   return (
-    <html lang="de" dir="ltr" suppressHydrationWarning>
+    <html lang="de" dir="ltr" className="light" style={{ colorScheme: 'light' }} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -197,7 +195,7 @@ export default async function RootLayout({
                   "name": `${BRAND.name} Umzug`,
                   "alternateName": [BRAND.name, "alpharaum-umzug.de"],
                   "slogan": BRAND.tagline,
-                  "description": "Privat- & Firmenumzüge, fachgerechte Möbelmontage sowie besenreine Entrümpelungen und Haushaltsauflösungen in Mainz, Wiesbaden, Frankfurt & bundesweit zum garantierten Festpreis.",
+                  "description": "Privat- & Firmenumzüge, fachgerechte Möbelmontage sowie besenreine Entrümpelungen in Mainz, Wiesbaden, Frankfurt & bundesweit zum garantierten Festpreis.",
                   "image": [`${siteUrl}${BRAND.logos.og}`, `${siteUrl}${BRAND.logos.fullLight}`],
                   "logo": `${siteUrl}${BRAND.logos.icon}`,
                   "url": siteUrl,
@@ -240,8 +238,9 @@ export default async function RootLayout({
                     "itemListElement": [
                       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Privatumzug zum Festpreis" } },
                       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Firmen- & Büroumzug" } },
-                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Entrümpelung & Haushaltsauflösung" } },
-                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Möbelmontage & Packservice" } }
+                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Besenreine Entrümpelung inkl. Entsorgung" } },
+                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Möbelmontage & Packservice" } },
+                      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hausmeisterservice & Objektpflege" } }
                     ]
                   }
                 },
@@ -258,18 +257,26 @@ export default async function RootLayout({
                   "mainEntity": [
                     {
                       "@type": "Question",
-                      "name": "Bietet Alpharaum Umzug eine Festpreis-Garantie?",
+                      "name": "Wie setzen sich Ihre Preise zusammen – Stundenbasis oder Festpreis?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Ja, wir erstellen transparente, unverbindliche Festpreis-Angebote ohne versteckte Kosten – für Mainz, Wiesbaden, Frankfurt und bundesweite Umzüge."
+                        "text": "Für Privatkunden bieten wir flexible Stundenpreise (LKW 3,5 t inkl. Fahrer 69 €/Std., jeder zusätzliche Träger 35 €/Std., 2,00 €/km ab Beladestelle – inkl. MwSt.) oder einen verbindlichen Festpreis nach Fotos/Video per WhatsApp oder kostenloser Besichtigung. Für Gewerbekunden erstellen wir individuelle Angebote."
                       }
                     },
                     {
                       "@type": "Question",
-                      "name": "Übernimmt Alpharaum auch Möbelmontage und Umzugskartons?",
+                      "name": "Wie und wann erfolgt die Bezahlung?",
                       "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Selbstverständlich. Unser geschultes Team übernimmt fachgerechte De- und Montage sowie auf Wunsch Packservice und Umzugskartons."
+                        "text": "Sie erhalten eine ordentliche Rechnung mit ausgewiesener MwSt. (19 %). Die Zahlung erfolgt bequem per Überweisung innerhalb von 7 Tagen ohne Abzug."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Übernimmt Alpharaum auch Möbelmontage, Packservice und Hausmeisterservice?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Selbstverständlich. Unser Team übernimmt fachgerechte De- und Montage, Packservice, besenreine Entrümpelungen inkl. Entsorgung sowie zuverlässigen Hausmeisterservice im Rhein-Main-Gebiet."
                       }
                     },
                     {
@@ -307,8 +314,9 @@ export default async function RootLayout({
           </Script>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
-            enableSystem
+            defaultTheme="light"
+            forcedTheme="light"
+            enableSystem={false}
             disableTransitionOnChange
           >
             <div className="flex flex-col min-h-screen">

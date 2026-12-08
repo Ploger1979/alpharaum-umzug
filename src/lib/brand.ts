@@ -2,7 +2,7 @@ export const BRAND = {
     name: 'Alpharaum',
     logoWordmark: 'ALPHARAUM',
     tagline: 'WIR SCHAFFEN RAUM FÜR NEUES',
-    subtitle: 'Ihr zuverlässiger Partner für Umzüge, Entrümpelungen & Haushaltsauflösungen',
+    subtitle: 'Ihr zuverlässiger Partner für Umzüge, Möbelmontage & Entrümpelungen',
     owner: 'Mustapha Benlaaouni',
     address: {
         street: 'Zehnthofstraße 55',

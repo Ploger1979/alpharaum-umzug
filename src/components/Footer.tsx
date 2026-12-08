@@ -35,12 +35,12 @@ export default function Footer() {
                             Leistungen
                         </h4>
                         <ul className="space-y-2.5 text-sm text-[#C7D7CF]">
+                            <li><Link href="/de/services#packservice" className="hover:text-[#F5D77F] transition-colors">Packservice</Link></li>
                             <li><Link href="/de/services#umzuege" className="hover:text-[#F5D77F] transition-colors">Privatumzug</Link></li>
                             <li><Link href="/de/services#firmenumzug" className="hover:text-[#F5D77F] transition-colors">Firmenumzug</Link></li>
                             <li><Link href="/de/services#entruempelung" className="hover:text-[#F5D77F] transition-colors">Entrümpelung</Link></li>
-                            <li><Link href="/de/services#haushaltsaufloesung" className="hover:text-[#F5D77F] transition-colors">Haushaltsauflösung</Link></li>
                             <li><Link href="/de/services#moebeltransport" className="hover:text-[#F5D77F] transition-colors">Möbeltransport</Link></li>
-                            <li><Link href="/de/services#packservice" className="hover:text-[#F5D77F] transition-colors">Packservice</Link></li>
+                            <li><Link href="/de/services#hausmeisterservice" className="hover:text-[#F5D77F] transition-colors">Hausmeisterservice</Link></li>
                         </ul>
                     </div>
 
@@ -51,11 +51,10 @@ export default function Footer() {
                         </h4>
                         <ul className="space-y-2.5 text-sm text-[#C7D7CF]">
                             <li><Link href="/de/ueber-uns" className="hover:text-[#F5D77F] transition-colors">Über uns</Link></li>
-                            <li><Link href="/de#ablauf" className="hover:text-[#F5D77F] transition-colors">Ablauf</Link></li>
-                            <li><Link href="/de#bewertungen" className="hover:text-[#F5D77F] transition-colors">Bewertungen</Link></li>
-                            <li><Link href="/de#einsatzgebiet" className="hover:text-[#F5D77F] transition-colors">Einsatzgebiet</Link></li>
-                            <li><Link href="/de#faq" className="hover:text-[#F5D77F] transition-colors">Häufige Fragen</Link></li>
-                            <li><Link href="/de/angebot" className="hover:text-[#F5D77F] transition-colors">Angebot anfordern</Link></li>
+                            <li><Link href="/#bewertungen" className="hover:text-[#F5D77F] transition-colors">Bewertungen</Link></li>
+                            <li><Link href="/#einsatzgebiet" className="hover:text-[#F5D77F] transition-colors">Einsatzgebiet</Link></li>
+                            <li><Link href="/#faq" className="hover:text-[#F5D77F] transition-colors">Häufige Fragen</Link></li>
+                            <li><Link href="/#angebot-anfragen" className="hover:text-[#F5D77F] transition-colors">Preise &amp; Angebot</Link></li>
                         </ul>
                     </div>
 
@@ -104,7 +103,6 @@ export default function Footer() {
                         <Link href="/de/impressum" className="hover:text-[#F5D77F] transition-colors">Impressum</Link>
                         <Link href="/de/datenschutz" className="hover:text-[#F5D77F] transition-colors">Datenschutz</Link>
                         <Link href="/de/agb" className="hover:text-[#F5D77F] transition-colors">AGB</Link>
-                        <Link href="/de/widerruf" className="hover:text-[#F5D77F] transition-colors">Widerruf</Link>
                     </div>
                 </div>
             </div>
