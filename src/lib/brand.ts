@@ -28,9 +28,9 @@ export const BRAND = {
         iban: 'DE25 5504 0022 0231 4730 00',
     },
     social: {
-        facebook: 'https://www.facebook.com/profile.php?id=61590517277739',
-        instagram: 'https://www.instagram.com/zusammen_umzuege',
-        tiktok: 'https://www.tiktok.com/@zusammen_umzuege',
+        facebook: 'https://www.facebook.com/profile.php?id=61597539518750',
+        instagram: 'https://www.instagram.com/alpharaum.umzug',
+        tiktok: 'https://www.tiktok.com/@alpharaum.umzug',
     },
     logos: {
         fullLight: '/brand/alpharaum-logo-light.png',
@@ -42,9 +42,6 @@ export const BRAND = {
         emblemDark: '/brand/alpharaum-emblem-dark.png',
         icon: '/brand/alpharaum-icon.png',
         og: '/brand/alpharaum-og-v2.jpg',
-        circleLight: '/brand/alpharaum-badge-circle.png',
-        circleDark: '/brand/alpharaum-badge-circle-dark.png',
-        circleSvg: '/brand/alpharaum-badge-circle.svg',
         watermark: '/brand/alpharaum-watermark.png',
     },
     colors: {
