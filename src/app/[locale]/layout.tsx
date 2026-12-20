@@ -66,10 +66,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         {
           url: ogImageUrl,
           secureUrl: ogImageUrl,
-          width: 1200,
-          height: 630,
+          width: 1376,
+          height: 768,
           type: 'image/jpeg',
-          alt: `${BRAND.name} Umzug – ${BRAND.tagline}`,
+          alt: `${BRAND.name} Umzug – Umzug mit System, Klarheit & Festpreis-Garantie`,
         },
       ],
       locale: 'de_DE',

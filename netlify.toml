@@ -1,0 +1,12 @@
+# Force all legacy *.netlify.app traffic permanently (301) to the official domain
+[[redirects]]
+  from = "https://alpharaum-umzug.netlify.app/*"
+  to = "https://alpharaum-umzug.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://alpharaum-umzug.netlify.app/*"
+  to = "https://alpharaum-umzug.de/:splat"
+  status = 301
+  force = true
