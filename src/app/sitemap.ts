@@ -1,42 +1,36 @@
-import { MetadataRoute } from 'next'
-import { getRuntimeSiteUrl } from '@/lib/preview-mode'
+import { MetadataRoute } from 'next';
+import { getRuntimeSiteUrl } from '@/lib/preview-mode';
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-dynamic';
 
+type RouteConfig = {
+    path: string;
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+    priority: number;
+};
+
+/**
+ * Clean canonical German Sitemap (localePrefix: 'as-needed' -> no duplicate /de prefix).
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = getRuntimeSiteUrl()
-    const locales = ['de']
-    const routes = [
-        '',
-        '/ueber-uns',
-        '/services',
-        '/angebot',
-        '/kontakt',
-        '/impressum',
-        '/datenschutz',
-        '/agb',
-    ]
+    const baseUrl = getRuntimeSiteUrl().replace(/\/+$/, '');
+    const now = new Date();
 
-    const sitemapList: MetadataRoute.Sitemap = []
+    const routes: RouteConfig[] = [
+        { path: '', changeFrequency: 'weekly', priority: 1.0 },
+        { path: '/services', changeFrequency: 'weekly', priority: 0.9 },
+        { path: '/angebot', changeFrequency: 'weekly', priority: 0.9 },
+        { path: '/ueber-uns', changeFrequency: 'monthly', priority: 0.8 },
+        { path: '/kontakt', changeFrequency: 'monthly', priority: 0.8 },
+        { path: '/impressum', changeFrequency: 'yearly', priority: 0.3 },
+        { path: '/datenschutz', changeFrequency: 'yearly', priority: 0.3 },
+        { path: '/agb', changeFrequency: 'yearly', priority: 0.3 },
+    ];
 
-    for (const locale of locales) {
-        for (const route of routes) {
-            sitemapList.push({
-                url: `${baseUrl}/${locale}${route}`,
-                lastModified: new Date(),
-                changeFrequency: 'weekly',
-                priority: route === '' ? 1.0 : 0.8,
-            })
-        }
-    }
-
-    // Add root URL explicitly
-    sitemapList.push({
-        url: baseUrl,
-        lastModified: new Date(),
-        changeFrequency: 'weekly',
-        priority: 1.0,
-    })
-
-    return sitemapList
+    return routes.map(({ path, changeFrequency, priority }) => ({
+        url: path ? `${baseUrl}${path}` : baseUrl,
+        lastModified: now,
+        changeFrequency,
+        priority,
+    }));
 }

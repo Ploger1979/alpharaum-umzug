@@ -30,9 +30,9 @@ export async function POST(req: Request) {
                 { new: true }
             );
         } else {
-            // Create new: Auto-generate offerNr based on current year
+            // Create new: Auto-generate Alpharaum offerNr based on current year
             const currentYear = new Date().getFullYear();
-            const prefix = `ANG-${currentYear}-`;
+            const prefix = `AR-ANG-${currentYear}-`;
             
             // Fetch ALL offer numbers for this year to find the true max
             const yearOffers = await Offer.find({ 

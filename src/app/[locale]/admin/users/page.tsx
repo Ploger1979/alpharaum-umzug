@@ -94,22 +94,17 @@ export default function AdminUsersPage() {
     }
 
     return (
-        <div className="min-h-screen bg-background p-4 md:p-8 font-sans text-foreground transition-all duration-300">
+        <div className="p-5 sm:p-8 font-sans text-foreground transition-all duration-300">
 
-            {/* Header */}
-            <div className="max-w-6xl mx-auto mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <h1 className="text-3xl font-bold text-foreground dark:text-gold flex items-center gap-3 transition-colors">
-                    <Shield size={32} className="text-gold" />
+            {/* Clean Page Header (Navigation lives in the Sidebar) */}
+            <div className="max-w-6xl mx-auto mb-7">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0F3D32]">
+                    Alpharaum Verwaltung / Administratoren
+                </p>
+                <h1 className="text-2xl sm:text-3xl font-black text-foreground flex items-center gap-3 mt-1">
+                    <Shield size={28} className="text-gold" />
                     {t('title')}
                 </h1>
-                <Link href={`/${locale}/admin/requests`} className="px-4 py-2 border border-border dark:border-gold text-foreground dark:text-gold rounded hover:bg-gold hover:text-gold-foreground transition flex items-center gap-2">
-                    <ArrowLeft size={18} className="rtl:rotate-180" />
-                    {t('backToDashboard')}
-                </Link>
-                <Link href={`/${locale}/admin/requests`} className="px-4 py-2 bg-gold hover:bg-gold-hover text-gold-foreground font-bold rounded transition flex items-center gap-2">
-                    <Shield size={18} />
-                    Anfragen verwalten
-                </Link>
             </div>
 
             <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
@@ -127,27 +122,38 @@ export default function AdminUsersPage() {
                         </div>
                     ) : (
                         <div className="space-y-4">
-                            {users.map((user) => (
-                                <div key={user._id} className="bg-background p-4 rounded-lg flex justify-between items-center border border-border hover:border-gold transition group">
+                            {users.map((user) => {
+                                const isSuper = user.role === 'superadmin';
+                                return (
+                                <div key={user._id} className="bg-background p-4 rounded-xl flex justify-between items-center border border-border hover:border-gold transition group">
                                     <div>
-                                        <p className="font-bold text-foreground text-lg">{user.name}</p>
+                                        <p className="font-bold text-foreground text-base">{user.name}</p>
                                         <p className="text-muted-foreground text-sm">{user.email}</p>
-                                        <p className="text-muted-foreground text-xs mt-1 flex items-center gap-1">
+                                        <p className="text-muted-foreground text-xs mt-1.5 flex items-center gap-1.5">
                                             <Calendar size={12} />
-                                            {new Date(user.createdAt).toLocaleDateString()}
-                                            <span className="ltr:ml-2 rtl:mr-2 px-2 py-0.5 bg-gold text-gold-foreground rounded text-[10px] font-bold uppercase">{user.role || 'admin'}</span>
+                                            {new Date(user.createdAt).toLocaleDateString('de-DE')}
+                                            <span className={`ltr:ml-1 rtl:mr-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                                                isSuper
+                                                    ? 'bg-gradient-to-r from-[#F5D77F] to-[#D4AF37] text-[#07261C]'
+                                                    : 'bg-[#0F3D32]/10 text-[#0F3D32]'
+                                            }`}>
+                                                {isSuper ? 'SUPERADMIN' : 'ADMIN (Eingeschränkt)'}
+                                            </span>
                                         </p>
                                     </div>
-                                    <button
-                                        onClick={() => handleDelete(user._id)}
-                                        disabled={actionLoading}
-                                        className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-100 dark:hover:bg-red-900/20 rounded transition opacity-100 md:opacity-0 group-hover:opacity-100"
-                                        title={t('delete')}
-                                    >
-                                        <Trash2 size={20} />
-                                    </button>
+                                    {!isSuper && (
+                                        <button
+                                            onClick={() => handleDelete(user._id)}
+                                            disabled={actionLoading}
+                                            className="p-2 text-muted-foreground hover:text-red-500 hover:bg-red-100 rounded-lg transition"
+                                            title={t('delete')}
+                                        >
+                                            <Trash2 size={18} />
+                                        </button>
+                                    )}
                                 </div>
-                            ))}
+                                );
+                            })}
                             {users.length === 0 && (
                                 <p className="text-center text-muted-foreground py-4">No users found.</p>
                             )}
@@ -162,7 +168,7 @@ export default function AdminUsersPage() {
                         {t('addTitle')}
                     </h2>
 
-                    <form onSubmit={handleAdd} className="space-y-5">
+                    <form onSubmit={handleAdd} className="space-y-5" autoComplete="off">
                         <div>
                             <label className="block text-muted-foreground mb-2 text-sm font-medium">{t('name')}</label>
                             <input
@@ -170,6 +176,9 @@ export default function AdminUsersPage() {
                                 value={newName}
                                 onChange={(e) => setNewName(e.target.value)}
                                 required
+                                data-lpignore="true"
+                                data-1p-ignore="true"
+                                autoComplete="off"
                                 className="w-full bg-background border border-border rounded-lg p-3 text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition"
                                 placeholder="Name"
                             />
@@ -181,6 +190,9 @@ export default function AdminUsersPage() {
                                 value={newEmail}
                                 onChange={(e) => setNewEmail(e.target.value)}
                                 required
+                                data-lpignore="true"
+                                data-1p-ignore="true"
+                                autoComplete="off"
                                 className="w-full bg-background border border-border rounded-lg p-3 text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition"
                                 placeholder="name@example.com"
                             />
@@ -194,6 +206,9 @@ export default function AdminUsersPage() {
                                     onChange={(e) => setNewPassword(e.target.value)}
                                     required
                                     minLength={6}
+                                    data-lpignore="true"
+                                    data-1p-ignore="true"
+                                    autoComplete="new-password"
                                     className="w-full bg-background border border-border rounded-lg p-3 text-foreground focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition ltr:pr-10 rtl:pl-10"
                                     placeholder="••••••"
                                 />

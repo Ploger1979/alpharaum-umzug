@@ -21,6 +21,26 @@ export async function POST(req: Request) {
 
         await dbConnect();
         const data = await req.json();
+
+        // Server-side validation: refuse empty or 0 € invoices
+        const hasValidItem =
+            Array.isArray(data.items) &&
+            data.items.some(
+                (i: any) =>
+                    typeof i?.description === 'string' &&
+                    i.description.trim().length > 0 &&
+                    Number(i?.qty) > 0 &&
+                    Number(i?.price) > 0
+            );
+        if (!data.customerName?.trim() || !data.customerAddress?.trim() || !hasValidItem || Number(data.total) <= 0) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: 'Bitte füllen Sie Kundenname, Kundenadresse und mindestens eine Position mit Betrag > 0 € aus.',
+                },
+                { status: 400 }
+            );
+        }
         
         // Find if invoice already exists for this request
         let invoice = await Invoice.findOne({ requestId: data.requestId });
@@ -33,9 +53,9 @@ export async function POST(req: Request) {
                 { new: true }
             );
         } else {
-            // Create new: Auto-generate invoiceNr based on current year
+            // Create new: Auto-generate Alpharaum invoiceNr based on current year
             const currentYear = new Date().getFullYear();
-            const prefix = `RE-${currentYear}-`;
+            const prefix = `AR-RE-${currentYear}-`;
             
             // Fetch ALL invoice numbers for this year to find the true max
             // This is safer than just sort({ invoiceNr: -1 }) which can fail on string sorting "RE-2026-10" vs "RE-2026-2"

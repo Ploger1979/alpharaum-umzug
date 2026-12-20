@@ -389,6 +389,16 @@ export default function OfferGenerator() {
                         <Save size={18} className="text-gold" />
                         <span className="hidden sm:inline">Speichern</span>
                     </button>
+                    {requestId && (
+                        <Link
+                            href={`/${locale}/invoice?request_id=${encodeURIComponent(requestId)}`}
+                            className="px-4 py-2 bg-[#0F3D32] hover:bg-[#145042] text-white font-bold rounded-xl shadow-sm hover:shadow-md border border-[#E5B842]/50 flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
+                            title="Kunde hat zugesagt? Direkt als Rechnung öffnen (für PDF & Lexware Office)"
+                        >
+                            <CheckCircle2 size={17} className="text-[#34D399]" />
+                            <span className="hidden sm:inline">Als Rechnung öffnen →</span>
+                        </Link>
+                    )}
                     <button
                         onClick={handlePrint}
                         className="px-5 py-2 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"

@@ -107,65 +107,26 @@ export default function AdminRequestsPage() {
     }
 
     return (
-        <div className="min-h-screen bg-background p-4 md:p-8 font-sans text-foreground transition-colors duration-300">
+        <div className="p-5 sm:p-8 font-sans text-foreground transition-colors duration-300">
 
-            {/* Header */}
-            <div className="max-w-6xl mx-auto mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <h1 className="text-3xl font-bold text-foreground dark:text-gold flex items-center gap-3 transition-colors">
-                    <FileText size={32} className="text-gold" />
-                    {t('activeRequests')}
-                </h1>
-                <div className="flex flex-wrap gap-3 items-center">
-                    <Link 
-                        href={`/${locale}/admin/offer`} 
-                        className="px-4 py-2.5 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                    >
-                        <FileText size={18} className="text-[#08110D]" />
-                        <span>Angebot erstellen</span>
-                    </Link>
-                    <Link 
-                        href={`/${locale}/invoice`} 
-                        className="px-4 py-2.5 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                    >
-                        <FileText size={18} className="text-gold" />
-                        <span>Neue leere Rechnung</span>
-                    </Link>
-                    <Link 
-                        href={`/${locale}/admin/invoices`} 
-                        className="px-4 py-2.5 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                    >
-                        <Receipt size={18} className="text-gold" />
-                        <span>Rechnungen</span>
-                    </Link>
-                    {/* ONLY VISIBLE TO SUPER ADMIN */}
-                    {isSuperAdmin && (
-                        <Link 
-                            href={`/${locale}/admin/users`} 
-                            className="px-4 py-2.5 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-border hover:border-gold/40 font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                        >
-                            <Shield size={18} className="text-gold" />
-                            <span>{t('admins')}</span>
-                        </Link>
-                    )}
-                    <button 
-                        onClick={async () => {
-                            const { logout } = await import('@/app/actions/auth');
-                            await logout();
-                            window.location.href = `/${locale}/login`;
-                        }} 
-                        className="px-4 py-2.5 bg-red-500/10 hover:bg-red-500 text-red-600 dark:text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                    >
-                        <LogOut size={18} />
-                        <span>{t('logout') || 'Abmelden'}</span>
-                    </button>
-                    <Link 
-                        href={`/${locale}`} 
-                        className="px-4 py-2.5 bg-card dark:bg-[#13221C] text-foreground hover:bg-muted border border-border hover:border-gold/40 font-bold rounded-xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                    >
-                        <ArrowLeft size={18} className="text-gold rtl:rotate-180" />
-                        <span>{t('back')}</span>
-                    </Link>
+            {/* Clean Page Header (Navigation lives in the Sidebar) */}
+            <div className="max-w-6xl mx-auto mb-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#0F3D32]">
+                        Alpharaum Verwaltung / Anfragen
+                    </p>
+                    <h1 className="text-2xl sm:text-3xl font-black text-foreground flex items-center gap-3 mt-1">
+                        <FileText size={28} className="text-gold" />
+                        {t('activeRequests')}
+                    </h1>
                 </div>
+                <Link
+                    href={`/${locale}/admin/offer`}
+                    className="px-4 py-2.5 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 transition-all duration-200 flex items-center gap-2 text-sm"
+                >
+                    <FileText size={17} className="text-[#08110D]" />
+                    <span>Angebot erstellen</span>
+                </Link>
             </div>
 
             <div className="max-w-6xl mx-auto">

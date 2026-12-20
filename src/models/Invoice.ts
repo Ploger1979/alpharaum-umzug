@@ -29,6 +29,10 @@ export interface IInvoice extends Document {
     subtotal: number;
     tax: number;
     total: number;
+    paymentStatus: 'open' | 'paid' | 'overdue';
+    paidAt?: Date | null;
+    lexwareInvoiceId?: string;
+    lexwareSyncedAt?: Date | null;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -62,6 +66,10 @@ const InvoiceSchema: Schema = new Schema({
     subtotal: { type: Number, default: 0 },
     tax: { type: Number, default: 0 },
     total: { type: Number, default: 0 },
+    paymentStatus: { type: String, enum: ['open', 'paid', 'overdue'], default: 'open' },
+    paidAt: { type: Date, default: null },
+    lexwareInvoiceId: { type: String, default: '' },
+    lexwareSyncedAt: { type: Date, default: null },
 }, { timestamps: true });
 
 const Invoice: Model<IInvoice> = mongoose.models.Invoice || mongoose.model<IInvoice>('Invoice', InvoiceSchema);

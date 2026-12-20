@@ -1,27 +1,24 @@
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { getAdminSession } from '@/app/actions/auth';
+import AdminShell from '@/components/AdminShell';
 
 export default async function AdminLayout({
     children,
-    params
+    params,
 }: {
     children: React.ReactNode;
     params: Promise<{ locale: string }>;
 }) {
     const { locale } = await params;
-    const cookieStore = await cookies();
-    const session = cookieStore.get('admin_session');
+    const session = await getAdminSession();
 
     if (!session) {
         redirect(`/${locale}/login`);
     }
 
     return (
-        <div className="min-h-screen bg-background text-foreground">
-            {/* We can add a shared Admin Header here if we want, or keep it per page. 
-                For now, we just wrap the children to ensure auth. */}
+        <AdminShell locale={locale} session={session}>
             {children}
-        </div>
+        </AdminShell>
     );
 }

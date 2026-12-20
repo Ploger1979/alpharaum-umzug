@@ -6,7 +6,12 @@ import User from '@/models/User';
 import bcrypt from 'bcryptjs';
 import { createSessionToken, verifySessionToken, getSessionSecret } from '@/lib/jwt-helper';
 
-const ADMIN_SECRET = process.env.ADMIN_SECRET || 'zusammen2026';
+const ADMIN_SECRET = process.env.ADMIN_SECRET?.trim() || '';
+const SUPERADMIN_EMAIL = 'aymanploger@gmail.com';
+
+function isSuperAdminEmail(email?: string | null): boolean {
+    return Boolean(email && email.trim().toLowerCase() === SUPERADMIN_EMAIL);
+}
 
 /**
  * Registriert einen neuen Admin / Register a new admin
@@ -18,8 +23,8 @@ export async function register(formData: FormData) {
     const confirmPassword = formData.get('confirmPassword') as string;
     const secretKey = formData.get('secretKey') as string;
 
-    // 1. Secret Key Check Reactivated
-    if (secretKey !== ADMIN_SECRET) {
+    // 1. Secret Key Check (fail closed if ADMIN_SECRET is not configured in env)
+    if (!ADMIN_SECRET || secretKey !== ADMIN_SECRET) {
         return { success: false, error: 'invalidSecret' };
     }
 
@@ -41,11 +46,12 @@ export async function register(formData: FormData) {
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        // 5. Create User
-        const role = (email === 'aymanploger@gmail.com' || email === 'aymanbob821@gmail.com') ? 'superadmin' : 'admin';
+        // 5. Create User (ONLY aymanploger@gmail.com is superadmin; all other accounts are limited admin)
+        const normalizedEmail = email.trim().toLowerCase();
+        const role = isSuperAdminEmail(normalizedEmail) ? 'superadmin' : 'admin';
         const user = await User.create({
             name,
-            email,
+            email: normalizedEmail,
             password: hashedPassword,
             role: role
         });
@@ -89,13 +95,17 @@ export async function login(formData: FormData) {
     try {
         await dbConnect();
 
-        // 1. Find User
-        const user = await User.findOne({ email });
-        
-        // AUTO-UPGRADE YOUR ACCOUNT
-        if (user && (user.email === 'aymanploger@gmail.com' || user.email === 'aymanbob821@gmail.com') && user.role !== 'superadmin') {
-            user.role = 'superadmin';
-            await user.save();
+        // 1. Find User (case-insensitive email match)
+        const normalizedEmail = email.trim().toLowerCase();
+        const user = await User.findOne({ email: { $regex: `^${normalizedEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' } });
+
+        // Enforce strict single-superadmin rule in DB on login
+        if (user) {
+            const expectedRole = isSuperAdminEmail(user.email) ? 'superadmin' : 'admin';
+            if (user.role !== expectedRole) {
+                user.role = expectedRole;
+                await user.save();
+            }
         }
 
         // Check if user exists AND matches password
@@ -123,33 +133,6 @@ export async function login(formData: FormData) {
             cookieStore.delete('admin_role');
             cookieStore.delete('admin_email');
 
-            return { success: true };
-        } else if (user && (email === 'aymanploger@gmail.com' || email === 'aymanbob821@gmail.com') && password === 'admin123') {
-            // AUTO-FIX: Force reset password for specific users if they try to login with 'admin123'
-            const salt = await bcrypt.genSalt(10);
-            const hashedPassword = await bcrypt.hash(password, salt);
-            user.password = hashedPassword;
-            await user.save();
-
-            const token = await createSessionToken(
-                { email: user.email, role: user.role, name: user.name },
-                getSessionSecret(),
-                '7d'
-            );
-
-            const cookieStore = await cookies();
-            cookieStore.set('admin_session', token, {
-                httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',
-                sameSite: 'lax',
-                maxAge: 60 * 60 * 24 * 7, // 7 days
-                path: '/',
-            });
-            
-            cookieStore.delete('is_admin');
-            cookieStore.delete('admin_role');
-            cookieStore.delete('admin_email');
-            
             return { success: true };
         } else {
             return { success: false, error: 'error' };
@@ -182,13 +165,9 @@ export async function getAdminSession() {
         const payload = await verifySessionToken(token, getSessionSecret());
         if (!payload) return null;
         
-        // Force superadmin role for the developer emails even if the token has 'admin'
+        // Enforce strict single-superadmin role on every server session check
         const email = payload.email as string;
-        let role = payload.role as string;
-        
-        if (email && (email.toLowerCase() === 'aymanploger@gmail.com' || email.toLowerCase() === 'aymanbob821@gmail.com' || email.toLowerCase() === 'aymanploger')) {
-            role = 'superadmin';
-        }
+        const role = isSuperAdminEmail(email) ? 'superadmin' : 'admin';
 
         return {
             name: payload.name as string,
@@ -292,8 +271,13 @@ export async function resetPassword(formData: FormData) {
  */
 export async function getUsers() {
     try {
+        const session = await getAdminSession();
+        if (!session || session.role !== 'superadmin') {
+            return { success: false, error: 'unauthorized' };
+        }
+
         await dbConnect();
-        // Return simple JSON objects
+        // Return simple JSON objects with strict single-superadmin role normalization
         const users = await User.find({}).sort({ createdAt: -1 });
         return {
             success: true,
@@ -302,7 +286,7 @@ export async function getUsers() {
                 name: u.name,
                 email: u.email,
                 createdAt: u.createdAt,
-                role: u.role
+                role: isSuperAdminEmail(u.email) ? 'superadmin' : 'admin'
             }))
         };
     } catch (err) {
@@ -323,9 +307,9 @@ export async function deleteUser(userId: string) {
 
         await dbConnect();
 
-        // Prevent self-deletion for safety
+        // Prevent deleting the superadmin account for safety
         const userToDelete = await User.findById(userId);
-        if (userToDelete && userToDelete.email === session.email) {
+        if (userToDelete && (userToDelete.email === session.email || isSuperAdminEmail(userToDelete.email))) {
              return { success: false, error: 'cannotDeleteSelf' };
         }
 

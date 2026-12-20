@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
-import { Printer, Download, Plus, Trash2, RotateCcw, FileText, Layers, Save, ArrowLeft, Shield, Truck, Navigation, Loader2 } from 'lucide-react';
+import { Printer, Download, Plus, Trash2, RotateCcw, FileText, Layers, Save, ArrowLeft, Shield, Truck, Navigation, Loader2, Send, CheckCircle2, Clock } from 'lucide-react';
 import { logout } from '@/app/actions/auth';
 import Cookies from 'js-cookie';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -20,7 +20,10 @@ export default function InvoiceGenerator() {
     const [customerName, setCustomerName] = useState('');
     const [customerAddress, setCustomerAddress] = useState('');
     const [invoiceDate, setInvoiceDate] = useState(new Date().toISOString().split('T')[0]);
-    const [invoiceNr, setInvoiceNr] = useState('RE-' + new Date().getFullYear() + '-001');
+    const [invoiceNr, setInvoiceNr] = useState('AR-RE-' + new Date().getFullYear() + '-001');
+    const [paymentStatus, setPaymentStatus] = useState<'open' | 'paid' | 'overdue'>('open');
+    const [lexwareInvoiceId, setLexwareInvoiceId] = useState('');
+    const [isSyncingLexware, setIsSyncingLexware] = useState(false);
 
     const getDueDateFormatted = (dateStr: string): string => {
         const parsed = new Date(`${dateStr}T00:00:00`);
@@ -89,6 +92,8 @@ export default function InvoiceGenerator() {
                     setInvoiceNr(inv.invoiceNr);
                     setInvoiceDate(new Date(inv.invoiceDate).toISOString().split('T')[0]);
                     setItems(inv.items);
+                    setPaymentStatus(inv.paymentStatus || 'open');
+                    setLexwareInvoiceId(inv.lexwareInvoiceId || '');
                     if (inv.tax === 0) setHasTax(false);
                     return; // Exit early if we loaded an existing invoice
                 }
@@ -151,8 +156,14 @@ export default function InvoiceGenerator() {
     const [companyCity, setCompanyCity] = useState('');
     const [companyTaxId, setCompanyTaxId] = useState('040 805 34168');
 
-    const [toastMessage, setToastMessage] = useState<string | null>(null);
+    const [toast, setToast] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+    const [isSaving, setIsSaving] = useState(false);
     const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+
+    const showToast = (type: 'success' | 'error', text: string, duration = 4500) => {
+        setToast({ type, text });
+        setTimeout(() => setToast((prev) => (prev?.text === text ? null : prev)), duration);
+    };
 
     const [items, setItems] = useState<InvoiceItem[]>([
         { id: '1', description: t('movingService'), qty: 1, price: 0 }
@@ -178,13 +189,32 @@ export default function InvoiceGenerator() {
 
     const handleSave = async () => {
         if (requestId === 'demo-request') {
-            alert('Demo Request - Cannot save');
+            showToast('error', 'Demo-Anfrage kann nicht gespeichert werden.');
+            return;
+        }
+
+        // Strict German validation: never save an empty or 0 € invoice
+        const missingFields: string[] = [];
+        if (!customerName.trim()) missingFields.push('Kundenname');
+        if (!customerAddress.trim()) missingFields.push('Kundenadresse');
+        const hasValidItem = items.some((i) => i.description.trim().length > 0 && Number(i.qty) > 0 && Number(i.price) > 0);
+        if (!hasValidItem || calcTotal() <= 0) {
+            missingFields.push('mindestens eine Position mit Betrag > 0 €');
+        }
+
+        if (missingFields.length > 0) {
+            showToast(
+                'error',
+                `Speichern nicht möglich – bitte füllen Sie zuerst aus: ${missingFields.join(', ')}.`,
+                6000
+            );
             return;
         }
 
         const targetRequestId = requestId || `manual-${Date.now()}`;
 
         try {
+            setIsSaving(true);
             const res = await fetch('/api/invoices', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -192,10 +222,10 @@ export default function InvoiceGenerator() {
                     requestId: targetRequestId,
                     invoiceNr,
                     invoiceDate: new Date(invoiceDate),
-                    customerName,
-                    customerAddress,
-                    customerPhone,
-                    customerEmail,
+                    customerName: customerName.trim(),
+                    customerAddress: customerAddress.trim(),
+                    customerPhone: customerPhone.trim(),
+                    customerEmail: customerEmail.trim(),
                     source,
                     companyTaxId,
                     fromAddress,
@@ -206,29 +236,100 @@ export default function InvoiceGenerator() {
                     items,
                     subtotal: calcSub(),
                     tax: calcTax(),
-                    total: calcTotal()
+                    total: calcTotal(),
+                    paymentStatus,
+                    paidAt: paymentStatus === 'paid' ? new Date() : null,
                 })
             });
             const data = await res.json();
-            if (data.success) {
+            if (res.ok && data.success) {
+                const savedNr = data.newInvoiceNr || invoiceNr;
                 if (data.newInvoiceNr) {
                     setInvoiceNr(data.newInvoiceNr);
                 }
-                // If it was a new manual invoice, update the URL so we are now editing it
                 if (!requestId) {
                     router.replace(`/${locale}/invoice?request_id=${targetRequestId}`);
                 }
-                setToastMessage('Rechnung erfolgreich gespeichert!');
-                setTimeout(() => setToastMessage(null), 3000);
+                showToast('success', `Rechnung ${savedNr} wurde erfolgreich gespeichert!`, 4500);
             } else {
-                setToastMessage(t('saveError') || 'Fehler beim Speichern: ' + data.error);
-                setTimeout(() => setToastMessage(null), 5000);
+                showToast('error', data.error || 'Fehler beim Speichern der Rechnung.', 6000);
             }
         } catch (error) {
             console.error('Error saving invoice', error);
-            alert('Error saving invoice');
+            showToast('error', 'Verbindungsfehler zum Server. Bitte prüfen Sie, ob der Server läuft, und versuchen Sie es erneut.', 6000);
+        } finally {
+            setIsSaving(false);
         }
     };
+
+    const handleSyncLexware = async () => {
+        if (requestId === 'demo-request') {
+            showToast('error', 'Demo-Anfrage kann nicht an Lexware Office übertragen werden.');
+            return;
+        }
+        if (!customerName.trim() || !customerAddress.trim() || calcTotal() <= 0) {
+            showToast('error', 'Bitte zuerst Kundenname, Kundenadresse und mindestens eine Position mit Betrag > 0 € eintragen.', 5500);
+            return;
+        }
+
+        try {
+            setIsSyncingLexware(true);
+            const res = await fetch('/api/lexware/sync', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    requestId: requestId || undefined,
+                    invoiceNr,
+                    invoiceDate,
+                    customerName: customerName.trim(),
+                    customerAddress: customerAddress.trim(),
+                    customerEmail: customerEmail.trim(),
+                    customerPhone: customerPhone.trim(),
+                    items,
+                    hasTax,
+                }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                setLexwareInvoiceId(data.lexwareInvoiceId || 'synced');
+                showToast('success', data.message || 'Rechnungsentwurf erfolgreich an Lexware Office übertragen!', 5000);
+            } else {
+                showToast('error', data.error || 'Übertragung an Lexware Office fehlgeschlagen.', 7000);
+            }
+        } catch (err) {
+            console.error('Lexware sync error:', err);
+            showToast('error', 'Netzwerkfehler bei der Übertragung an Lexware Office.', 5500);
+        } finally {
+            setIsSyncingLexware(false);
+        }
+    };
+
+    const applyAlpharaumPreset = (mode: 'stundenbasis' | 'festpreis') => {
+        const now = Date.now();
+        if (mode === 'stundenbasis') {
+            // Net unit prices so +19% MwSt. equals exact gross rates: 69,00 €, 35,00 €, 2,00 €
+            setHasTax(true);
+            setItems([
+                { id: `${now}-1`, description: 'LKW 3,5t inkl. Fahrer (69,00 €/Std. inkl. MwSt.)', qty: 3, price: 57.98 },
+                { id: `${now}-2`, description: 'Zusätzlicher Umzugshelfer (35,00 €/Std. inkl. MwSt.)', qty: 3, price: 29.41 },
+                { id: `${now}-3`, description: 'An-/Abfahrt ab Beladestelle (2,00 €/km inkl. MwSt.)', qty: 20, price: 1.68 },
+            ]);
+        } else {
+            setHasTax(true);
+            setItems([
+                { id: `${now}-1`, description: 'Komplett-Umzug zum verbindlichen Festpreis (inkl. Transport, Sicherung & Montage)', qty: 1, price: 0 },
+            ]);
+        }
+    };
+
+    const isAutoOverdue = (() => {
+        if (paymentStatus === 'paid') return false;
+        const parsed = new Date(`${invoiceDate}T00:00:00`);
+        if (Number.isNaN(parsed.getTime())) return false;
+        const due = new Date(parsed);
+        due.setDate(due.getDate() + 7);
+        return new Date() > due;
+    })();
 
     const handlePrint = () => {
         window.print();
@@ -267,23 +368,32 @@ export default function InvoiceGenerator() {
 
             const imgData = canvas.toDataURL('image/png');
             const pdf = new jsPDF('p', 'mm', 'a4');
-            const pdfWidth = 210;
-            const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+            // Open cleanly centered as a single full A4 page in Adobe Acrobat / Chrome / Edge (never zoomed-in Fit Width)
+            pdf.setDisplayMode('fullpage', 'single');
 
-            if (pdfHeight <= 297) {
-                pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            const pageWidth = 210;
+            const pageHeight = 297;
+            const pdfHeight = (canvas.height * pageWidth) / canvas.width;
+
+            if (pdfHeight <= pageHeight) {
+                pdf.addImage(imgData, 'PNG', 0, 0, pageWidth, pdfHeight);
+            } else if (pdfHeight <= 370) {
+                // Fit cleanly onto ONE crisp A4 page (prevents orphan footer spilling onto page 2)
+                const scale = pageHeight / pdfHeight;
+                const scaledWidth = pageWidth * scale;
+                const xOffset = (pageWidth - scaledWidth) / 2;
+                pdf.addImage(imgData, 'PNG', xOffset, 0, scaledWidth, pageHeight);
             } else {
                 let heightLeft = pdfHeight;
                 let position = 0;
-                const pageHeight = 297;
 
-                pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight);
+                pdf.addImage(imgData, 'PNG', 0, position, pageWidth, pdfHeight);
                 heightLeft -= pageHeight;
 
                 while (heightLeft > 0) {
                     position = heightLeft - pdfHeight;
                     pdf.addPage();
-                    pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, pdfHeight);
+                    pdf.addImage(imgData, 'PNG', 0, position, pageWidth, pdfHeight);
                     heightLeft -= pageHeight;
                 }
             }
@@ -338,6 +448,19 @@ export default function InvoiceGenerator() {
 
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-[#0f172a] p-4 font-sans print:p-0 print:bg-white text-gray-900 dark:text-white transition-colors duration-300">
+            {toast && (
+                <div
+                    role="status"
+                    className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-xl px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-bold flex items-center gap-2.5 border print:hidden ${
+                        toast.type === 'success'
+                            ? 'bg-[#07261C] text-white border-[#34D399]/60'
+                            : 'bg-red-700 text-white border-red-400'
+                    }`}
+                >
+                    {toast.type === 'success' && <CheckCircle2 size={18} className="text-[#34D399] shrink-0" />}
+                    <span>{toast.text}</span>
+                </div>
+            )}
 
             {/* Header / Navigation */}
             <div className="max-w-7xl mx-auto mb-6 flex flex-col sm:flex-row justify-between items-center gap-4 print:hidden">
@@ -348,7 +471,7 @@ export default function InvoiceGenerator() {
                 <div className="flex flex-wrap justify-center gap-3 w-full sm:w-auto">
                     {/* Back to Dashboard Button for Admins */}
                     <Link
-                        href={`/${locale}/admin/requests`}
+                        href={`/${locale}/admin`}
                         className="px-4 py-2 bg-card text-foreground hover:bg-muted rounded-xl flex items-center gap-2 transition-all duration-300 font-bold shadow-sm border border-border hover:border-gold/40 transform hover:-translate-y-0.5 active:translate-y-0"
                         title={t('backToDashboard') || "Back to Dashboard"}
                     >
@@ -359,10 +482,32 @@ export default function InvoiceGenerator() {
                     {/* Action Buttons */}
                     <button
                         onClick={handleSave}
-                        className="px-4 py-2 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
+                        disabled={isSaving}
+                        className="px-4 py-2 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground border border-gold/40 hover:border-gold font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60"
                     >
-                        <Save size={18} className="text-gold" />
-                        <span className="hidden sm:inline">Speichern</span>
+                        {isSaving ? <Loader2 size={18} className="animate-spin text-gold" /> : <Save size={18} className="text-gold" />}
+                        <span className="hidden sm:inline">{isSaving ? 'Speichert...' : 'Speichern'}</span>
+                    </button>
+                    <button
+                        onClick={handleSyncLexware}
+                        disabled={isSyncingLexware}
+                        className={`px-4 py-2 font-bold rounded-xl shadow-sm hover:shadow-md flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 ${
+                            lexwareInvoiceId
+                                ? 'bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-500'
+                                : 'bg-[#0F3D32] hover:bg-[#145042] text-white border border-[#E5B842]/50'
+                        }`}
+                        title="Bestätigte Rechnung als Entwurf an Lexware Office übertragen"
+                    >
+                        {isSyncingLexware ? (
+                            <Loader2 size={17} className="animate-spin text-[#F5D77F]" />
+                        ) : lexwareInvoiceId ? (
+                            <CheckCircle2 size={17} className="text-[#34D399]" />
+                        ) : (
+                            <Send size={16} className="text-[#F5D77F]" />
+                        )}
+                        <span className="hidden sm:inline">
+                            {lexwareInvoiceId ? 'In Lexware ✓' : 'An Lexware senden'}
+                        </span>
                     </button>
                     <button
                         onClick={handleDownloadPDF}
@@ -515,6 +660,62 @@ export default function InvoiceGenerator() {
 
                         {/* Items Manager */}
                         <div>
+                            {/* Payment Status + 1-Click Alpharaum Pricing Presets */}
+                            <div className="mb-4 p-3.5 rounded-xl bg-muted/60 border border-border space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                                        <Clock size={13} className="text-emerald" />
+                                        Zahlungsstatus
+                                    </span>
+                                    <div className="flex items-center gap-1.5">
+                                        <button
+                                            type="button"
+                                            onClick={() => setPaymentStatus('open')}
+                                            className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
+                                                paymentStatus !== 'paid' && !isAutoOverdue
+                                                    ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                                                    : 'bg-card text-muted-foreground border border-border hover:border-amber-300'
+                                            }`}
+                                        >
+                                            Offen
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setPaymentStatus('paid')}
+                                            className={`px-3 py-1 rounded-lg text-xs font-bold transition ${
+                                                paymentStatus === 'paid'
+                                                    ? 'bg-emerald-600 text-white border border-emerald-700'
+                                                    : 'bg-card text-muted-foreground border border-border hover:border-emerald-500'
+                                            }`}
+                                        >
+                                            Bezahlt ✓
+                                        </button>
+                                        {isAutoOverdue && (
+                                            <span className="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-100 text-red-700 border border-red-200">
+                                                Überfällig (&gt;7 Tage)
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/70">
+                                    <span className="text-[11px] font-bold text-muted-foreground">Vorlagen:</span>
+                                    <button
+                                        type="button"
+                                        onClick={() => applyAlpharaumPreset('stundenbasis')}
+                                        className="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-[#0F3D32]/10 hover:bg-[#0F3D32] text-[#0F3D32] hover:text-white transition"
+                                    >
+                                        + Stundenbasis (69 €/35 €/2 €)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => applyAlpharaumPreset('festpreis')}
+                                        className="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#8E6A1C] hover:text-[#08110D] transition"
+                                    >
+                                        + Festpreis-Pauschale
+                                    </button>
+                                </div>
+                            </div>
+
                             <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wide mb-2 flex justify-between items-center">
                                 <span>{t('items')}</span>
                                 <button onClick={addItem} className="text-gold hover:text-gold-hover text-xs flex items-center gap-1 font-bold transition">
@@ -639,15 +840,31 @@ export default function InvoiceGenerator() {
                                 .avoid-break-inside { page-break-inside: avoid; break-inside: avoid; }
                             }
                         `}} />
-                        {/* ---------------- WATERMARK ---------------- */}
-                        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden">
+                        {/* ---------------- WATERMARK (Centered behind content, hidden in raw print reflow) ---------------- */}
+                        <div
+                            aria-hidden="true"
+                            className="print:hidden"
+                            style={{
+                                position: 'absolute',
+                                top: 0,
+                                right: 0,
+                                bottom: 0,
+                                left: 0,
+                                zIndex: 0,
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                pointerEvents: 'none',
+                                overflow: 'hidden',
+                            }}
+                        >
                             <img
                                 src={BRAND.logos.watermark || BRAND.logos.fullLight}
-                                alt="Watermark"
+                                alt=""
                                 style={{
-                                    width: '70%',
-                                    opacity: 0.065,
-                                    transform: 'translateY(6%)',
+                                    width: '68%',
+                                    opacity: 0.055,
+                                    transform: 'translateY(8%)',
                                 }}
                             />
                         </div>
