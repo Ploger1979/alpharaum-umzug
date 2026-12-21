@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Chatbot from '@/components/Chatbot';
 import AppInstallBanner from '@/components/AppInstallBanner';
+import ScrollToTopButton from '@/components/ScrollToTopButton';
 
 /**
  * Wraps public website pages with Header, Footer, Chatbot, and PWA Install Banner.
@@ -25,6 +26,7 @@ export default function PublicSiteShell({ children }: { children: React.ReactNod
             <Header />
             <main className="flex-grow">{children}</main>
             <Footer />
+            <ScrollToTopButton />
             <Chatbot />
             <AppInstallBanner />
         </div>
