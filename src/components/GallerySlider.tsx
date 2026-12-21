@@ -8,7 +8,6 @@ import { BRAND } from '@/lib/brand';
 
 const images = [
     '/Bilder-Unsere-Leistungen/alpharaum-fuhrpark-hof.jpg',
-    '/Bilder-Unsere-Leistungen/alpharaum-treppenhaus-team.jpg',
     '/Bilder-Unsere-Leistungen/alpharaum-transporter-weiss.jpg',
     '/Bilder-Unsere-Leistungen/alpharaum-ausruestung-rampe.jpg',
     '/Bilder-Unsere-Leistungen/1633a422-6bfa-4844-b313-9727d6b3dac1.jpg',
