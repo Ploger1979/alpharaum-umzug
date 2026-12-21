@@ -478,7 +478,7 @@ export default function Chatbot() {
         <>
             {/* BOTTOM-RIGHT: Unified Floating Action Cluster (Live-Beratung + Phone + WhatsApp) */}
             {!mobileMenuOpen && (
-                <div className="print:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
+                <div className="print:hidden fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] right-4 sm:bottom-16 sm:right-6 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
                     {/* Sleek Dark-Emerald "Live-Beratung" Voice & AI Assistant Pill */}
                     <motion.button
                         type="button"

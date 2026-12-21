@@ -141,7 +141,7 @@ export default function AppInstallBanner() {
     return (
         <aside
             aria-label="App-Installation"
-            className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-6 left-1/2 -translate-x-1/2 w-[calc(100vw-1.5rem)] sm:w-[470px] max-w-lg z-50 animate-fade-in-up print:hidden"
+            className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-16 left-1/2 -translate-x-1/2 w-[calc(100vw-1.5rem)] sm:w-[470px] max-w-lg z-50 animate-fade-in-up print:hidden"
         >
             <div className="relative overflow-hidden rounded-3xl bg-white/95 dark:bg-[#13221C]/95 backdrop-blur-2xl border border-[#D4AF37]/35 dark:border-gold/35 shadow-[0_20px_60px_rgba(0,0,0,0.22)] dark:shadow-[0_25px_65px_rgba(0,0,0,0.75)] p-4 sm:p-5 text-foreground transition-all duration-300">
                 {/* Decorative Top Accent Bar */}
