@@ -1,11 +1,11 @@
 import { SignJWT, jwtVerify } from 'jose';
 
 export function getSessionSecret(): Uint8Array {
-    const secret = process.env.ADMIN_SESSION_SECRET;
+    const secret = (process.env.ADMIN_SESSION_SECRET || process.env.JWT_SECRET)?.trim();
     if (!secret && process.env.NODE_ENV === 'production') {
-        throw new Error('ADMIN_SESSION_SECRET is missing in production environment');
+        throw new Error('ADMIN_SESSION_SECRET / JWT_SECRET is missing in production environment');
     }
-    return new TextEncoder().encode(secret || 'fallback-secret-zusammen-2026');
+    return new TextEncoder().encode(secret || 'fallback-dev-alpharaum-2026');
 }
 
 export async function createSessionToken(

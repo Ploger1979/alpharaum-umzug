@@ -37,8 +37,7 @@ export default function AuthPage() {
         const result = await login(formData);
 
         if (result.success) {
-            router.push(`/${locale}/admin/requests`);
-            router.refresh();
+            window.location.href = `/${locale}/admin`;
         } else {
             setError(result.error || 'error'); // Use actual server error if available
             setLoading(false);
@@ -54,8 +53,7 @@ export default function AuthPage() {
         const result = await register(formData);
 
         if (result.success) {
-            router.push(`/${locale}/admin/requests`); // Login immediately after register
-            router.refresh();
+            window.location.href = `/${locale}/admin`;
         } else {
             setError(result.error || 'serverError');
             setLoading(false);
