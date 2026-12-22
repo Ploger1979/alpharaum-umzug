@@ -1,28 +1,96 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { SocialLinks } from './SocialLinks';
 import { BRAND } from '@/lib/brand';
 
+const ADMIN_SECRET_TAPS = 5;
+const SINGLE_TAP_DELAY_MS = 420;
+const TAP_WINDOW_MS = 2400;
+
 export default function Footer() {
+    const router = useRouter();
+    const tapCountRef = useRef(0);
+    const singleTapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (singleTapTimerRef.current) clearTimeout(singleTapTimerRef.current);
+            if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+        };
+    }, []);
+
+    /**
+     * Secret admin shortcut on the footer logo:
+     * - 1 normal tap: navigates to home (after a brief 420ms check so multi-taps aren't interrupted).
+     * - 5 quick taps (desktop, mobile browser, or installed PWA): opens `/de/admin`
+     *   (goes straight to Alpharaum Verwaltung if signed in, or `/de/login` otherwise).
+     */
+    const handleLogoTap = () => {
+        tapCountRef.current += 1;
+
+        if (singleTapTimerRef.current) {
+            clearTimeout(singleTapTimerRef.current);
+            singleTapTimerRef.current = null;
+        }
+        if (resetTimerRef.current) {
+            clearTimeout(resetTimerRef.current);
+            resetTimerRef.current = null;
+        }
+
+        if (tapCountRef.current >= ADMIN_SECRET_TAPS) {
+            tapCountRef.current = 0;
+            if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+                navigator.vibrate([25, 40, 25]);
+            }
+            router.push('/de/admin');
+            return;
+        }
+
+        if (tapCountRef.current === 1) {
+            singleTapTimerRef.current = setTimeout(() => {
+                if (tapCountRef.current === 1) {
+                    tapCountRef.current = 0;
+                    router.push('/de');
+                }
+            }, SINGLE_TAP_DELAY_MS);
+        } else if (tapCountRef.current >= 3) {
+            if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+                navigator.vibrate(12);
+            }
+        }
+
+        resetTimerRef.current = setTimeout(() => {
+            tapCountRef.current = 0;
+        }, TAP_WINDOW_MS);
+    };
+
     return (
         <footer className="print:hidden bg-[#062118] dark:bg-[#06110D] text-[#F5F8F6] border-t border-[#D4AF37]/20 pt-16 pb-28 sm:pb-12 transition-all duration-300">
             <div className="container max-w-[1440px] mx-auto px-4 sm:px-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
                     {/* Col 1: Brand & Social */}
                     <div className="space-y-5">
-                        <Link href="/de" className="inline-block group" aria-label={BRAND.name}>
+                        <button
+                            type="button"
+                            onClick={handleLogoTap}
+                            className="inline-block group cursor-pointer select-none touch-manipulation text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-lg"
+                            aria-label={BRAND.name}
+                        >
                             <Image
                                 src={BRAND.logos.compactDark}
                                 alt={`${BRAND.name} – ${BRAND.tagline}`}
                                 width={185}
                                 height={56}
-                                className="h-12 sm:h-14 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
+                                draggable={false}
+                                className="h-12 sm:h-14 w-auto transition-transform duration-200 group-hover:scale-[1.02] group-active:scale-[0.98]"
                             />
-                        </Link>
+                        </button>
                         <p className="text-[#A1B8AD] text-sm leading-relaxed">
                             Wir schaffen Raum für Neues – mit Festpreis, eigenem Team und Terminen, die eingehalten werden. Zuhause in Mainz-Kastel, im Einsatz im gesamten Rhein-Main-Gebiet und bundesweit.
                         </p>
