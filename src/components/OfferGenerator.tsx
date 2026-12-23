@@ -809,30 +809,30 @@ export default function OfferGenerator() {
                     {/* Wrap content in flex-col for screen (to push footer down), but block for print (for natural page breaks) */}
                     <div className="relative z-10 flex flex-col h-full print:block">
                         {/* Header: Logo & Company */}
-                        <div className="relative flex justify-between items-start border-b-4 border-[#D7A33D] pb-6 mb-8 print:pb-2 print:mb-4">
+                        <div className="relative flex justify-between items-start gap-6 border-b-4 border-[#D4AF37] pb-6 mb-8 print:pb-2 print:mb-4">
                             {/* Left: Brand Logo & Company Information */}
-                            <div className="flex flex-col items-start gap-2 max-w-[55%] z-10">
+                            <div className="flex flex-col items-start gap-2 max-w-[50%] z-10">
                                 <img src={BRAND.logos.fullLight} alt={BRAND.name} className="h-16 w-auto object-contain drop-shadow-sm" />
-                                <p className="text-[11px] text-gray-600 leading-snug mt-1">
-                                    <span className="font-semibold text-gray-700">{BRAND.tagline}</span><br />
+                                <p className="text-[11px] text-[#3B5248] leading-snug mt-1">
+                                    <span className="font-bold text-[#07261C]">{BRAND.tagline}</span><br />
                                     {BRAND.address.street}, {BRAND.address.postalCode} {BRAND.address.city}
                                 </p>
                             </div>
                             {/* Right: Offer Meta Details */}
                             <div className="text-end shrink-0 z-10">
-                                <h1 className="text-2xl font-black text-[#1E1914] uppercase tracking-wider mb-2 whitespace-nowrap">UMZUGSANGEBOT</h1>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
-                                    <span className="text-gray-500">Angebots-Nr.:</span>{' '}
-                                    <span className="text-black text-lg font-black">{offerNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span>
+                                <h1 className="text-2xl font-black text-[#07261C] uppercase tracking-wider mb-2 whitespace-nowrap">UMZUGSANGEBOT</h1>
+                                <p className="text-sm font-bold text-[#3B5248] whitespace-nowrap">
+                                    <span className="text-[#5C7268]">Angebots-Nr.:</span>{' '}
+                                    <span className="text-[#07261C] text-lg font-black">{offerNr || <span className="text-gray-400 italic font-normal text-sm">Wird generiert</span>}</span>
                                 </p>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">Steuer-Nr.: <span className="text-black font-semibold">{COMPANY_TAX_ID}</span></p>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
-                                    <span className="text-gray-500">Datum:</span>{' '}
-                                    <span className="text-black font-semibold">{new Date(offerDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span>
+                                <p className="text-sm font-bold text-[#3B5248] whitespace-nowrap">Steuer-Nr.: <span className="text-[#07261C] font-semibold">{COMPANY_TAX_ID}</span></p>
+                                <p className="text-sm font-bold text-[#3B5248] whitespace-nowrap">
+                                    <span className="text-[#5C7268]">Datum:</span>{' '}
+                                    <span className="text-[#07261C] font-semibold">{new Date(offerDate).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span>
                                 </p>
-                                <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
-                                    <span className="text-gray-500">Gültig bis:</span>{' '}
-                                    <span className="text-black font-semibold">{new Date(validUntil).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span>
+                                <p className="text-sm font-bold text-[#3B5248] whitespace-nowrap">
+                                    <span className="text-[#5C7268]">Gültig bis:</span>{' '}
+                                    <span className="text-[#07261C] font-semibold">{new Date(validUntil).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-US')}</span>
                                 </p>
                             </div>
                         </div>
@@ -856,10 +856,10 @@ export default function OfferGenerator() {
                         </div>
 
                         {/* Umzugsdaten / Route (Von -> Nach) */}
-                        <div className="border-s-4 border-[#D7A33D] p-4 print:p-2.5 mb-6 print:mb-3 rounded-e-lg bg-stone-50">
-                            <div className="flex justify-between items-center mb-2 print:mb-1 border-b border-gray-200 pb-1.5">
-                                <h3 className="text-xs font-bold text-[#1E1914] uppercase flex items-center gap-2">
-                                    <Truck size={14} className="text-[#D7A33D]" /> Umzugsdaten / Route
+                        <div className="border-s-4 border-[#D4AF37] p-4 print:p-2.5 mb-6 print:mb-3 rounded-e-lg bg-[#FAF8F5]">
+                            <div className="flex justify-between items-center mb-2 print:mb-1 border-b border-[#07261C]/12 pb-1.5">
+                                <h3 className="text-xs font-bold text-[#07261C] uppercase flex items-center gap-2">
+                                    <Truck size={14} className="text-[#D4AF37]" /> Umzugsdaten / Route
                                 </h3>
                                 <div className="flex items-center gap-4 text-xs font-semibold text-gray-700">
                                     {moveDate && (
@@ -895,30 +895,30 @@ export default function OfferGenerator() {
                         </div>
 
                         <div className="mb-6 print:mb-3 text-center">
-                            <h2 className="text-2xl font-bold text-[#1E1914] uppercase tracking-wide">Ihr persönliches Umzugsangebot</h2>
-                            <p className="text-[#D7A33D] font-bold">{getSubtitle()}</p>
+                            <h2 className="text-2xl font-black text-[#07261C] uppercase tracking-wide">Ihr persönliches Umzugsangebot</h2>
+                            <p className="text-[#B88F1D] font-bold">{getSubtitle()}</p>
                         </div>
 
-                        <div className="mb-6 print:mb-3 text-sm text-gray-800 leading-relaxed whitespace-pre-line">
+                        <div className="mb-6 print:mb-3 text-sm text-[#1E2E27] leading-relaxed whitespace-pre-line">
                             {greetingText}
                         </div>
 
                         {/* Two Column Layout for Services and Inventory */}
                         <div className="grid grid-cols-2 gap-8 print:gap-4 mb-8 print:mb-4">
                             <div>
-                                <h4 className="font-bold text-[#1E1914] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inkludierte Leistungen</h4>
-                                <ul className="text-sm text-gray-700 space-y-2">
+                                <h4 className="font-extrabold text-[#07261C] uppercase text-sm mb-3 border-b-2 border-[#D4AF37]/50 pb-1">Inkludierte Leistungen</h4>
+                                <ul className="text-sm text-[#1E2E27] space-y-2">
                                     {includedServices.filter(s => s.included).map((service, idx) => (
                                         <li key={idx} className="flex items-start gap-2">
-                                            <CheckCircle2 size={16} className="text-[#D7A33D] flex-shrink-0 mt-0.5" />
+                                            <CheckCircle2 size={16} className="text-[#D4AF37] flex-shrink-0 mt-0.5" />
                                             <span>{service.name}</span>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
                             <div>
-                                <h4 className="font-bold text-[#1E1914] uppercase text-sm mb-3 border-b-2 border-[#D7A33D]/40 pb-1">Inventarliste (Auszug)</h4>
-                                <ul className="text-sm text-gray-700 space-y-1 list-disc list-inside">
+                                <h4 className="font-extrabold text-[#07261C] uppercase text-sm mb-3 border-b-2 border-[#D4AF37]/50 pb-1">Inventarliste (Auszug)</h4>
+                                <ul className="text-sm text-[#1E2E27] space-y-1 list-disc list-inside">
                                     {inventoryList.map((item, idx) => (
                                         <li key={idx}>{item}</li>
                                     ))}
@@ -928,14 +928,14 @@ export default function OfferGenerator() {
 
                         {/* Pricing Box */}
                         <div className="flex justify-end mb-8 print:mb-2 avoid-break-inside">
-                            <div className="border-2 border-[#D7A33D] rounded-lg p-3 bg-stone-50 w-full max-w-[280px] shadow-sm">
-                                <h5 className="font-bold text-lg text-[#1E1914] mb-2">Ihr Festpreis</h5>
-                                <div className="pt-2 border-t border-[#D7A33D]/30">
+                            <div className="border-2 border-[#D4AF37] rounded-lg p-3.5 bg-[#FAF8F5] w-full max-w-[280px] shadow-sm">
+                                <h5 className="font-extrabold text-lg text-[#07261C] mb-2">Ihr Festpreis</h5>
+                                <div className="pt-2 border-t border-[#D4AF37]/35">
                                     <div className="flex justify-between items-baseline">
-                                        <span className="text-xs text-gray-600 font-bold uppercase tracking-widest">Gesamt</span>
+                                        <span className="text-xs text-[#3B5248] font-bold uppercase tracking-widest">Gesamt</span>
                                         <div className="text-end">
-                                            <span className="text-2xl font-black text-[#1E1914]">{fixedPrice.toFixed(2)} €</span>
-                                            <p className="text-[10px] text-gray-500 mt-0.5 font-medium">{taxMode === 'inkl_mwst' ? 'inkl. 19% MwSt.' : 'zzgl. 19% MwSt.'}</p>
+                                            <span className="text-2xl font-black text-[#07261C]">{fixedPrice.toFixed(2)} €</span>
+                                            <p className="text-[10px] text-[#5C7268] mt-0.5 font-medium">{taxMode === 'inkl_mwst' ? 'inkl. 19% MwSt.' : 'zzgl. 19% MwSt.'}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -943,33 +943,32 @@ export default function OfferGenerator() {
                         </div>
 
                         {/* Footer & Conditions */}
-                        {/* Footer & Conditions - mt-auto pushes to bottom on screen */}
                         <div className="mt-auto pt-6 print:mt-0 print:pt-0">
-                            <div className="bg-gray-50 p-4 print:p-2 rounded text-xs text-gray-600 space-y-2 print:space-y-1 border border-gray-100 mb-6 print:mb-2">
-                                <p><strong>Hinweis:</strong> {legalNote}</p>
-                                <p><strong>Bedingung:</strong> {changeCondition}</p>
-                                <p className="pt-2 font-medium text-gray-800">
+                            <div className="bg-[#FAF8F5] p-4 print:p-2 rounded text-xs text-[#3B5248] space-y-2 print:space-y-1 border border-[#07261C]/10 mb-6 print:mb-2">
+                                <p><strong className="text-[#07261C]">Hinweis:</strong> {legalNote}</p>
+                                <p><strong className="text-[#07261C]">Bedingung:</strong> {changeCondition}</p>
+                                <p className="pt-2 font-semibold text-[#07261C]">
                                     Zur Bestätigung des Angebots oder bei Fragen antworten Sie einfach auf diese Nachricht oder kontaktieren Sie uns telefonisch.
                                 </p>
                             </div>
 
                             {/* Footer Info matches InvoiceGenerator */}
-                            <div className="mt-6 pt-6 print:mt-1 print:pt-1 border-t border-gray-200">
-                                <div className="flex justify-between items-center bg-transparent p-4 print:p-2 print:py-1.5 rounded-lg border border-gray-200 text-xs print:text-[12px] text-gray-500">
+                            <div className="mt-6 pt-6 print:mt-1 print:pt-1 border-t border-[#D4AF37]/30">
+                                <div className="flex justify-between items-center gap-6 bg-transparent p-4 print:p-2 print:py-1.5 rounded-lg border border-gray-200 text-xs print:text-[12px] text-[#3B5248]">
                                     <div>
-                                        <h4 className="font-extrabold text-[#1E1914] uppercase mb-2 text-sm">Bankverbindung</h4>
-                                        <p className="font-bold text-gray-900 text-sm">{BRAND.bank.accountHolder}</p>
-                                        <p className="font-bold text-gray-900 text-sm mb-2">{BRAND.bank.bankName}</p>
-                                        <div className="font-mono bg-white border border-[#D7A33D]/50 py-2 px-3 rounded text-[#1E1914] font-extrabold inline-block whitespace-nowrap text-xs tracking-wider shadow-sm">
+                                        <h4 className="font-extrabold text-[#07261C] uppercase mb-2 text-sm">Bankverbindung</h4>
+                                        <p className="font-bold text-[#07261C] text-sm">{BRAND.bank.accountHolder}</p>
+                                        <p className="font-semibold text-[#3B5248] text-sm mb-2">{BRAND.bank.bankName}</p>
+                                        <div className="font-mono bg-[#FAF8F5] border border-[#D4AF37]/60 py-2 px-3 rounded text-[#07261C] font-extrabold inline-block whitespace-nowrap text-xs tracking-wider shadow-xs">
                                             IBAN: {BRAND.bank.iban}
                                         </div>
                                     </div>
-                                    <div className="text-end">
-                                        <h4 className="font-extrabold text-gray-700 uppercase mb-2 print:mb-0.5 text-sm print:text-[14px]">Kontakt</h4>
-                                        <p>Telefon: <span className="text-[#0B2742] font-extrabold">{BRAND.phoneIntl}</span></p>
-                                        <p>E-Mail: <span className="text-[#0B2742] font-extrabold">{BRAND.email}</span></p>
-                                        <p>Webseite: <span className="text-[#0B2742] font-extrabold">www.{BRAND.websiteDomain}</span></p>
-                                        <p className="mt-4 print:mt-1 text-lg print:text-sm font-bold text-[#D7A33D] italic">Wir freuen uns auf Ihren Auftrag!</p>
+                                    <div className="text-end shrink-0">
+                                        <h4 className="font-extrabold text-[#07261C] uppercase mb-2 print:mb-0.5 text-sm print:text-[14px]">Kontakt</h4>
+                                        <p className="whitespace-nowrap">Telefon: <span className="text-[#0F3D32] font-extrabold">{BRAND.phoneIntl}</span></p>
+                                        <p className="whitespace-nowrap">E-Mail: <span className="text-[#0F3D32] font-extrabold">{BRAND.email}</span></p>
+                                        <p className="whitespace-nowrap">Webseite: <span className="text-[#0F3D32] font-extrabold">www.{BRAND.websiteDomain}</span></p>
+                                        <p className="mt-3 print:mt-1 text-base print:text-sm font-bold text-[#B88F1D] italic whitespace-nowrap">Wir freuen uns auf Ihren Auftrag!</p>
                                     </div>
                                 </div>
                             </div>

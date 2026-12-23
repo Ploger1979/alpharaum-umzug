@@ -18,10 +18,23 @@ export async function downloadElementAsA4Pdf(elementId: string, filename: string
         useCORS: true,
         logging: false,
         backgroundColor: '#ffffff',
-        windowWidth: 1200,
+        windowWidth: 1440,
         onclone: (clonedDoc: Document) => {
             const clonedEl = clonedDoc.getElementById(elementId);
             if (clonedEl) {
+                // Unconstrain ancestor flex/grid wrappers so the cloned A4 paper always renders at exact 794px (210mm) width
+                let parent = clonedEl.parentElement;
+                while (parent && parent !== clonedDoc.body) {
+                    parent.style.width = 'auto';
+                    parent.style.maxWidth = 'none';
+                    parent.style.minWidth = '0';
+                    parent.style.overflow = 'visible';
+                    parent = parent.parentElement;
+                }
+
+                clonedEl.style.width = '794px';
+                clonedEl.style.minWidth = '794px';
+                clonedEl.style.maxWidth = '794px';
                 clonedEl.style.zoom = '1';
                 clonedEl.style.transform = 'none';
                 clonedEl.style.boxShadow = 'none';
