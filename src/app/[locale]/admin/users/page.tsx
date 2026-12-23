@@ -23,6 +23,7 @@ export default function AdminUsersPage() {
     const [users, setUsers] = useState<UserData[]>([]);
     const [loading, setLoading] = useState(true);
     const [actionLoading, setActionLoading] = useState(false);
+    const [mounted, setMounted] = useState(false);
 
     // Form state
     const [newName, setNewName] = useState('');
@@ -32,8 +33,9 @@ export default function AdminUsersPage() {
     const [error, setError] = useState('');
     const [successMsg, setSuccessMsg] = useState('');
 
-    // Load users on mount
+    // Load users on mount (and delay form render until client mount to avoid LastPass hydration mismatch)
     useEffect(() => {
+        setMounted(true);
         getAdminSession().then(session => {
             if (session?.role !== 'superadmin') {
                 router.push(`/${locale}/admin/requests`);
@@ -168,6 +170,11 @@ export default function AdminUsersPage() {
                         {t('addTitle')}
                     </h2>
 
+                    {!mounted ? (
+                        <div className="py-12 flex justify-center">
+                            <Loader2 className="animate-spin text-gold" size={24} />
+                        </div>
+                    ) : (
                     <form onSubmit={handleAdd} className="space-y-5" autoComplete="off">
                         <div>
                             <label className="block text-muted-foreground mb-2 text-sm font-medium">{t('name')}</label>
@@ -245,6 +252,7 @@ export default function AdminUsersPage() {
                             {actionLoading ? <Loader2 className="animate-spin" size={20} /> : t('addBtn')}
                         </button>
                     </form>
+                    )}
                 </div>
             </div>
         </div>

@@ -36,6 +36,19 @@ export interface IOffer extends Document {
     legalNote: string;
     changeCondition: string;
 
+    // Online Acceptance & Digital Signature
+    acceptToken?: string;
+    status: 'draft' | 'sent' | 'accepted' | 'declined';
+    acceptedAt?: Date;
+    acceptedByName?: string;
+    signatureDataUrl?: string;
+    acceptedIp?: string;
+    acceptedUserAgent?: string;
+
+    // Smart Follow-Up Tracking (Nachfassen)
+    lastFollowUpAt?: Date;
+    followUpCount?: number;
+
     createdAt: Date;
     updatedAt: Date;
 }
@@ -89,7 +102,24 @@ const OfferSchema: Schema = new Schema({
     changeCondition: { 
         type: String, 
         default: 'Preisänderungen sind möglich, falls sich Leistungsumfang, Umzugsgut oder Rahmenbedingungen nachträglich ändern.' 
-    }
+    },
+
+    // Online Acceptance & Digital Signature
+    acceptToken: { type: String, index: true },
+    status: {
+        type: String,
+        enum: ['draft', 'sent', 'accepted', 'declined'],
+        default: 'sent',
+    },
+    acceptedAt: { type: Date },
+    acceptedByName: { type: String, default: '' },
+    signatureDataUrl: { type: String, default: '' },
+    acceptedIp: { type: String, default: '' },
+    acceptedUserAgent: { type: String, default: '' },
+
+    // Smart Follow-Up Tracking (Nachfassen)
+    lastFollowUpAt: { type: Date },
+    followUpCount: { type: Number, default: 0 },
 }, { timestamps: true });
 
 const Offer: Model<IOffer> = mongoose.models.Offer || mongoose.model<IOffer>('Offer', OfferSchema);

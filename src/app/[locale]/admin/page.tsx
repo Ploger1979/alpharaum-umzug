@@ -3,6 +3,7 @@ import dbConnect from '@/lib/mongodb';
 import RequestModel from '@/models/Request';
 import Offer from '@/models/Offer';
 import Invoice from '@/models/Invoice';
+import DispatchJob from '@/models/DispatchJob';
 import { getAdminSession } from '@/app/actions/auth';
 import {
     Inbox,
@@ -14,6 +15,8 @@ import {
     CheckCircle2,
     Clock,
     ShieldCheck,
+    BellRing,
+    CalendarDays,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -36,6 +39,9 @@ export default async function AdminOverviewPage({
 
     let totalRequests = 0;
     let totalOffers = 0;
+    let acceptedOffersCount = 0;
+    let followUpDueCount = 0;
+    let upcomingJobsCount = 0;
     let paidSum = 0;
     let openSum = 0;
     let overdueCount = 0;
@@ -60,14 +66,32 @@ export default async function AdminOverviewPage({
 
     try {
         await dbConnect();
-        const [requests, offersCount, invoices] = await Promise.all([
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const [requests, allOffers, invoices, upcomingJobs] = await Promise.all([
             RequestModel.find({}).sort({ createdAt: -1 }).lean(),
-            Offer.countDocuments({}),
+            Offer.find({}).select('status createdAt offerDate lastFollowUpAt').lean(),
             Invoice.find({}).sort({ createdAt: -1 }).lean(),
+            DispatchJob.countDocuments({
+                date: { $gte: todayKey },
+                status: { $nin: ['erledigt', 'storniert'] },
+            }),
         ]);
 
         totalRequests = requests.length;
-        totalOffers = offersCount;
+        totalOffers = allOffers.length;
+        upcomingJobsCount = upcomingJobs;
+
+        const nowMs = Date.now();
+        for (const off of allOffers as Array<Record<string, any>>) {
+            if (off.status === 'accepted') {
+                acceptedOffersCount++;
+            } else if (off.status !== 'declined') {
+                const refDate = off.lastFollowUpAt || off.createdAt || off.offerDate;
+                if (refDate && (nowMs - new Date(refDate).getTime()) / (1000 * 60 * 60) >= 48) {
+                    followUpDueCount++;
+                }
+            }
+        }
 
         const now = new Date();
         for (const inv of invoices as Array<Record<string, any>>) {
@@ -147,6 +171,13 @@ export default async function AdminOverviewPage({
                         <Inbox size={16} className="text-[#F5D77F]" />
                         <span>Alle Anfragen</span>
                     </Link>
+                    <Link
+                        href={`/${locale}/admin/calendar`}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-muted text-[#0A241C] border border-border font-bold text-sm shadow-xs transition"
+                    >
+                        <CalendarDays size={16} className="text-[#0F3D32]" />
+                        <span>Kalender ({upcomingJobsCount})</span>
+                    </Link>
                     {isSuperAdmin && (
                         <Link
                             href={`/${locale}/admin/users`}
@@ -184,7 +215,11 @@ export default async function AdminOverviewPage({
                         </div>
                     </div>
                     <p className="text-3xl font-black text-[#0A241C]">{totalOffers}</p>
-                    <p className="text-xs text-muted-foreground mt-1">Intern verwaltet bis Zusage</p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                        {acceptedOffersCount > 0
+                            ? `${acceptedOffersCount} online angenommen`
+                            : 'Intern verwaltet bis Zusage'}
+                    </p>
                 </div>
 
                 <div className="bg-white rounded-2xl p-5 border border-border shadow-xs">
@@ -227,6 +262,31 @@ export default async function AdminOverviewPage({
                     </p>
                 </div>
             </div>
+
+            {/* Live Nachfassen Alert Banner (when open offers are >48h old) */}
+            {followUpDueCount > 0 && (
+                <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+                    <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-amber-200/80 text-amber-900 flex items-center justify-center shrink-0">
+                            <BellRing size={20} />
+                        </div>
+                        <div>
+                            <h2 className="font-black text-amber-950 text-sm sm:text-base">
+                                {followUpDueCount} Angebot{followUpDueCount === 1 ? '' : 'e'} warten seit über 48 Stunden auf Rückmeldung
+                            </h2>
+                            <p className="text-xs text-amber-900/80 mt-0.5">
+                                Kurzes Nachfassen per WhatsApp verdoppelt die Zusage-Quote.
+                            </p>
+                        </div>
+                    </div>
+                    <Link
+                        href={`/${locale}/admin/offers`}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#07261C] hover:bg-[#0F3D32] text-[#F5D77F] font-extrabold text-xs shadow-sm transition shrink-0 self-start sm:self-auto"
+                    >
+                        Jetzt nachfassen <ArrowRight size={14} />
+                    </Link>
+                </div>
+            )}
 
             {/* Two-Column Recent Activity */}
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">

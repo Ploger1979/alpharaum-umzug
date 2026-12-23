@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { useLocale } from 'next-intl';
-import { ArrowLeft, CheckCircle2, Printer, Save, Trash2, Mail, MessageCircle, Plus, Truck } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Printer, Download, Loader2, Save, Trash2, Mail, MessageCircle, Plus, Truck, Link2, AlertTriangle, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 import Cookies from 'js-cookie';
 import { useRouter, useSearchParams } from 'next/navigation';
 import AddressAutocomplete from './AddressAutocomplete';
 import { formatGermanAddress } from '@/lib/address-formatter';
 import { BRAND } from '@/lib/brand';
+import { downloadElementAsA4Pdf } from '@/lib/pdf-export';
 
 const defaultServices = [
     { name: 'Umzugskartons', included: true },
@@ -55,6 +56,7 @@ export default function OfferGenerator() {
     
     const [offerNr, setOfferNr] = useState('');
     const [offerId, setOfferId] = useState('');
+    const [acceptToken, setAcceptToken] = useState('');
     const [viewingType, setViewingType] = useState('besichtigung_vor_ort');
     const [greetingText, setGreetingText] = useState(`Sehr geehrte Damen und Herren,\n\nvielen Dank für Ihr Vertrauen in ${BRAND.name}. Basierend auf unseren Besprechungen erhalten Sie hiermit Ihr persönliches Umzugsangebot.`);
 
@@ -71,9 +73,22 @@ export default function OfferGenerator() {
     const [legalNote, setLegalNote] = useState('Dieses Angebot ist freibleibend und wird erst nach schriftlicher Auftragsbestätigung verbindlich.');
     const [changeCondition, setChangeCondition] = useState('Preisänderungen sind möglich, falls sich Leistungsumfang, Umzugsgut oder Rahmenbedingungen nachträglich ändern.');
 
-    const [toastMessage, setToastMessage] = useState<string | null>(null);
+    const [toast, setToast] = useState<{ type: 'success' | 'warning' | 'error'; text: string } | null>(null);
     const [isSendingEmail, setIsSendingEmail] = useState(false);
+    const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
     const [showEmailConfirm, setShowEmailConfirm] = useState(false);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    const showToast = (type: 'success' | 'warning' | 'error', text: string, duration = 3800) => {
+        setToast({ type, text });
+        setTimeout(() => {
+            setToast((prev) => (prev?.text === text ? null : prev));
+        }, duration);
+    };
 
     // Initial Load
     useEffect(() => {
@@ -86,6 +101,7 @@ export default function OfferGenerator() {
                 if (offData.success && offData.offer) {
                     const off = offData.offer;
                     setOfferId(off._id);
+                    setAcceptToken(off.acceptToken || '');
                     setCustomerName(off.customerName || '');
                     setCustomerAddress(off.customerAddress || '');
                     setCustomerCity(off.customerCity || '');
@@ -186,14 +202,43 @@ export default function OfferGenerator() {
         window.print();
     };
 
+    const handleDownloadPdf = async () => {
+        setIsGeneratingPdf(true);
+        try {
+            const safeNr = (offerNr || 'Angebot').replace(/[^a-zA-Z0-9_-]/g, '_');
+            await downloadElementAsA4Pdf('offer-paper', `Angebot_${safeNr}.pdf`);
+        } catch (err) {
+            console.error('Offer PDF error:', err);
+            showToast('error', 'PDF konnte nicht erstellt werden. Bitte erneut versuchen.');
+        } finally {
+            setIsGeneratingPdf(false);
+        }
+    };
+
     const handleSave = async () => {
+        const missing: string[] = [];
+        if (!customerName.trim()) missing.push('Name des Kunden');
+        if (!validUntil) missing.push('Gültig bis');
+        if (!Number.isFinite(Number(fixedPrice)) || Number(fixedPrice) <= 0) {
+            missing.push('Festpreis (über 0 €)');
+        }
+
+        if (missing.length > 0) {
+            showToast(
+                'error',
+                `Bitte füllen Sie die erforderlichen Felder aus: ${missing.join(', ')}.`,
+                5000
+            );
+            return;
+        }
+
         try {
             const activeServices = includedServices.filter(s => s.included).map(s => s.name);
             const payload = {
                 requestId: requestId || 'manual',
                 offerDate,
                 validUntil,
-                customerName,
+                customerName: customerName.trim(),
                 customerAddress,
                 customerCity,
                 customerPhone,
@@ -211,7 +256,7 @@ export default function OfferGenerator() {
                 greetingText,
                 includedServices: activeServices,
                 inventoryList,
-                pricing: { fixedPrice, taxMode },
+                pricing: { fixedPrice: Number(fixedPrice), taxMode },
                 legalNote,
                 changeCondition
             };
@@ -224,17 +269,24 @@ export default function OfferGenerator() {
 
             const data = await res.json();
             if (data.success) {
-                setOfferNr(data.newOfferNr || offerNr);
+                const savedNr = data.newOfferNr || offerNr;
+                setOfferNr(savedNr);
                 setOfferId(data.offer?._id || '');
-                setToastMessage('Angebot erfolgreich gespeichert!');
-                setTimeout(() => setToastMessage(null), 3000);
+                if (data.acceptToken || data.offer?.acceptToken) {
+                    setAcceptToken(data.acceptToken || data.offer.acceptToken);
+                }
+                showToast(
+                    'success',
+                    savedNr
+                        ? `Angebot ${savedNr} erfolgreich gespeichert!`
+                        : 'Angebot erfolgreich gespeichert!'
+                );
             } else {
-                setToastMessage('Fehler beim Speichern: ' + data.error);
-                setTimeout(() => setToastMessage(null), 5000);
+                showToast('error', data.error || 'Das Angebot konnte nicht gespeichert werden.', 5000);
             }
         } catch (error) {
             console.error('Error saving offer', error);
-            setToastMessage('Ein Fehler ist aufgetreten.');
+            showToast('error', 'Verbindungsfehler beim Speichern. Bitte erneut versuchen.', 5000);
         }
     };
 
@@ -247,16 +299,37 @@ export default function OfferGenerator() {
         }
     };
 
+    const buildPublicOfferUrl = (useCurrentOrigin = false) => {
+        const base =
+            useCurrentOrigin && typeof window !== 'undefined'
+                ? window.location.origin
+                : BRAND.websiteUrl;
+        const tokenQuery = acceptToken ? `?token=${encodeURIComponent(acceptToken)}` : '';
+        return `${base}/${locale}/angebot/${offerId}${tokenQuery}`;
+    };
+
+    const handleCopySignLink = async () => {
+        if (!offerId) {
+            showToast('warning', 'Bitte speichern Sie das Angebot zuerst, um den Signatur-Link zu erstellen.');
+            return;
+        }
+        const url = buildPublicOfferUrl(true);
+        try {
+            await navigator.clipboard.writeText(url);
+            showToast('success', 'Signatur-Link kopiert! Sie können ihn jetzt im Browser oder am Handy testen.', 4000);
+        } catch {
+            window.open(url, '_blank');
+        }
+    };
+
     const handleWhatsAppShare = () => {
         if (!offerId) {
-            setToastMessage('Bitte speichern Sie das Angebot zuerst!');
-            setTimeout(() => setToastMessage(null), 3000);
+            showToast('warning', 'Bitte speichern Sie das Angebot zuerst, bevor Sie es per WhatsApp teilen.');
             return;
         }
         
-        const LIVE_DOMAIN = BRAND.websiteUrl;
-        const publicLink = `${LIVE_DOMAIN}/${locale}/angebot/${offerId}`;
-        const msg = `Guten Tag ${customerName},\n\nvielen Dank für Ihr Vertrauen. Hier ist Ihr persönliches Festpreis-Umzugsangebot (Nr. ${offerNr}).\nSie können es unter folgendem Link sicher online ansehen und als PDF herunterladen:\n${publicLink}\n\nBei Fragen stehen wir Ihnen gerne zur Verfügung!\n\nIhr Team von ${BRAND.name}`;
+        const publicLink = buildPublicOfferUrl(false);
+        const msg = `Guten Tag ${customerName},\n\nvielen Dank für Ihr Vertrauen. Hier ist Ihr persönliches Festpreis-Umzugsangebot (Nr. ${offerNr}).\nSie können es unter folgendem Link sicher online ansehen, als PDF speichern und direkt digital annehmen:\n${publicLink}\n\nBei Fragen stehen wir Ihnen gerne zur Verfügung!\n\nIhr Team von ${BRAND.name}`;
         
         let targetPhone = customerPhone.replace(/[^0-9+]/g, '');
         if (targetPhone.startsWith('0')) {
@@ -269,13 +342,11 @@ export default function OfferGenerator() {
 
     const handleEmailShare = () => {
         if (!offerId) {
-            setToastMessage('Bitte speichern Sie das Angebot zuerst!');
-            setTimeout(() => setToastMessage(null), 3000);
+            showToast('warning', 'Bitte speichern Sie das Angebot zuerst, bevor Sie es per E-Mail senden.');
             return;
         }
-        if (!customerEmail) {
-            setToastMessage('Bitte geben Sie eine E-Mail-Adresse für den Kunden ein.');
-            setTimeout(() => setToastMessage(null), 3000);
+        if (!customerEmail.trim()) {
+            showToast('warning', 'Bitte geben Sie eine gültige E-Mail-Adresse für den Kunden ein.');
             return;
         }
 
@@ -293,26 +364,50 @@ export default function OfferGenerator() {
             });
             const data = await res.json();
             if (data.success) {
-                setToastMessage(
+                showToast(
+                    'success',
                     data.preview
                         ? data.message || 'Vorschau-Modus (Demo): E-Mail-Versand nur simuliert.'
-                        : 'E-Mail erfolgreich gesendet!'
+                        : 'Angebot erfolgreich per E-Mail gesendet!'
                 );
             } else {
-                setToastMessage('Fehler: ' + data.error);
+                showToast('error', data.error || 'E-Mail konnte nicht gesendet werden.', 5000);
             }
         } catch (error) {
-            setToastMessage('Ein Fehler ist aufgetreten beim Senden.');
+            showToast('error', 'Ein Fehler ist beim E-Mail-Versand aufgetreten.', 5000);
         }
         setIsSendingEmail(false);
-        setTimeout(() => setToastMessage(null), 3000);
     };
+
+    if (!mounted) {
+        return (
+            <div className="min-h-screen bg-gray-50 dark:bg-[#0f172a] p-8 flex items-center justify-center text-sm text-muted-foreground">
+                Angebots-Editor wird geladen …
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-[#0f172a] p-4 font-sans print:p-0 print:bg-white text-gray-900 dark:text-white transition-colors duration-300">
-            {toastMessage && (
-                <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 bg-green-500 text-white px-6 py-3 rounded shadow-xl font-medium animate-in fade-in slide-in-from-top-4 print:hidden">
-                    {toastMessage}
+            {toast && (
+                <div
+                    role="alert"
+                    className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 max-w-xl w-[calc(100%-2rem)] sm:w-auto px-5 py-3.5 rounded-2xl shadow-2xl border font-bold text-sm flex items-center gap-2.5 animate-in fade-in slide-in-from-top-4 print:hidden ${
+                        toast.type === 'success'
+                            ? 'bg-[#07261C] text-[#F5D77F] border-[#D4AF37]/60'
+                            : toast.type === 'warning'
+                            ? 'bg-amber-600 text-white border-amber-400'
+                            : 'bg-red-600 text-white border-red-400'
+                    }`}
+                >
+                    {toast.type === 'success' ? (
+                        <CheckCircle2 size={18} className="text-[#34D399] shrink-0" />
+                    ) : toast.type === 'warning' ? (
+                        <AlertTriangle size={18} className="text-amber-100 shrink-0" />
+                    ) : (
+                        <AlertCircle size={18} className="text-red-100 shrink-0" />
+                    )}
+                    <span>{toast.text}</span>
                 </div>
             )}
 
@@ -364,6 +459,14 @@ export default function OfferGenerator() {
                     
                     {/* Action Buttons */}
                     <button
+                        onClick={handleCopySignLink}
+                        className="px-4 py-2 bg-[#07261C] hover:bg-[#0F3D32] text-[#F5D77F] font-bold rounded-xl shadow-md hover:shadow-lg flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
+                        title="Online-Annahme-Link mit Signatur kopieren"
+                    >
+                        <Link2 size={17} />
+                        <span className="hidden sm:inline">Signatur-Link</span>
+                    </button>
+                    <button
                         onClick={handleWhatsAppShare}
                         className="px-4 py-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-xl shadow-md hover:shadow-lg flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
                         title="Teilen via WhatsApp"
@@ -400,12 +503,25 @@ export default function OfferGenerator() {
                         </Link>
                     )}
                     <button
-                        onClick={handlePrint}
-                        className="px-5 py-2 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0"
+                        onClick={handleDownloadPdf}
+                        disabled={isGeneratingPdf}
+                        className="px-5 py-2 bg-gradient-to-r from-[#F5D77F] via-[#D7A33D] to-[#F5D77F] hover:brightness-105 text-[#08110D] font-black rounded-xl shadow-md hover:shadow-lg shadow-[#D7A33D]/20 flex items-center gap-2 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60"
+                        title="Angebot als sauberes A4-PDF herunterladen"
                     >
-                        <Printer size={18} className="text-[#08110D]" />
-                        <span className="hidden sm:inline">Drucken / PDF</span>
+                        {isGeneratingPdf ? (
+                            <Loader2 size={18} className="animate-spin text-[#08110D]" />
+                        ) : (
+                            <Download size={18} className="text-[#08110D]" />
+                        )}
+                        <span className="hidden sm:inline">PDF herunterladen</span>
                         <span className="sm:hidden">PDF</span>
+                    </button>
+                    <button
+                        onClick={handlePrint}
+                        className="px-3.5 py-2 bg-card dark:bg-[#13221C] hover:bg-muted text-foreground border border-border hover:border-gold/40 font-bold rounded-xl shadow-sm flex items-center gap-1.5 transition"
+                        title="Drucken"
+                    >
+                        <Printer size={17} className="text-gold" />
                     </button>
                 </div>
             </div>
@@ -573,7 +689,15 @@ export default function OfferGenerator() {
                             <h4 className="text-sm font-semibold text-foreground">Festpreis</h4>
                             <div className="flex items-center gap-2">
                                 <span className="text-sm text-muted-foreground">Preis (€):</span>
-                                <input type="number" value={fixedPrice} onChange={e => setFixedPrice(Number(e.target.value))} className="w-40 bg-card border border-border rounded p-2 text-sm text-foreground font-bold" />
+                                <input
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="z. B. 890"
+                                    value={fixedPrice === 0 ? '' : fixedPrice}
+                                    onChange={(e) => setFixedPrice(e.target.value === '' ? 0 : Number(e.target.value))}
+                                    className="w-40 bg-card border border-border rounded p-2 text-sm text-foreground font-bold"
+                                />
                             </div>
                         </div>
 
@@ -667,7 +791,10 @@ export default function OfferGenerator() {
                     `}} />
                     
                     {/* WATERMARK */}
-                    <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden print:overflow-visible">
+                    <div
+                        data-pdf-watermark="true"
+                        className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden print:hidden"
+                    >
                         <img
                             src={BRAND.logos.watermark || BRAND.logos.fullLight}
                             alt="Watermark"

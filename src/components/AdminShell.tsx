@@ -17,6 +17,8 @@ import {
     X,
     Crown,
     UserCheck,
+    BellRing,
+    CalendarDays,
 } from 'lucide-react';
 import { logout } from '@/app/actions/auth';
 import { BRAND } from '@/lib/brand';
@@ -61,9 +63,21 @@ export default function AdminShell({
             exact: false,
         },
         {
+            label: 'Angebote & Nachfassen',
+            href: `/${locale}/admin/offers`,
+            icon: BellRing,
+            exact: false,
+        },
+        {
             label: 'Angebot erstellen',
             href: `/${locale}/admin/offer`,
             icon: FileSpreadsheet,
+            exact: false,
+        },
+        {
+            label: 'Einsatzplanung',
+            href: `/${locale}/admin/calendar`,
+            icon: CalendarDays,
             exact: false,
         },
         {
