@@ -319,30 +319,30 @@ export default function ClientOfferPage({
                                 className="h-16 w-auto object-contain drop-shadow-sm"
                             />
                         </div>
-                        <div className="text-end z-10">
-                            <h1 className="text-xl font-extrabold text-[#07261C] uppercase tracking-wider mb-2 whitespace-nowrap">
+                        <div className="text-end z-10 space-y-0.5">
+                            <h1 className="text-lg font-extrabold text-[#07261C] uppercase tracking-wider mb-1.5 whitespace-nowrap">
                                 UMZUGSANGEBOT
                             </h1>
-                            <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
-                                <span className="text-[#07261C]">Angebots-Nr.:</span>{' '}
-                                <span className="text-black text-lg">{offer.offerNr}</span>
+                            <p className="text-xs font-bold text-[#3B5248] whitespace-nowrap">
+                                <span className="text-[#5C7268]">Angebots-Nr.:</span>{' '}
+                                <span className="text-[#07261C] text-sm font-black">{offer.offerNr}</span>
                             </p>
                             {companyTaxId && (
-                                <p className="text-sm font-bold text-[#07261C] whitespace-nowrap">
-                                    Steuer-Nr.: <span className="text-black">{companyTaxId}</span>
+                                <p className="text-xs font-bold text-[#3B5248] whitespace-nowrap">
+                                    Steuer-Nr.: <span className="text-[#07261C]">{companyTaxId}</span>
                                 </p>
                             )}
-                            <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
-                                <span className="text-[#07261C]">Datum:</span>{' '}
-                                <span className="text-black">
+                            <p className="text-xs font-bold text-[#3B5248] whitespace-nowrap">
+                                <span className="text-[#5C7268]">Datum:</span>{' '}
+                                <span className="text-[#07261C]">
                                     {new Date(offer.offerDate).toLocaleDateString(
                                         locale === 'de' ? 'de-DE' : 'en-US'
                                     )}
                                 </span>
                             </p>
-                            <p className="text-sm font-bold text-gray-600 whitespace-nowrap">
-                                <span className="text-[#07261C]">Gültig bis:</span>{' '}
-                                <span className="text-black">
+                            <p className="text-xs font-bold text-[#3B5248] whitespace-nowrap">
+                                <span className="text-[#5C7268]">Gültig bis:</span>{' '}
+                                <span className="text-[#07261C]">
                                     {new Date(offer.validUntil).toLocaleDateString(
                                         locale === 'de' ? 'de-DE' : 'en-US'
                                     )}
@@ -446,14 +446,14 @@ export default function ClientOfferPage({
                         </div>
                     )}
 
-                    <div className="mb-6 print:mb-3 text-center">
-                        <h2 className="text-2xl font-bold text-[#07261C] uppercase tracking-wide">
+                    <div className="mb-5 print:mb-3 text-center">
+                        <h2 className="text-lg font-black text-[#07261C] uppercase tracking-wide whitespace-nowrap">
                             Ihr persönliches Umzugsangebot
                         </h2>
-                        <p className="text-[#B88F1D] font-bold">{getSubtitle()}</p>
+                        <p className="text-[13px] text-[#B88F1D] font-bold mt-0.5">{getSubtitle()}</p>
                     </div>
 
-                    <div className="mb-6 print:mb-3 text-sm text-gray-800 leading-relaxed whitespace-pre-line">
+                    <div className="mb-5 print:mb-3 text-[13px] text-[#1E2E27] leading-relaxed whitespace-pre-line">
                         {offer.greetingText}
                     </div>
 
