@@ -45,5 +45,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Documentation
+# Documentation & local marketing exports
 PROJECT_EXPLAINED.md
+marketing-reels/
