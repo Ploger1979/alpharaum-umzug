@@ -10,3 +10,28 @@
   to = "https://alpharaum-umzug.de/:splat"
   status = 301
   force = true
+
+# Permanently redirect legacy zusammenumzuege.de domain (301) to alpharaum-umzug.de
+[[redirects]]
+  from = "https://zusammenumzuege.de/*"
+  to = "https://alpharaum-umzug.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://zusammenumzuege.de/*"
+  to = "https://alpharaum-umzug.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.zusammenumzuege.de/*"
+  to = "https://alpharaum-umzug.de/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.zusammenumzuege.de/*"
+  to = "https://alpharaum-umzug.de/:splat"
+  status = 301
+  force = true
