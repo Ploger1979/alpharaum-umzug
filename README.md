@@ -1,6 +1,6 @@
-﻿# 🚚 Zusammen Umzüge – Enterprise Logistics, AI Quoting & Invoicing Platform
+﻿# 🚚 Alpharaum Umzug – Enterprise Logistics, AI Quoting & Invoicing Platform
 
-[![Live Website](https://img.shields.io/badge/Live_Website-zusammenumzuege.de-059669?style=for-the-badge&logo=google-chrome&logoColor=white)](https://zusammenumzuege.de/)
+[![Live Website](https://img.shields.io/badge/Live_Website-alpharaum--umzug.de-065F46?style=for-the-badge&logo=google-chrome&logoColor=white)](https://alpharaum-umzug.de/)
 [![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -11,27 +11,29 @@
 [![Testing](https://img.shields.io/badge/Testing-Playwright_%7C_Vitest-2EAD33?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-> **A mission-critical digital logistics and customer acquisition ecosystem for Zusammen Umzüge (Germany).** Engineered with Next.js 16, React 19, MongoDB, and Tailwind CSS v4, featuring a conversational Gemini AI booking assistant, algorithmic cubic-meter moving price calculators, DIN 5008 compliant PDF invoice & formal offer generation, address autocomplete, WhatsApp session bridging, and end-to-end testing with Vitest and Playwright.
+> **A mission-critical digital logistics, fixed-price quoting, and operations platform for Alpharaum Umzug (Rhein-Main & nationwide Germany).** Engineered with Next.js 16, React 19, MongoDB, and Tailwind CSS v4, featuring a conversational Gemini AI relocation advisor, algorithmic fixed-price & hourly moving calculators (Umzüge, Entrümpelungen, Hausmeisterservice), Alpharaum Verwaltung 2.0 RBAC admin portal, DIN 5008 compliant PDF invoice & offer engines, PWA installability, and automated testing with Vitest and Playwright.
 
 ---
 
 ## 📸 Preview
 
-![Zusammen Umzüge Platform Preview](./public/zusammenumzuege-preview.png)
+![Alpharaum Umzug Platform Preview](./public/alpharaum-preview.png)
 
 ---
 
 ## 🌟 Key Features
 
 - **🤖 Google Gemini AI Conversational Assistant (`Chatbot.tsx`):** Real-time intelligent virtual relocation advisor capable of answering customer inquiries, capturing structured leads, and estimating relocation requirements.
-- **📑 Automated DIN 5008 PDF Invoice & Quotation Engines (`InvoiceGenerator.tsx`, `OfferGenerator.tsx`):** Enterprise-grade financial billing system generating legally compliant German invoices (Steuernummer, VAT/MwSt calculation, sequential numbering) with one-click direct PDF export (`jsPDF`, `html2canvas`) and print formatting.
-- **📐 Algorithmic Moving Cost Estimation Engine (`pricing.ts`):** Dynamic multi-variable calculations factoring in total volume (m³), floor levels, elevator availability, hauling distance, packing supplies, and furniture assembly.
-- **📍 Smart German Address Autocomplete (`AddressAutocomplete.tsx`):** Instant street, postal code, and city suggestions minimizing booking errors and validating routes.
-- **💬 WhatsApp Business Dispatch Integration (`whatsapp.ts`):** Direct CRM customer communication bridge with automated session logging and quotation handoffs.
-- **⚖️ Full Legal German Compliance:** Integrated cancellation forms (`WiderrufForm.tsx`), GDPR-ready privacy architecture, and structured terms.
+- **🛡️ Alpharaum Verwaltung 2.0 & RBAC Admin Portal (`AdminShell.tsx`):** Protected management dashboard with role-based access control, JWT session security (`jose`), lead pipeline tracking, and one-click document workflows.
+- **📑 Automated DIN 5008 PDF Invoice & Quotation Engines (`InvoiceGenerator.tsx`, `OfferGenerator.tsx`):** Enterprise-grade financial billing system generating legally compliant German invoices and binding fixed-price offers (Steuernummer, 19% VAT/MwSt calculation, sequential numbering) with direct PDF export (`jsPDF`, `html2canvas-pro`) and print formatting.
+- **📐 Algorithmic Fixed-Price & Moving Cost Engine (`QuoteFormFull.tsx`, `QuoteFormShort.tsx`):** Dynamic multi-variable calculations factoring in total volume (m³), floor levels, elevator availability, hauling distance, packing supplies, furniture assembly, clearances (*Entrümpelungen*), and caretaker services (*Hausmeisterservice*).
+- **📍 Smart German Address Autocomplete (`AddressAutocomplete.tsx`, `SplitAddressAutocomplete.tsx`):** Instant street, postal code, and city suggestions minimizing booking errors and validating nationwide German routes.
+- **📱 Progressive Web App (PWA) & Adaptive Dark Slate Emerald Theme (`manifest.json`, `sw.js`, `AppInstallBanner.tsx`, `ThemeProvider.tsx`):** Installable web app experience with refined light and dark themes.
+- **💬 WhatsApp Business & Live Consultation Integration:** Direct customer communication bridge with instant WhatsApp handoffs and live consultation triggers.
+- **⚖️ Full Legal German Compliance:** Integrated statutory cancellation forms (`WiderrufForm.tsx`), GDPR-ready privacy architecture, Impressum, and AGB pages.
 - **✉️ Enterprise Multi-Provider Email Delivery:** Reliable transactional notification pipeline powered by **Resend** and **Nodemailer**.
 - **🧪 High-Fidelity Automated QA:** Complete test suite covering unit math validations, in-memory MongoDB integrations (`mongodb-memory-server`), and cross-browser E2E testing with **Playwright**.
-- **🐳 Dockerized Production Architecture:** Multi-stage `Dockerfile` ensuring parity between development and cloud production deployments.
+- **🐳 Dockerized & Cloud-Ready Architecture:** Multi-stage `Dockerfile` and `netlify.toml` edge configuration with permanent 301 domain redirects.
 
 ---
 
@@ -42,11 +44,11 @@
 | **Framework** | [Next.js 16 (App Router)](https://nextjs.org/) | Server-Side Rendering (SSR), Server Actions & API Route Handlers |
 | **Frontend Library** | [React 19](https://react.dev/) | Concurrent UI rendering & modern component architecture |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) | Strict static typing across business rules, forms & models |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Modern high-performance utility styles & dynamic themes |
-| **Artificial Intelligence**| [Google Generative AI (Gemini)](https://ai.google.dev/) | Context-aware relocation chatbot & customer query processing |
-| **Database & ODM** | [MongoDB](https://www.mongodb.com/) & [Mongoose 9](https://mongoosejs.com/) | Persistent quote storage, invoice records & user accounts |
-| **Document Generation** | [jsPDF](https://github.com/parallax/jsPDF) & [html2canvas](https://html2canvas.hertzen.com/) | Client-side and server-side PDF invoice generation |
-| **Validation** | [Zod](https://zod.dev/) | Strict runtime schema parsing for forms and API requests |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) & [Framer Motion](https://www.framer.com/motion/) | High-performance utility styles, Dark Slate Emerald theme & smooth motion |
+| **Artificial Intelligence** | [Google Generative AI (Gemini)](https://ai.google.dev/) | Context-aware relocation chatbot & customer query processing |
+| **Database & ODM** | [MongoDB](https://www.mongodb.com/) & [Mongoose 9](https://mongoosejs.com/) | Persistent quote storage, invoice records & admin accounts |
+| **Document Generation** | [jsPDF](https://github.com/parallax/jsPDF) & [html2canvas-pro](https://github.com/yorickshan/html2canvas-pro) | Client-side and print-ready DIN 5008 PDF invoice & offer generation |
+| **Security & Validation** | [Zod](https://zod.dev/), [Jose](https://github.com/panva/jose) & [bcryptjs](https://github.com/dcodeIO/bcrypt.js) | Strict runtime schema parsing, JWT sessions & password hashing |
 | **Testing Suite** | [Vitest](https://vitest.dev/) & [Playwright](https://playwright.dev/) | Unit testing, integration safety & end-to-end browser workflows |
 | **Containerization** | [Docker](https://www.docker.com/) | Reproducible multi-stage container build |
 
@@ -54,8 +56,8 @@
 
 ## ⚖️ Financial & Legal Engineering (German Standards)
 
-1. **DIN 5008 Document Layouts:** Invoices and formal offers generated via `InvoiceGenerator.tsx` adhere strictly to German administrative design standards (sender line, recipient field, fold marks, tax breakdowns).
-2. **Sequential Invoice Numbers (`invoice-number.ts`):** Automated, atomic invoice numbering ensuring accounting integrity.
+1. **DIN 5008 Document Layouts:** Invoices and formal offers generated via `InvoiceGenerator.tsx` and `OfferGenerator.tsx` adhere strictly to German administrative design standards (sender line, recipient field, fold marks, tax breakdowns).
+2. **Sequential Invoice Numbers:** Automated, atomic invoice numbering ensuring accounting integrity.
 3. **VAT / MwSt Compliance:** Dual gross/net calculation with 19% VAT calculations and explicit Steuernummer display.
 4. **Widerrufsrecht Integration:** Interactive cancellation form (`WiderrufForm.tsx`) allowing customers to submit legally binding statutory revocation notices online.
 
@@ -71,22 +73,24 @@
 
 ### Environment Configuration
 
-Create a `.env.local` file in the root directory:
+Create a `.env.local` file in the root directory (see `.env.example` for reference):
 
 ```env
-MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/zusammen
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/alpharaum
+ADMIN_SESSION_SECRET=your_secure_random_string_here
+ADMIN_SECRET=your_admin_registration_secret_here
 GEMINI_API_KEY=your_gemini_api_key
 RESEND_API_KEY=your_resend_api_key
-JWT_SECRET=your_jwt_secret
-NEXT_PUBLIC_SITE_URL=https://zusammenumzuege.de
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+NEXT_PUBLIC_SITE_URL=https://alpharaum-umzug.de
 ```
 
 ### Installation & Run
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Ploger1979/zusammen-umzuege-platform.git
-   cd zusammen-umzuege-platform
+   git clone https://github.com/Ploger1979/alpharaum-umzug.git
+   cd alpharaum-umzug
    ```
 
 2. **Install dependencies:**
@@ -116,25 +120,29 @@ NEXT_PUBLIC_SITE_URL=https://zusammenumzuege.de
 ## 📦 Project Directory Structure
 
 ```plaintext
-zusammen-umzuege-platform/
+alpharaum-umzug/
 ├── src/
-│   ├── app/                  # Next.js 16 App Router (Localized pages & API routes)
-│   ├── components/           # Reusable logistics UI components
-│   │   ├── Chatbot.tsx       # Gemini AI customer relocation advisor
-│   │   ├── InvoiceGenerator.tsx # Legal DIN 5008 PDF invoice engine
-│   │   ├── OfferGenerator.tsx# Customer quotation generator
-│   │   ├── QuoteFormFull.tsx # In-depth relocation estimation form
-│   │   ├── AddressAutocomplete.tsx # German address autocomplete
-│   │   └── WiderrufForm.tsx  # Statutory legal revocation form
-│   ├── lib/                  # Business logic (pricing, mail, mongodb, rate-limit)
-│   ├── models/               # Mongoose schemas (Invoice, Offer, Request, User)
-│   └── messages/             # i18n translation dictionaries (de.json)
-├── public/                   # Static branding, truck imagery & preview assets
-├── playwright/               # Playwright browser configurations
-├── tests/                    # End-to-end and integration test specifications
-├── Dockerfile                # Production multi-stage container definition
-├── vitest.config.ts          # Vitest testing configuration
-└── tsconfig.json             # TypeScript compiler configuration
+│   ├── app/                       # Next.js 16 App Router (Localized pages, Admin & API routes)
+│   ├── components/                # Reusable logistics & admin UI components
+│   │   ├── AdminShell.tsx         # Alpharaum Verwaltung 2.0 RBAC dashboard shell
+│   │   ├── Chatbot.tsx            # Gemini AI customer relocation advisor
+│   │   ├── InvoiceGenerator.tsx   # Legal DIN 5008 PDF invoice engine
+│   │   ├── OfferGenerator.tsx     # Fixed-price customer quotation generator
+│   │   ├── QuoteFormFull.tsx      # In-depth relocation estimation form
+│   │   ├── AddressAutocomplete.tsx# German address autocomplete
+│   │   ├── AppInstallBanner.tsx   # Session-aware PWA install prompt
+│   │   └── WiderrufForm.tsx       # Statutory legal revocation form
+│   ├── i18n/                      # next-intl routing & localization setup
+│   ├── lib/                       # Business logic (pricing, mail, mongodb, auth, rate-limit)
+│   ├── models/                    # Mongoose schemas (Invoice, Offer, Request, User)
+│   └── messages/                  # Translation dictionaries
+├── public/                        # Brand assets, PWA manifest, service worker & preview imagery
+├── playwright/                    # Playwright browser configurations
+├── tests/                         # End-to-end and integration test specifications
+├── Dockerfile                     # Production multi-stage container definition
+├── netlify.toml                   # Netlify build & 301 redirect rules
+├── vitest.config.ts               # Vitest testing configuration
+└── tsconfig.json                  # TypeScript compiler configuration
 ```
 
 ---
@@ -150,4 +158,4 @@ zusammen-umzuege-platform/
 
 ## 📄 License
 
-This project is proprietary and developed exclusively for **Zusammen Umzüge**.
+This project is proprietary and developed exclusively for **Alpharaum Umzug**.
