@@ -1,4 +1,4 @@
-﻿# 🚚 Alpharaum Umzug – Enterprise Logistics, AI Quoting & Invoicing Platform
+# 🚚 Alpharaum Umzug – Enterprise Logistics, AI Quoting & Invoicing Platform
 
 [![Live Website](https://img.shields.io/badge/Live_Website-alpharaum--umzug.de-065F46?style=for-the-badge&logo=google-chrome&logoColor=white)](https://alpharaum-umzug.de/)
 [![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
@@ -10,25 +10,27 @@
 [![PDF Engine](https://img.shields.io/badge/PDF_Engine-jsPDF_%7C_Print-FF0000?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/parallax/jsPDF)
 [![Testing](https://img.shields.io/badge/Testing-Playwright_%7C_Vitest-2EAD33?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![PWA](https://img.shields.io/badge/PWA-Installable_App-D97706?style=for-the-badge&logo=pwa&logoColor=white)](https://alpharaum-umzug.de/)
 
-> **A mission-critical digital logistics, fixed-price quoting, and operations platform for Alpharaum Umzug (Rhein-Main & nationwide Germany).** Engineered with Next.js 16, React 19, MongoDB, and Tailwind CSS v4, featuring a conversational Gemini AI relocation advisor, algorithmic fixed-price & hourly moving calculators (Umzüge, Entrümpelungen, Hausmeisterservice), Alpharaum Verwaltung 2.0 RBAC admin portal, DIN 5008 compliant PDF invoice & offer engines, PWA installability, and automated testing with Vitest and Playwright.
+> **A mission-critical digital logistics, fixed-price quoting, and operations platform for Alpharaum Umzug (Rhein-Main & nationwide Germany) — also installable as a native-like Mobile & Desktop App (PWA).** Engineered with Next.js 16, React 19, MongoDB, and Tailwind CSS v4, featuring one-click PWA app installation (iOS, Android & Desktop), a conversational Gemini AI relocation advisor, algorithmic fixed-price & hourly moving calculators (Umzüge, Entrümpelungen, Hausmeisterservice), Alpharaum Verwaltung 2.0 RBAC admin portal, DIN 5008 compliant PDF invoice & offer engines, and automated testing with Vitest and Playwright.
 
 ---
 
 ## 📸 Preview
 
-![Alpharaum Umzug Platform Preview](./public/alpharaum-preview.png)
+![Alpharaum Umzug Platform & PWA App Preview](./public/alpharaum-app-preview.png)
 
 ---
 
 ## 🌟 Key Features
+
+- **📱 Installable Mobile & Desktop App (PWA) (`manifest.json`, `sw.js`, `AppInstallBanner.tsx`):** Can be installed directly onto any smartphone (Android / iOS) or desktop as a standalone app — providing fast access, instant 2-minute quotes, offline resilience, and an adaptive Dark Slate Emerald theme.
 
 - **🤖 Google Gemini AI Conversational Assistant (`Chatbot.tsx`):** Real-time intelligent virtual relocation advisor capable of answering customer inquiries, capturing structured leads, and estimating relocation requirements.
 - **🛡️ Alpharaum Verwaltung 2.0 & RBAC Admin Portal (`AdminShell.tsx`):** Protected management dashboard with role-based access control, JWT session security (`jose`), lead pipeline tracking, and one-click document workflows.
 - **📑 Automated DIN 5008 PDF Invoice & Quotation Engines (`InvoiceGenerator.tsx`, `OfferGenerator.tsx`):** Enterprise-grade financial billing system generating legally compliant German invoices and binding fixed-price offers (Steuernummer, 19% VAT/MwSt calculation, sequential numbering) with direct PDF export (`jsPDF`, `html2canvas-pro`) and print formatting.
 - **📐 Algorithmic Fixed-Price & Moving Cost Engine (`QuoteFormFull.tsx`, `QuoteFormShort.tsx`):** Dynamic multi-variable calculations factoring in total volume (m³), floor levels, elevator availability, hauling distance, packing supplies, furniture assembly, clearances (*Entrümpelungen*), and caretaker services (*Hausmeisterservice*).
 - **📍 Smart German Address Autocomplete (`AddressAutocomplete.tsx`, `SplitAddressAutocomplete.tsx`):** Instant street, postal code, and city suggestions minimizing booking errors and validating nationwide German routes.
-- **📱 Progressive Web App (PWA) & Adaptive Dark Slate Emerald Theme (`manifest.json`, `sw.js`, `AppInstallBanner.tsx`, `ThemeProvider.tsx`):** Installable web app experience with refined light and dark themes.
 - **💬 WhatsApp Business & Live Consultation Integration:** Direct customer communication bridge with instant WhatsApp handoffs and live consultation triggers.
 - **⚖️ Full Legal German Compliance:** Integrated statutory cancellation forms (`WiderrufForm.tsx`), GDPR-ready privacy architecture, Impressum, and AGB pages.
 - **✉️ Enterprise Multi-Provider Email Delivery:** Reliable transactional notification pipeline powered by **Resend** and **Nodemailer**.
