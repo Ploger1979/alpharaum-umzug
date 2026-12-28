@@ -40,17 +40,14 @@ export default function AppInstallBanner() {
             return;
         }
 
-        // 2. Check if previously dismissed within 7 days
+        // 2. Check if previously dismissed in the current browser session only
         try {
-            const dismissedAt = localStorage.getItem('alpharaum_app_banner_dismissed');
-            if (dismissedAt) {
-                const daysDiff = (Date.now() - parseInt(dismissedAt, 10)) / (1000 * 60 * 60 * 24);
-                if (daysDiff < 7) {
-                    return;
-                }
+            localStorage.removeItem('alpharaum_app_banner_dismissed');
+            if (sessionStorage.getItem('alpharaum_app_banner_dismissed') === '1') {
+                return;
             }
         } catch {
-            // localStorage unavailable
+            // sessionStorage unavailable
         }
 
         // 3. Detect platform & in-app browsers (WhatsApp, Instagram, Facebook, Chrome iOS, etc.)
@@ -128,7 +125,7 @@ export default function AppInstallBanner() {
         setIsVisible(false);
         setShowManualGuide(false);
         try {
-            localStorage.setItem('alpharaum_app_banner_dismissed', Date.now().toString());
+            sessionStorage.setItem('alpharaum_app_banner_dismissed', '1');
         } catch {
             // ignore
         }
